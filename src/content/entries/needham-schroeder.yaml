@@ -14,7 +14,7 @@ why:
 builds_on: [password]
 still_used:
   en: "Mostly historical. Its shape lives on in Kerberos."
-  ja: "ほぼ歴史上のもの。形は Kerberos に残っている。"
+  ja: "今はほとんど使われていない。形は Kerberos に残っている。"
 unverified:
   en: "We read the abstract, not the full paper. The eavesdropping example is ours."
   ja: "読んだのは要旨で、論文全体ではない。盗み見の例は説明のために置いた。"

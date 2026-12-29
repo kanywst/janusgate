@@ -1,15 +1,15 @@
 name: "LDAP"
-aliases: ["Lightweight Directory Access Protocol", "OpenLDAP", "directory", "ディレクトリ"]
+aliases: ["Lightweight Directory Access Protocol", "OpenLDAP", "directory", "ディレクトリ", "RFC 4511"]
 year: 1993
 year_basis: standardized
 question: 1
 status: standard
 one_line:
   en: "A simple way for programs to look people up in a company's directory over the network."
-  ja: "会社の名簿を、プログラムからネットワーク越しに引くための簡単な手順。"
+  ja: "会社の名簿 (ディレクトリ) を、プログラムからネットワーク越しに引くための軽いプロトコル。"
 why:
-  en: "[[x500]] had a directory, but its access protocol asked a lot of the computer using it. LDAP kept the names, dropped the weight and ran directly over TCP."
-  ja: "[[x500]] は名簿を用意したが、引くための手順は、使う側のコンピューターに重かった。LDAP は名前の付け方を残して重さを捨て、TCP の上で直接動くようにした。"
+  en: "[[x500|X.500]] described a shared directory, but the protocol for reading it was heavy for the computers people used. LDAP kept the naming and made the conversation small enough for them."
+  ja: "[[x500|X.500]] は名簿を用意したが、引くためのプロトコルは、使う側のコンピューターには重かった。LDAP は名前の付け方をそのまま使い、やり取りを軽くした。"
 builds_on: [x500]
 still_used:
   en: "Company directories, Linux logins, mail address lookup."

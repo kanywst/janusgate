@@ -1,6 +1,6 @@
 name: "X.509 certificate"
 name_ja: "X.509 証明書"
-aliases: ["X.509", "public key certificate", "digital certificate", "TLS certificate", "PKI", "CA", "certificate authority", "証明書", "認証局"]
+aliases: ["X.509", "public key certificate", "digital certificate", "TLS certificate", "PKI", "CA", "certificate authority", "証明書", "認証局", "SSL certificate", "HTTPS certificate", "SSL 証明書", "サーバー証明書"]
 year: 1988
 year_basis: standardized
 question: 1

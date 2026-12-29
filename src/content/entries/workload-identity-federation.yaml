@@ -1,20 +1,20 @@
 name: "Workload identity federation"
-name_ja: "ワークロード ID 連携"
-aliases: ["WIF", "keyless", "GitHub Actions OIDC", "IRSA", "service account key", "AWS IAM Roles for Service Accounts", "キーレス"]
+name_ja: "Workload Identity 連携"
+aliases: ["WIF", "keyless", "GitHub Actions OIDC", "IRSA", "service account key", "AWS IAM Roles for Service Accounts", "キーレス", "managed identity", "AssumeRole", "ワークロード ID 連携", "ワークロード ID フェデレーション", "マネージド ID"]
 year: 2021
 year_basis: shipped
 question: 2
 status: product
 one_line:
   en: "A program shows a cloud provider the identity it already has elsewhere, instead of keeping a key."
-  ja: "プログラムが鍵を持たず、よそですでに持っている身元をクラウドに見せる。"
+  ja: "プログラム (ワークロード) が、クラウドの鍵を持つ代わりに、よそですでに持っている身元を見せてアクセス権を得る。"
 why:
-  en: "A build server that deployed to the cloud kept a cloud key in its settings. The key never expired, was copied into several projects, and leaked. Now the build server's own signed note is exchanged for access that lasts a short time."
-  ja: "クラウドに配備するビルドサーバーは、設定にクラウドの鍵を置いていた。鍵には期限がなく、いくつものプロジェクトに写され、漏れた。今は、ビルドサーバー自身の署名付きの書面を、短時間だけ使えるアクセス権と交換する。"
-builds_on: [openid-connect, jwt]
+  en: "A build server that deployed to the cloud kept a cloud key in its settings. The key never expired, was copied into several projects, and leaked. Now the build server's own signed token is exchanged for access that lasts a short time."
+  ja: "クラウドにデプロイするビルドサーバーは、設定にクラウドの鍵を置いていた。鍵には期限がなく、いくつものプロジェクトにコピーされ、漏れた。今は、ビルドサーバー自身の署名付きのトークンを、短時間だけ使えるアクセス権と交換する。"
+builds_on: [openid-connect, jwt, token-exchange]
 still_used:
   en: "GitHub Actions deployments, Kubernetes on public clouds, links between clouds."
-  ja: "GitHub Actions からの配備、公開クラウド上の Kubernetes、クラウド間の接続。"
+  ja: "GitHub Actions からのデプロイ、パブリッククラウド上の Kubernetes、クラウド間の接続。"
 origin:
   en: "Google Cloud's product name, also used by Microsoft. AWS shipped the same idea for Kubernetes in 2019 under another name. The IETF draft on workload identity practices describes the pattern without a brand."
   ja: "Google Cloud の製品名で、Microsoft も使う。AWS は同じ考え方を、2019年に別の名前で Kubernetes 向けに出している。IETF の草案は、製品名を使わずにこの方式を説明している。"

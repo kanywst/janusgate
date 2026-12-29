@@ -1,24 +1,27 @@
 name: "RADIUS"
-aliases: ["Remote Authentication Dial In User Service", "AAA"]
+aliases: ["Remote Authentication Dial In User Service", "AAA", "RFC 2865"]
 year: 1997
 year_basis: standardized
 question: 2
 status: standard
 one_line:
-  en: "Network equipment asks one central server whether a name and password are good."
-  ja: "名前とパスワードが正しいかを、ネットワーク機器が中央のサーバーに尋ねる。"
+  en: "Network equipment asks one central server whether a user name and password are good."
+  ja: "ユーザー名とパスワードが正しいかを、ネットワーク機器が中央のサーバーに尋ねる。"
 why:
   en: "An internet provider ran modem pools in many cities, and each box had its own list of customers. A new customer had to be typed into all of them. RADIUS kept one list and let every box ask it."
-  ja: "プロバイダーは各地にモデムの束を置き、機器ごとに顧客の一覧を持っていた。新しい顧客は、そのすべてに打ち込む必要がある。RADIUS は一覧を1つにまとめ、どの機器からも尋ねられるようにした。"
+  ja: "インターネットプロバイダーは各地にダイヤルアップ用のモデム設備を置き、機器ごとに顧客の一覧を持っていた。新しい顧客は、そのすべてに打ち込む必要がある。RADIUS は一覧を1つにまとめ、どの機器からも尋ねられるようにした。"
 builds_on: [password]
 still_used:
   en: "Office Wi-Fi, VPNs, internet providers."
-  ja: "職場の Wi-Fi、VPN、プロバイダー。"
+  ja: "職場の Wi-Fi、VPN、インターネットプロバイダー。"
 also:
   question: 4
   note:
-    en: "The reply also says what service the caller gets, and a companion document adds messages for usage records. Three questions share one protocol; what it was reached for was the login check."
+    en: "The reply also says what service the caller gets, and a companion document adds messages for usage records. Three questions share one protocol; people adopted it for the login check."
     ja: "応答には、使えるサービスの内容も入る。利用記録は、別の文書が定めるメッセージで送る。3つの問いが1つの仕組みに同居しているが、必要とされたきっかけはログインの確認だった。"
+unverified:
+  en: "The customer list in each box is our illustration. The RFC says only that dispersed modem pools were a burden to administer and that one user database is best."
+  ja: "機器ごとの顧客一覧は説明のために置いた例。RFC にあるのは、分散したモデムの管理は負担が大きく、利用者の情報は1つにまとめるのがよい、ということだけ。"
 sources:
   - title: "RFC 2058, RADIUS (1997)"
     url: https://www.rfc-editor.org/rfc/rfc2058

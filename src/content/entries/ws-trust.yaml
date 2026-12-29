@@ -5,17 +5,17 @@ year_basis: standardized
 question: 3
 status: historical
 one_line:
-  en: "A way for one program to swap the token it holds for another, also in someone else's name."
-  ja: "プログラムが手元のトークンを別のトークンに交換する手順。ほかの人の名義でも交換できる。"
+  en: "A way for one program to swap the token it holds for another, including one issued in someone else's name."
+  ja: "プログラムが手元のトークンを別のトークンに交換する方式。ほかの人の名義でも交換できる。"
 why:
   en: "A web portal called a second service for the user, and that service saw only the portal. Developers passed the user's name along in a plain field and hoped nobody forged it. WS-Trust set up a counter where the portal exchanges tokens \"on behalf of\" the user."
-  ja: "ポータルが利用者のために別のサービスを呼ぶと、相手に見えるのはポータルだけ。開発者は利用者名をただの項目として渡し、偽造されないことを祈っていた。WS-Trust は、利用者の「代わりに」トークンを交換できる窓口を設けた。"
+  ja: "ポータルが利用者のために別のサービスを呼ぶと、相手に見えるのはポータルだけ。開発者は利用者名を署名も何もない文字列として渡し、偽造されないことを祈っていた。WS-Trust は、利用者の「代わりに」トークンを交換できる窓口を設けた。"
 still_used:
   en: "Older Microsoft and Java enterprise systems."
   ja: "古い Microsoft 系や Java の業務システム。"
 unverified:
   en: "The plain-field shortcut is our illustration, not an example from the specification."
-  ja: "ただの項目で渡すという場面は説明のために置いたもので、仕様の例ではない。"
+  ja: "ただの文字列で渡すという場面は説明のために置いたもので、仕様の例ではない。"
 sources:
   - title: "OASIS, WS-Trust 1.3 (2007)"
     url: https://docs.oasis-open.org/ws-sx/ws-trust/200512/ws-trust-1.3-os.html

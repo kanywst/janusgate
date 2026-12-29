@@ -13,7 +13,7 @@ one_line:
   en: "OAuth 2.0 with its later fixes folded in and its unsafe parts removed."
   ja: "OAuth 2.0 に、その後の修正を取り込み、危ない部分を取り除いたもの。"
 why:
-  en: "To use [[oauth-2]] safely, a developer had to read the 2012 text, then [[pkce]], then several later documents that said which parts of the first to avoid. The draft puts it in one place."
+  en: "To use [[oauth-2]] safely, a developer had to read the 2012 text, then [[pkce]], then several later documents that said which parts of the first to avoid. The draft puts all of this in one place."
   ja: "[[oauth-2]] を安全に使うには、2012年の文書を読み、[[pkce]] を読み、さらに「最初の文書のどこを避けるか」を書いた後の文書をいくつも読む必要があった。この草案は、それを1つにまとめる。"
 builds_on: [oauth-2, pkce]
 still_used:

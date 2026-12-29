@@ -5,18 +5,18 @@ year_basis: standardized
 question: 1
 status: standard
 one_line:
-  en: "A signed XML note in which one site tells another who has just logged in."
-  ja: "「この人がログインした」と、あるサイトが別のサイトに伝える、署名付きの XML の書面。"
+  en: "A signed note in which one site tells another who has just logged in."
+  ja: "「この人がログインした」と、あるサイトが別のサイトに伝える、署名付きの XML 文書 (アサーション)。"
 why:
-  en: "A [[session-cookie|session cookie]] is never sent to another domain, so an employee who had logged in at work had to log in again at the travel agency's site. Companies built one-off bridges, one per partner. SAML gave them one format for the note."
-  ja: "[[session-cookie]] は別のドメインには送られない。職場でログインした社員も、旅行会社のサイトではまたログインする。企業は取引先ごとに専用のつなぎを作っていた。SAML は、伝える書面の形を1つにした。"
+  en: "A [[session-cookie|session cookie]] is never sent to another domain, so an employee who had logged in at work had to log in again at the travel agency's site. Companies built one-off bridges, one per partner. SAML gave them one format, in XML, for the note."
+  ja: "[[session-cookie]] は別のドメインには送られない。職場でログインした社員も、旅行会社のサイトではまたログインする。企業は取引先ごとに専用のつなぎを作っていた。SAML は、伝える文書の形式を1つにした。"
 builds_on: [x509, session-cookie]
 still_used:
   en: "Company single sign-on, universities, government portals."
-  ja: "企業のシングルサインオン、大学、行政のポータル。"
+  ja: "企業のシングルサインオン (1回のログインで複数のサービスを使う仕組み)、大学、行政のポータル。"
 unverified:
   en: "The date of version 1.0 comes from the revision notes in the 1.1 and 2.0 specifications. We could not open the 1.0 text itself."
-  ja: "1.0 の日付は、1.1 と 2.0 の仕様にある改訂履歴による。1.0 の本文は開けていない。"
+  ja: "1.0 の日付は、1.1 と 2.0 の仕様にある改訂履歴による。1.0 の本文は入手できず、確認していない。"
 sources:
   - title: "OASIS, SAML V1.1 (2003, zip)"
     url: https://groups.oasis-open.org/higherlogic/ws/public/download/3400/oasis-sstc-saml-1.0.zip

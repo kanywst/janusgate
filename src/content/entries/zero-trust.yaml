@@ -1,6 +1,6 @@
 name: "Zero trust"
 name_ja: "ゼロトラスト"
-aliases: ["ZTA", "zero trust architecture", "BeyondCorp", "NIST SP 800-207", "perimeterless", "境界防御"]
+aliases: ["ZTA", "zero trust architecture", "BeyondCorp", "NIST SP 800-207", "perimeterless", "境界防御", "NIST 800-207", "ZTNA"]
 year: 2020
 year_basis: published
 question: 4
@@ -9,12 +9,12 @@ one_line:
   en: "Being inside the office network earns you nothing; every request is checked."
   ja: "社内のネットワークにいるだけでは信用しない。要求を1つずつ確かめる。"
 why:
-  en: "Companies guarded the edge of the network and trusted whatever was inside. Once an intruder got in through one laptop, everything was open. Google described moving its staff off the trusted network in 2014, and NIST turned the idea into a common description in 2020."
-  ja: "会社はネットワークの境目を守り、内側はすべて信用していた。1台のノート PC から入られれば、全部が開いている。Google は2014年に、社員を「信用されたネットワーク」から外す取り組みを発表した。NIST は2020年に、考え方を共通の文書にまとめた。"
+  en: "Companies guarded the edge of the network and trusted whatever was inside. Once an intruder got in through one laptop, everything was open. Google described moving its staff off the trusted network in 2014, and NIST, the US standards agency, turned the idea into a common description in 2020."
+  ja: "会社はネットワークの境目を守り、内側はすべて信用していた。1台のノート PC から侵入されれば、あとは何にでも手が届いた。Google は2014年に、社員が「信用された社内ネットワーク」に頼らずに働けるようにする取り組みを発表した。NIST (米国立標準技術研究所) は2020年に、考え方を共通の文書にまとめた。"
 builds_on: [least-privilege, pdp-pep]
 still_used:
-  en: "Company remote access, US government policy, a great many product names."
-  ja: "企業のリモートアクセス、米政府の方針、数多くの製品名。"
+  en: "Company remote access, US government policy, and many products sold under the name."
+  ja: "企業のリモートアクセス、米政府の方針、この名前を付けた多くの製品。"
 origin:
   en: "The term was coined by John Kindervag while at the analyst firm Forrester, according to NIST. Vendors use it for very different products."
   ja: "NIST によれば、この言葉は調査会社 Forrester にいた John Kindervag が作った。ベンダーはまったく違う製品にもこの名前を使う。"

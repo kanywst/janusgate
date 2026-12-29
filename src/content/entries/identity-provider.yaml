@@ -1,6 +1,6 @@
 name: "Identity provider"
 name_ja: "アイデンティティプロバイダー"
-aliases: ["IdP", "IDP", "OP", "OpenID provider", "認証基盤"]
+aliases: ["IdP", "IDP", "OP", "OpenID provider", "認証基盤", "Okta", "Entra ID", "Azure AD", "Auth0", "Keycloak", "relying party", "service provider", "federated identity", "RP"]
 year: 2005
 year_basis: published
 question: 1
@@ -9,8 +9,8 @@ one_line:
   en: "The one service that logs people in and then tells other sites who they are."
   ja: "人をログインさせ、それが誰かをほかのサイトに伝える役のサービス。"
 why:
-  en: "Every web application kept its own table of names and passwords, so someone who left the company had to be deleted from each. Moving the login to one service left the applications with a single question to ask: who is this?"
-  ja: "ウェブアプリはどれも名前とパスワードの表を抱えていて、退職者が出ると1つずつ消して回った。ログインを1つのサービスに移すと、アプリは「これは誰か」と尋ねるだけで済む。"
+  en: "Every web application kept its own table of user names and passwords, so someone who left the company had to be deleted from each. Moving the login to one service left the applications with a single question to ask: who is this?"
+  ja: "ウェブアプリはどれもユーザー名とパスワードの表を抱えていて、退職者が出ると1つずつ消して回った。ログインを1つのサービスに移すと、アプリは「これは誰か」と尋ねるだけで済む。"
 builds_on: [saml]
 still_used:
   en: "Okta, Microsoft Entra ID, Google and Keycloak are products that fill this role."
@@ -18,8 +18,8 @@ still_used:
 also:
   question: 2
   note:
-    en: "The provider also checks the proof, but the sites behind it never see that. What reaches them is only the answer to \"who?\"."
-    ja: "証明を確かめるのもこのサービスだが、後ろのサイトからは見えない。届くのは「誰なのか」の答えだけ。"
+    en: "The provider also checks the proof. The sites behind it never see the password or key itself. They get the answer to \"who?\", sometimes with a note on how the person logged in."
+    ja: "証明を確かめるのもこのサービスで、パスワードや鍵そのものは後ろのサイトには届かない。届くのは「誰なのか」の答えで、どうやってログインしたかが添えられることもある。"
 unverified:
   en: "The year is that of SAML 2.0. The term may be older."
   ja: "年は SAML 2.0 のもの。言葉自体はもっと古い可能性がある。"

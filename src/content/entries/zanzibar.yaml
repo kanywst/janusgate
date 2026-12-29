@@ -16,7 +16,7 @@ still_used:
   ja: "Google の社内と、OpenFGA など論文を手本にした製品。"
 unverified:
   en: "We read the abstract. The state of affairs before Zanzibar is our reading of it."
-  ja: "読んだのは要旨。Zanzibar より前の状況は、そこからの読み取り。"
+  ja: "読んだのは要旨。Zanzibar より前の状況は、要旨から当サイトが推測したもの。"
 sources:
   - title: "Zanzibar: Google's Consistent, Global Authorization System (2019)"
     url: https://www.usenix.org/conference/atc19/presentation/pang

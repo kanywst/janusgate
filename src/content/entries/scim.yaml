@@ -1,16 +1,16 @@
 name: "SCIM"
-aliases: ["System for Cross-domain Identity Management", "provisioning", "deprovisioning", "joiner mover leaver", "プロビジョニング"]
+aliases: ["System for Cross-domain Identity Management", "provisioning", "deprovisioning", "joiner mover leaver", "プロビジョニング", "RFC 7643", "RFC 7644"]
 year: 2015
 year_basis: standardized
 question: 1
 status: standard
 one_line:
   en: "A company's directory creates, updates and removes accounts in other services automatically."
-  ja: "会社の名簿が、ほかのサービスのアカウントを自動で作り、直し、消す。"
+  ja: "会社の名簿が、ほかのサービスのアカウントを自動で作成、更新、削除する。"
 why:
   en: "On someone's first day, an administrator made accounts in each cloud service by hand. On their last day some were forgotten. Every service had its own API for this, so connecting ten meant writing ten programs."
   ja: "入社の日、管理者はクラウドのサービスごとに手でアカウントを作った。退社の日には、消し忘れが出た。サービスごとに API が違い、10個つなぐには10本のプログラムが要った。"
-builds_on: [ldap]
+builds_on: [ldap, identity-provider]
 still_used:
   en: "Business software connected to a company's identity provider."
   ja: "会社の IdP とつながる業務ソフト。"
@@ -18,7 +18,7 @@ also:
   question: 5
   note:
     en: "Security teams buy it to switch off people who leave, which is stopping. The protocol itself only keeps the record of who exists; whether a running session ends is up to the service."
-    ja: "セキュリティ担当が導入する目的は、退職者を止めること。だが手順そのものは「誰がいるか」の記録を合わせるだけで、使用中のセッションが切れるかはサービス次第。"
+    ja: "セキュリティ担当が導入する目的は、退職者のアクセスを止めること。だがプロトコルそのものは「誰がいるか」の記録を合わせるだけで、使用中のセッションが切れるかはサービス次第。"
 sources:
   - title: "RFC 7643, SCIM Core Schema (2015)"
     url: https://www.rfc-editor.org/rfc/rfc7643

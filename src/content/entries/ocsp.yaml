@@ -1,5 +1,5 @@
 name: "OCSP"
-aliases: ["Online Certificate Status Protocol", "OCSP stapling", "Must-Staple"]
+aliases: ["Online Certificate Status Protocol", "OCSP stapling", "Must-Staple", "RFC 6960"]
 year: 1999
 year_basis: standardized
 question: 5
@@ -9,11 +9,11 @@ one_line:
   ja: "ある証明書がまだ有効かを、発行者にその場で尋ねる。"
 why:
   en: "A [[crl|revocation list]] is published every few hours or days, and a bank moving a large sum could not wait for the next one. OCSP replaced downloading the list with one question about one certificate."
-  ja: "[[crl|失効リスト]]は数時間から数日おきにしか出ない。大金を動かす銀行は、次の一覧を待てない。OCSP は、一覧を落とす代わりに、1枚の証明書について1回尋ねる。"
+  ja: "[[crl|失効リスト]]は数時間から数日おきにしか出ない。大金を動かす銀行は、次の一覧を待てない。OCSP は、一覧をダウンロードする代わりに、1枚の証明書について1回尋ねる。"
 builds_on: [crl]
 still_used:
   en: "Shrinking. Each question tells the issuer which site you visit, and Let's Encrypt switched its service off in August 2025."
-  ja: "縮小中。尋ねるたびに、どのサイトを見ているかが発行者に伝わる。Let's Encrypt は2025年8月に提供を終えた。"
+  ja: "使われなくなりつつある。尋ねるたびに、どのサイトを見ているかが発行者に伝わる。Let's Encrypt は2025年8月に提供を終えた。"
 sources:
   - title: "RFC 2560, Online Certificate Status Protocol (1999)"
     url: https://www.rfc-editor.org/rfc/rfc2560

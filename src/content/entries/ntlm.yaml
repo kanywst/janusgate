@@ -5,15 +5,15 @@ year_basis: shipped
 question: 2
 status: product
 one_line:
-  en: "Windows' older way to log in to another machine: the server sends a random number, and you answer with a value computed from your password."
+  en: "Windows' older way to log in to another machine: the server sends a random number, and your computer answers with a value computed from your password."
   ja: "Windows の古いログイン方式。サーバーが乱数を送り、パスワードから計算した値で答える。"
 why:
   en: "Office PCs shared files and printers, and sending the [[password|password]] across the office network would have shown it to every machine on the same cable. NTLM proves you know it without sending it."
   ja: "職場の PC がファイルやプリンターを共有するようになった。[[password|パスワード]]をそのまま流せば、同じケーブルにつながる全員に見える。NTLM は、送らずに「知っている」ことを示す。"
 builds_on: [password]
 still_used:
-  en: "Still in Windows, but deprecated. Microsoft removed NTLMv1 from Windows 11 24H2 and Windows Server 2025."
-  ja: "今も Windows に残るが、非推奨。NTLMv1 は Windows 11 24H2 と Windows Server 2025 で削除された。"
+  en: "Still in Windows, but deprecated. Microsoft removed NTLMv1 from Windows 11 24H2 and Windows Server 2025. [[active-directory|Active Directory]] domains use [[kerberos]] first."
+  ja: "今も Windows に残るが、非推奨。NTLMv1 は Windows 11 24H2 と Windows Server 2025 で削除された。[[active-directory]] のドメインでは、先に [[kerberos]] が使われる。"
 unverified:
   en: "The year is that of the first Windows NT. We have not found a primary source for NTLM's own release date."
   ja: "年は最初の Windows NT のもの。NTLM 自体の公開時期を示す一次情報は見つかっていない。"

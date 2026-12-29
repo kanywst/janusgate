@@ -9,7 +9,7 @@ one_line:
   ja: "プログラムのファイルに付ける印。起動した人ではなく、ファイルの所有者の権限で動くようになる。"
 why:
   en: "Some programs must read a file that their users may not open directly. One example is the file that records how much computer time each person used: you may see your own line, not everyone's. Dennis Ritchie's answer was to lend the owner's rights to the program, and only while it runs."
-  ja: "利用者には直接開かせたくないが、プログラム経由なら見せてよいファイルがある。たとえば、各自の計算機の使用時間を記録したファイル。自分の分は見てよいが、全員の分は見せられない。Dennis Ritchie は、プログラムが動いている間だけ所有者の権限を貸すことにした。"
+  ja: "利用者には直接開かせたくないが、プログラム経由なら見せてよいファイルがある。たとえば、各自のコンピューターの使用時間を記録したファイル。自分の分は見てよいが、全員の分は見せられない。Dennis Ritchie は、プログラムが動いている間だけ所有者の権限を貸すことにした。"
 still_used:
   en: "Unix, Linux and macOS, in commands such as sudo."
   ja: "Unix、Linux、macOS。sudo などのコマンド。"

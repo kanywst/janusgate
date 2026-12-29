@@ -15,6 +15,9 @@ builds_on: [ws-trust, oauth-2]
 still_used:
   en: "Microservices, cloud login for workloads, agents calling tools."
   ja: "マイクロサービス、クラウドのワークロード認証、ツールを呼ぶエージェント。"
+unverified:
+  en: "That developers forwarded the same token is general knowledge; the RFC does not say it."
+  ja: "同じトークンを転送していたという背景は一般に知られている話で、RFC には書かれていない。"
 sources:
   - title: "RFC 8693, OAuth 2.0 Token Exchange (2020)"
     url: https://www.rfc-editor.org/rfc/rfc8693

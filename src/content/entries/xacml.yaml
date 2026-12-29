@@ -8,12 +8,12 @@ one_line:
   en: "An XML language for writing access rules, and for asking whether a request passes them."
   ja: "アクセスの規則を書き、ある要求が通るかを尋ねるための、XML の言語。"
 why:
-  en: "Each product stored its access rules in its own format, and an auditor who asked \"who can see this?\" had to read them all. XACML gave the rules one language and gave the [[pdp-pep|PDP and PEP]] a common question and answer."
-  ja: "製品ごとに規則の書き方が違い、「これを見られるのは誰か」と聞かれた監査担当は、全部を読み解くしかなかった。XACML は規則の言語を1つにし、[[pdp-pep|PDP と PEP]] の間の質問と答えの形も揃えた。"
+  en: "Each product stored its access rules in its own format, and an auditor who asked \"who can see this?\" had to read them all. XACML gave the rules one language and gave [[pdp-pep|the part that asks and the part that decides]] a common question and answer."
+  ja: "製品ごとに規則の書き方が違い、「これを見られるのは誰か」と聞かれた監査担当は、全部を読み解くしかなかった。XACML は規則の言語を1つにし、[[pdp-pep|尋ねる側と決める側]]の間の質問と答えの形も揃えた。"
 builds_on: [pdp-pep]
 still_used:
-  en: "Some government, health and bank systems. New projects usually choose smaller languages."
-  ja: "政府、医療、銀行の一部のシステム。新しい開発では、もっと小さな言語を選ぶことが多い。"
+  en: "Some government, health and bank systems."
+  ja: "政府、医療、銀行の一部のシステム。"
 sources:
   - title: "OASIS, XACML Version 1.0 (2003)"
     url: https://groups.oasis-open.org/higherlogic/ws/public/download/2406/oasis-xacml-1.0.pdf

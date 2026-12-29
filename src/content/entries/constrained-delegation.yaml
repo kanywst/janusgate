@@ -10,8 +10,8 @@ one_line:
   ja: "Windows のサービスが、利用者の名義でチケットを取れる。ただし、一覧にあるサービスの分だけ。"
 why:
   en: "A web server had to open the user's files on another machine. With plain [[kerberos]] forwarding, the user handed over a ticket good for everything, so breaking into that one web server was enough to become every visitor. Microsoft's extension narrows what can be done in the user's name."
-  ja: "ウェブサーバーが、別の機械にある利用者のファイルを開く必要があった。普通の [[kerberos]] の転送では、何にでも使えるチケットを渡すことになる。そのサーバーに侵入すれば、訪れた全員になりすませる。Microsoft の拡張は、利用者の名義でできることを狭めた。"
-builds_on: [kerberos]
+  ja: "ウェブサーバーが、別のサーバーにある利用者のファイルを開く必要があった。普通の [[kerberos]] の転送では、何にでも使えるチケットを渡すことになる。そのサーバーに侵入すれば、訪れた全員になりすませる。Microsoft の拡張は、利用者の名義でできることを狭めた。"
+builds_on: [kerberos, active-directory]
 still_used:
   en: "Windows web applications in front of file and database servers."
   ja: "ファイルサーバーやデータベースの手前に置く Windows のウェブアプリ。"

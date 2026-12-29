@@ -11,12 +11,12 @@ draft:
   version: "03"
   date: "2026-10-30"
 one_line:
-  en: "A program's signed name tag, plus a fresh signature on each request to show the tag is its own."
-  ja: "プログラムの署名付きの名札。要求ごとに新しい署名を添えて、自分の名札だと示す。"
+  en: "A program's signed name tag, plus a short-lived signature showing that the tag is its own."
+  ja: "プログラムの署名付きの名札。有効期間の短い署名を添えて、自分の名札だと示す。"
 why:
-  en: "Between services, [[mtls|mutual TLS]] proves identity only as far as the next proxy that opens the connection, and a plain token works for anyone who copies it. This pair keeps the proof inside the request, so it survives the proxies. It is tied to one request and expires within minutes, which makes a copy much harder to reuse."
-  ja: "サービス間の [[mtls]] が証明になるのは、接続を開く次のプロキシまで。ただのトークンは、写した者が誰でも使える。この組み合わせは証明を要求の中に入れるので、プロキシを越えても残る。証明は1つの要求に結び付き、数分で切れるので、写しても使い回しにくい。"
-builds_on: [svid, dpop]
+  en: "Between services, [[mtls|mutual TLS]] proves identity only as far as the next proxy that opens the connection, and a plain token works for anyone who copies it. This pair keeps the proof inside the request, so it survives the proxies. The tag lasts hours. The signature lasts minutes and can be tied to one request, which makes a copy much harder to reuse."
+  ja: "サービス間の [[mtls]] で身元を証明できるのは、暗号化を解く次のプロキシまで。ただのトークンは、コピーした人なら誰でも使える。この組み合わせは証明を要求の中に入れるので、プロキシを越えても残る。名札は数時間使える。署名は数分で切れ、1つの要求に結び付けることもできるので、コピーしても使い回しにくい。"
+builds_on: [wimse, svid, dpop, jwt, mtls]
 still_used:
   en: "Not final."
   ja: "未確定。"

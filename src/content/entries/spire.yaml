@@ -5,11 +5,11 @@ year_basis: shipped
 question: 2
 status: product
 one_line:
-  en: "The software that checks what a program really is, then hands it its SVID."
-  ja: "プログラムの正体を確かめてから、SVID を渡すソフトウェア。"
+  en: "The software that checks what a running program really is, then hands it a document proving its name."
+  ja: "プログラムの正体を確かめてから、身分証 (SVID) を渡すソフトウェア。"
 why:
   en: "To fetch a secret safely, a program first needed another secret, and that one had to be stored somewhere too. SPIRE looks at facts the program cannot choose, such as which machine and which account it runs under, and gives the [[svid]] only to a match."
-  ja: "秘密を安全に受け取るには、プログラムは先に別の秘密を持っていなければならず、それもどこかに置く必要があった。SPIRE は、どの機械のどのアカウントで動いているかなど、プログラム自身では選べない事実を見て、合うものにだけ [[svid]] を渡す。"
+  ja: "秘密を安全に受け取るには、プログラムは先に別の秘密を持っていなければならず、それもどこかに置く必要があった。SPIRE は、どのマシンのどのアカウントで動いているかなど、プログラム自身では選べない事実を見て、合うものにだけ [[svid]] を渡す。"
 builds_on: [spiffe, svid]
 still_used:
   en: "Companies running their own SPIFFE setup."

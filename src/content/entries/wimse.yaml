@@ -10,11 +10,11 @@ draft:
   version: "09"
   date: "2026-11-17"
 one_line:
-  en: "Work on a shared way for programs in different clouds and companies to recognize each other."
+  en: "A shared way, still being written, for programs in different clouds and companies to recognize each other."
   ja: "別々のクラウドや会社で動くプログラムが、互いを見分ける共通の方法を作る取り組み。"
 why:
-  en: "Every cloud names its programs in its own way, and [[spiffe]] works among those who adopt it. When a request crosses from one platform to another, engineers glue the two together by hand. The IETF group writes down the common parts: names, credentials and how they travel along a chain of calls."
-  ja: "クラウドごとにプログラムの名前の付け方が違い、[[spiffe]] は採用した者同士でだけ通じる。要求が別の基盤へ渡るところは、技術者が手作業でつないでいる。IETF のこのグループは、名前、資格情報、呼び出しの連鎖での運び方という共通部分を文書にしている。"
+  en: "Every cloud names its programs in its own way, and [[spiffe]] works among those who adopt it. When a request crosses from one platform to another, engineers glue the two together by hand. A group at the IETF, which writes internet standards, is writing down the common parts: names, credentials and how they travel along a chain of calls."
+  ja: "クラウドごとにプログラムの名前の付け方が違い、[[spiffe]] は採用した者同士でだけ通じる。要求が別の基盤へ渡るところは、技術者が手作業でつないでいる。IETF (インターネット技術の標準化団体) のグループは、名前、資格情報、サービスからサービスへの引き継ぎ方という共通部分を文書にしている。"
 builds_on: [spiffe]
 still_used:
   en: "Not final. Read by people who design service platforms."
@@ -23,7 +23,7 @@ also:
   question: 2
   note:
     en: "The working group covers names, proof and context passing, which are three of the five questions. We place the architecture under \"who?\" and list its token on its own."
-    ja: "このグループは名前、証明、文脈の引き継ぎを扱い、5つの問いのうち3つにまたがる。全体の設計は「誰なのか」に置き、トークンは別の項目にした。"
+    ja: "このグループは名前、証明、呼び出し元の情報の引き継ぎを扱い、5つの問いのうち3つにまたがる。全体の設計は「誰なのか」に置き、トークンは別の項目にした。"
 sources:
   - title: "draft-ietf-wimse-arch"
     url: https://datatracker.ietf.org/doc/draft-ietf-wimse-arch/

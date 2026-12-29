@@ -1,6 +1,6 @@
 name: "Session cookie"
 name_ja: "セッション Cookie"
-aliases: ["cookie", "Set-Cookie", "session ID", "web session", "クッキー", "セッション"]
+aliases: ["cookie", "Set-Cookie", "session ID", "web session", "クッキー", "セッション", "RFC 6265"]
 year: 1997
 year_basis: standardized
 question: 2

@@ -6,11 +6,11 @@ year_basis: standardized
 question: 1
 status: standard
 one_line:
-  en: "An app introduces itself to a login server by machine and gets an identifier back."
-  ja: "アプリがログインサーバーに自動で名乗り、識別子を受け取る。"
+  en: "An app registers itself with a login server automatically and gets an identifier back."
+  ja: "アプリが自分をログインサーバーに自動で登録し、識別子を受け取る。"
 why:
   en: "A developer filled in a web form at each service to get an identifier for an app. That works for ten services, not for an app that must talk to servers its author has never heard of. DCR turned the form into a request."
-  ja: "開発者は、アプリの識別子をもらうために、サービスごとに登録フォームを埋めていた。10か所ならできるが、作者も知らないサーバーと話すアプリでは無理だ。DCR は、フォームを1つの要求に置き換えた。"
+  ja: "開発者は、アプリの識別子をもらうために、サービスごとに登録フォームを埋めていた。10か所ならできるが、作者も知らないサーバーにつなぐアプリでは無理だ。DCR は、フォームへの入力を、アプリが自動で送る API リクエストに置き換えた。"
 builds_on: [oauth-2]
 still_used:
   en: "Open banking, some AI tool connections. The MCP specification now marks it as deprecated."

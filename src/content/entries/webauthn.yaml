@@ -1,13 +1,13 @@
 name: "WebAuthn and FIDO2"
 name_ja: "WebAuthn と FIDO2"
-aliases: ["Web Authentication", "FIDO2", "CTAP", "CTAP2", "passwordless", "パスワードレス", "生体認証"]
+aliases: ["Web Authentication", "FIDO2", "CTAP", "CTAP2", "passwordless", "パスワードレス", "生体認証", "biometrics", "phishing-resistant", "security key", "YubiKey", "セキュリティキー"]
 year: 2019
 year_basis: standardized
 question: 2
 status: standard
 one_line:
-  en: "A website asks your phone, laptop or security key to sign a challenge, and you confirm with a finger, face or PIN."
-  ja: "サイトが、スマートフォン、PC、セキュリティキーに署名を求める。本人は指紋、顔、PIN で承認する。"
+  en: "A website asks your phone, laptop or security key to sign a random number, and you confirm with a finger, face or PIN."
+  ja: "サイトが、スマートフォン、PC、セキュリティキーに、乱数への署名を求める。本人は指紋、顔、PIN で承認する。"
 why:
   en: "[[fido-u2f]] stopped fake login pages but was only a second step after the [[password|password]]. WebAuthn put the same kind of signature into browsers as a standard call, and made it strong enough to be the only step."
   ja: "[[fido-u2f]] は偽のログイン画面を防いだが、[[password|パスワード]]のあとの2段階目でしかなかった。WebAuthn は、同じ種類の署名をブラウザーの標準機能にし、それだけでログインできる強さにした。"

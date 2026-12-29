@@ -1,5 +1,5 @@
 name: "SPIFFE"
-aliases: ["Secure Production Identity Framework for Everyone", "SPIFFE ID", "trust domain", "workload identity", "workload", "ワークロードアイデンティティ"]
+aliases: ["Secure Production Identity Framework for Everyone", "SPIFFE ID", "trust domain", "workload identity", "workload", "ワークロードアイデンティティ", "service mesh", "サービスメッシュ"]
 year: 2017
 year_basis: published
 question: 1
@@ -8,8 +8,8 @@ one_line:
   en: "A common way to give every running program a name of its own."
   ja: "動いているプログラムの1つ1つに、固有の名前を付ける共通の方法。"
 why:
-  en: "Services recognized each other by network address. Then containers began to start, move and vanish within minutes, and the address of the billing service at noon belonged to something else by one. SPIFFE names the program instead of the machine it happens to be on."
-  ja: "サービスは、互いをネットワークのアドレスで見分けていた。ところがコンテナは数分で起動し、移動し、消える。正午に課金サービスだったアドレスが、1時には別の何かのものになる。SPIFFE は、たまたま載っている機械ではなく、プログラムに名前を付ける。"
+  en: "Services recognized each other by network address. Then containers began to start, move and vanish within minutes, and the address of the billing service at noon belonged to something else by one o'clock. SPIFFE names the program instead of the machine it happens to be on."
+  ja: "サービスは、互いを IP アドレスで見分けていた。ところがコンテナは数分で起動し、移動し、消える。正午に課金サービスだったアドレスが、1時には別の何かのものになる。SPIFFE は、たまたま載っているマシンではなく、プログラムに名前を付ける。"
 builds_on: [x509]
 still_used:
   en: "Service meshes, large cloud-native companies, workload login at cloud providers."

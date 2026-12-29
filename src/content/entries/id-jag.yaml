@@ -1,5 +1,5 @@
 name: "Identity Assertion JWT Authorization Grant"
-aliases: ["ID-JAG", "Cross-App Access", "XAA", "identity assertion authorization grant"]
+aliases: ["ID-JAG", "Cross-App Access", "XAA", "identity assertion authorization grant", "Enterprise-Managed Authorization"]
 year: 2024
 year_basis: first-draft
 question: 3
@@ -13,12 +13,18 @@ one_line:
   en: "A company's login service, not each employee, approves one work app using another."
   ja: "仕事のアプリが別のアプリを使うことを、社員1人ずつではなく、会社のログインサービスが承認する。"
 why:
-  en: "Every employee clicked \"allow\" for each pair of work apps, and the company's login service could not see those links. Both apps already trust the same [[identity-provider|identity provider]], so this draft lets it hand one app a note that the other accepts."
-  ja: "社員は、仕事のアプリの組み合わせごとに「許可」を押していた。会社のログインサービスからは、その接続が見えなかった。どちらのアプリも同じ[[identity-provider|IdP]] を信頼している。この草案では、IdP が片方のアプリに、もう片方が受け入れる書面を渡せる。"
-builds_on: [identity-chaining, token-exchange, openid-connect]
+  en: "Every employee clicked \"allow\" for each pair of work apps, and the company's login service could not see those links. Both apps already trust the same [[identity-provider|identity provider]], so this draft lets it hand one app a signed note that the other accepts."
+  ja: "社員は、仕事のアプリの組み合わせごとに「許可」を押していた。会社のログインサービスからは、その接続が見えなかった。どちらのアプリも同じ [[identity-provider|IdP]] を信頼している。この草案では、IdP が片方のアプリに、もう片方が受け入れる署名付きのトークンを渡せる。"
+builds_on: [identity-chaining, token-exchange, openid-connect, identity-provider]
 still_used:
   en: "Not final. The MCP project has an extension for company-managed access."
   ja: "未確定。MCP プロジェクトには、会社が管理するアクセスのための拡張がある。"
+origin:
+  en: "The IETF draft itself says the pattern is informally called Cross-App Access (XAA). Okta uses that name for its product feature."
+  ja: "この仕組みは通称 Cross-App Access (XAA) と呼ばれると、IETF の草案自体が書いている。Okta は自社の機能名にも使っている。"
+unverified:
+  en: "That Okta uses the name for its own feature is general knowledge; the draft does not say it. We have not found who used the name first."
+  ja: "Okta が機能名に使っている点は一般に知られている話で、草案には書かれていない。誰が最初に使った名前かは分かっていない。"
 sources:
   - title: "draft-ietf-oauth-identity-assertion-authz-grant"
     url: https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/

@@ -7,7 +7,7 @@ question: 1
 status: standard
 one_line:
   en: "A design for one worldwide address book of people, organizations and machines."
-  ja: "人、組織、機械を載せる、世界で1つの住所録の設計。"
+  ja: "人、組織、機械を載せる、世界で1つの名簿 (ディレクトリ) の設計。"
 why:
   en: "Every mail system and company kept its own list of people, and finding someone elsewhere meant asking a human. The telephone standards bodies designed a shared directory in which every entry has one unique name, from country down to person."
   ja: "メールシステムも会社も自前の名簿を持ち、よその誰かを探すには人に尋ねるしかなかった。電話の標準化団体は、国から個人まで、どの項目にも一意の名前が付く共有の名簿を設計した。"

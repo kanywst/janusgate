@@ -7,7 +7,7 @@ question: 5
 status: standard
 one_line:
   en: "An API asks the issuer whether a token is still good and what it stands for."
-  ja: "API が発行元に、このトークンはまだ有効か、何を表すかを尋ねる。"
+  ja: "API が発行者に、このトークンはまだ有効か、何を表すかを尋ねる。"
 why:
   en: "An API that received a random token could not read anything from it, so teams shared a database or invented a private call. A signed token avoids the call, but also hides that it was cancelled a minute ago. Introspection standardized the question."
   ja: "乱数のトークンを受け取った API は、中身を読めない。チームごとにデータベースを共有したり、独自の問い合わせを作ったりしていた。署名付きのトークンなら問い合わせは要らないが、1分前に取り消されたことにも気付けない。この仕様は、尋ね方を1つにした。"

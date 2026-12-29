@@ -1,6 +1,6 @@
 name: "AI agent identity"
-name_ja: "AI エージェントの身元"
-aliases: ["AIMS", "AI Identity Management System", "draft-ietf-wimse-aims", "draft-klrc-aiagent-auth", "agent authentication", "agentic identity", "non-human identity", "NHI", "エージェント認証"]
+name_ja: "AI エージェントのアイデンティティ"
+aliases: ["AIMS", "AI Identity Management System", "draft-ietf-wimse-aims", "draft-klrc-aiagent-auth", "agent authentication", "agentic identity", "non-human identity", "NHI", "エージェント認証", "エージェントの身元"]
 year: 2026
 year_basis: first-draft
 question: 1
@@ -16,7 +16,7 @@ one_line:
 why:
   en: "Agents were started with a person's own login or a shared key, so the records could not show whether the person or the agent had acted. The draft invents no new protocol. It shows how [[wimse]], [[spiffe]] and [[oauth-2]] already cover most of the need, and where they do not."
   ja: "エージェントは、人のログインや共有の鍵で動かされていた。記録を見ても、やったのが人なのかエージェントなのか分からない。この草案は新しい方式を作らない。[[wimse]]、[[spiffe]]、[[oauth-2]] で必要の大半を満たせること、足りないのはどこかを示す。"
-builds_on: [wimse, spiffe]
+builds_on: [wimse, spiffe, oauth-2]
 still_used:
   en: "Not final. The IETF working group adopted it in 2026, and NIST published a concept paper on the same problem."
   ja: "未確定。2026年に IETF の作業部会が採択した。NIST も同じ問題の構想文書を出している。"
@@ -27,7 +27,7 @@ also:
     ja: "エージェントの後ろにいる人も同じくらい大事で、それは「誰の代わりか」の問い。ここでは2つに分け、エージェントの名前はこの項目、人の許可の引き継ぎは「エージェントへの委任」に置いた。"
 unverified:
   en: "That records cannot tell a person from an agent is our reading. The draft itself argues against static keys because they carry no identity."
-  ja: "記録で人とエージェントを区別できないという点は、こちらの読み取り。草案自身は、固定の鍵は身元を示さないとして退けている。"
+  ja: "記録で人とエージェントを区別できないという点は、当サイトの解釈。草案自身は、固定の鍵は身元を示さないとして退けている。"
 sources:
   - title: "draft-ietf-wimse-aims, AI Identity Management System"
     url: https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/

@@ -6,10 +6,10 @@ question: 1
 status: product
 one_line:
   en: "Microsoft's directory of a company's people and computers, with the login service built in."
-  ja: "会社の人とコンピューターを載せた Microsoft の名簿。ログインの仕組みも入っている。"
+  ja: "会社の社員とコンピューターを登録する、Microsoft 製の名簿 (ディレクトリ)。ログインの仕組みも入っている。"
 why:
-  en: "Files, mail and printers each wanted to know the staff, and administrators kept the same names in several places. Windows 2000 put one directory behind all of them, read with [[ldap]] and logged in to with [[kerberos]]."
-  ja: "ファイル、メール、プリンターがそれぞれ社員を知る必要があり、管理者は同じ名前を何か所にも登録していた。Windows 2000 は、その裏に名簿を1つ置いた。引くには [[ldap]]、ログインには [[kerberos]] を使う。"
+  en: "Windows NT kept a company's users and computers in a domain, but large companies had to split theirs into many domains and link them by hand. Windows 2000 replaced that with one directory that can cover the whole company, read with [[ldap]] and logged in to with [[kerberos]]."
+  ja: "Windows NT は利用者とコンピューターを「ドメイン」にまとめていたが、大きな会社ではいくつものドメインに分け、手作業でつなぐしかなかった。Windows 2000 は、それを会社全体を載せられる1つの名簿に置き換えた。引くには [[ldap]]、ログインには [[kerberos]] を使う。"
 builds_on: [ldap, kerberos]
 still_used:
   en: "Most companies that run Windows PCs."

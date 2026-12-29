@@ -1,6 +1,6 @@
 name: "Shared Signals and CAEP"
 name_ja: "Shared Signals と CAEP"
-aliases: ["SSF", "Shared Signals Framework", "CAEP", "Continuous Access Evaluation Profile", "RISC", "continuous access evaluation", "CAE", "SET", "Security Event Token", "継続的アクセス評価"]
+aliases: ["SSF", "Shared Signals Framework", "CAEP", "Continuous Access Evaluation Profile", "RISC", "continuous access evaluation", "CAE", "SET", "Security Event Token", "継続的アクセス評価", "RFC 8417"]
 year: 2025
 year_basis: standardized
 question: 5
@@ -10,8 +10,8 @@ one_line:
   ja: "ノート PC が盗まれたなど、利用者や端末の状況が変わったら、サービス同士がすぐ知らせ合う。"
 why:
   en: "Access was checked once, at login. If the laptop was stolen an hour later, the login service knew and the ten open applications did not. A Google engineer proposed in 2019 that each side publish such events and the others subscribe."
-  ja: "アクセスの確認は、ログインのときの1回だけだった。1時間後にノート PC が盗まれても、知っているのはログインサービスだけで、開いている10個のアプリは知らない。2019年、Google の技術者が、出来事を互いに発行し、購読し合う方式を提案した。"
-builds_on: [backchannel-logout, jwt]
+  ja: "アクセスの確認は、ログインのときの1回だけだった。1時間後にノート PC が盗まれても、知っているのはログインサービスだけで、ログイン中の10個のアプリは知らない。2019年、Google の技術者が、こうした変化をイベントとして配信し、互いに受け取る方式を提案した。"
+builds_on: [jwt]
 still_used:
   en: "Large identity and device-management products."
   ja: "大手の認証製品や端末管理製品。"

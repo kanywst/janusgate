@@ -6,14 +6,15 @@ year_basis: published
 question: 1
 status: historical
 one_line:
-  en: "Log in to any website by typing the address of a page you own."
-  ja: "自分が持つページのアドレスを打ち込んで、どのサイトにもログインする。"
+  en: "Log in to any website that accepts OpenID by typing the address of a page you own."
+  ja: "自分が持つページの URL を打ち込んで、OpenID に対応したサイトにログインする。"
 why:
   en: "Leaving a comment on a blog meant making yet another account. [[saml]] needed the two sites to have an agreement first. OpenID let any site accept a visitor from any provider, with nobody in charge."
-  ja: "ブログにコメントするだけで、また新しいアカウントを作らされた。[[saml]] では、両方のサイトが先に取り決めておく必要がある。OpenID では、どのサイトも、どの提供元からの訪問者も受け入れられ、全体の管理者もいない。"
+  ja: "ブログにコメントするだけで、また新しいアカウントを作らされた。[[saml]] では、両方のサイトが先に取り決めておく必要がある。OpenID では、どのサイトも、どのプロバイダーの利用者も受け入れられ、全体の管理者もいない。"
+builds_on: [saml]
 still_used:
   en: "Mostly historical. OpenID Connect took over the name."
-  ja: "ほぼ歴史上のもの。名前は OpenID Connect が引き継いだ。"
+  ja: "今はほとんど使われていない。名前は OpenID Connect が引き継いだ。"
 sources:
   - title: "OpenID Authentication 1.1 (2006)"
     url: https://openid.net/specs/openid-authentication-1_1.html

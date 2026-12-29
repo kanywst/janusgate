@@ -1,20 +1,25 @@
 name: "OAuth identity chaining"
 name_ja: "OAuth アイデンティティチェーン"
 aliases: ["RFC 10092", "identity and authorization chaining across domains", "cross-domain token exchange"]
-year: 2026
-year_basis: standardized
+year: 2023
+year_basis: first-draft
 question: 3
 status: standard
 one_line:
   en: "Carry \"this is for Alice\" from one company's systems into another's."
   ja: "「これはアリスのため」という情報を、ある会社のシステムから別の会社のシステムへ引き継ぐ。"
 why:
-  en: "[[token-exchange]] did not spell out how to cross into a system with its own issuer. Every service on the way needs to know who the request is for, and that was easily lost at the border. This combines the exchange with a signed note that the other side's issuer accepts."
-  ja: "[[token-exchange|トークン交換]]は、別の発行元を持つシステムへどう渡すかまでは細かく決めていなかった。途中のどのサービスも誰のための要求かを知る必要があるのに、境目で失われやすい。この仕様は、交換と、相手側の発行元が受け入れる署名付きの書面を組み合わせる。"
+  en: "Alice's company asks a supplier's service to act for her. The supplier runs its own login service and does not accept the tokens of Alice's company, so her name was easily lost at the border. This combines [[token-exchange|exchanging a token]] with a signed note that the other side accepts."
+  ja: "アリスの会社が、彼女のために取引先のサービスを呼ぶ。取引先は自前のログインサービスを持ち、アリスの会社のトークンは受け付けない。だから「アリスのため」という情報は、会社の境目で失われやすかった。この仕様は、[[token-exchange|トークン交換]]と、相手側が受け入れる署名付きのトークンを組み合わせる。"
 builds_on: [token-exchange, jwt]
 still_used:
-  en: "Very new; published in December 2026."
-  ja: "ごく新しい。2026年12月に公開された。"
+  en: "Very new; it became a standard, RFC 10092, in December 2026."
+  ja: "ごく新しい。2026年12月に RFC 10092 として標準になった。"
+unverified:
+  en: "Alice and the supplier are our illustration."
+  ja: "アリスと取引先の話は説明のために置いた例。"
 sources:
   - title: "RFC 10092, OAuth Identity and Authorization Chaining Across Domains (2026)"
     url: https://www.rfc-editor.org/rfc/rfc10092
+  - title: "draft-ietf-oauth-identity-chaining, first version December 2023"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/

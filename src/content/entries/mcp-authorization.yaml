@@ -1,6 +1,6 @@
 name: "MCP authorization"
 name_ja: "MCP の認可"
-aliases: ["Model Context Protocol", "MCP", "MCP server", "tool access", "Protected Resource Metadata", "RFC 9728", "Enterprise-Managed Authorization", "エージェント", "AI ツール"]
+aliases: ["Model Context Protocol", "MCP", "MCP server", "tool access", "Protected Resource Metadata", "RFC 9728", "エージェント", "AI ツール"]
 year: 2025
 year_basis: published
 question: 3
@@ -9,12 +9,12 @@ one_line:
   en: "How an AI application gets your permission to use a tool server for you."
   ja: "AI アプリが、あなたの代わりにツールのサーバーを使う許可をもらう手順。"
 why:
-  en: "People connected AI assistants to their mail and code by pasting an [[bearer-token|API token]] into a settings file, often one that could do everything. The Model Context Protocol added an [[oauth-2]] login for remote servers in March 2025, so the user can approve a connection instead of pasting a key. Servers that run on your own machine still take their keys from local settings."
-  ja: "AI アシスタントをメールやコードにつなぐには、設定ファイルに[[bearer-token|API トークン]]を貼っていた。何でもできるトークンのことも多い。Model Context Protocol は2025年3月に、遠隔のサーバー向けに [[oauth-2]] のログインを加えた。鍵を貼る代わりに、利用者が接続を承認できる。手元の機械で動くサーバーは、今も手元の設定から鍵を受け取る。"
-builds_on: [oauth-2, oauth-2-1]
+  en: "People connected AI assistants to their mail and code by pasting an [[bearer-token|API token]] into a settings file, often one that could do everything. The Model Context Protocol (MCP), which connects AI applications to outside tools, added an [[oauth-2]] login for remote servers in March 2025, so the user can approve a connection instead of pasting a key. Servers that run on your own machine still take their keys from local settings."
+  ja: "AI アシスタントをメールやコードにつなぐには、設定ファイルに [[bearer-token|API トークン]]を貼っていた。何でもできるトークンのことも多かった。AI アプリと外部のツールをつなぐ規格 Model Context Protocol (MCP) は、2025年3月に、リモートサーバー向けに [[oauth-2]] のログインを加えた。鍵を貼る代わりに、利用者が接続を承認できる。手元の PC で動くサーバーは、今も手元の設定から鍵を受け取る。"
+builds_on: [oauth-2, oauth-2-1, client-id-metadata]
 still_used:
   en: "AI assistants and coding tools that connect to remote MCP servers. It is optional in the protocol."
-  ja: "遠隔の MCP サーバーにつながる AI アシスタントや開発ツール。プロトコル上は任意の機能。"
+  ja: "リモートの MCP サーバーにつながる AI アシスタントや開発ツール。プロトコル上は任意の機能。"
 also:
   question: 1
   note:

@@ -12,7 +12,7 @@ why:
   ja: "別のサイトに置いた写真を印刷するには、そのサイトの[[password|パスワード]]を印刷サイトに打ち込んでいた。渡せば、印刷サイトは何でもできてしまう。いくつものサイトが自前の対策を作っていて、ウェブ開発者の小さな集まりがそれを1つにまとめた。"
 still_used:
   en: "Mostly historical."
-  ja: "ほぼ歴史上のもの。"
+  ja: "今はほとんど使われていない。"
 sources:
   - title: "OAuth Core 1.0 (2007)"
     url: https://oauth.net/core/1.0/

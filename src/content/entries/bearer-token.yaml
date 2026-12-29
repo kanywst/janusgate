@@ -1,20 +1,23 @@
 name: "Bearer token"
 name_ja: "ベアラートークン"
-aliases: ["Bearer", "RFC 6750", "Authorization: Bearer", "API token", "持参人トークン"]
+aliases: ["Bearer", "RFC 6750", "Authorization: Bearer", "API token", "持参人トークン", "API key", "API キー", "APIキー"]
 year: 2012
 year_basis: standardized
 question: 2
 status: standard
 one_line:
-  en: "A token that works for whoever holds it, like a coin."
+  en: "A digital pass (a token) that works for whoever holds it, like a coin."
   ja: "持っている人なら誰でも使えるトークン。硬貨と同じ。"
 why:
-  en: "[[oauth-1]] made every app compute a signature for each request. The new rule was simpler: put the token in a header and send it over HTTPS. The price is that a leaked token is as good as the real one."
-  ja: "[[oauth-1]] では、アプリが要求ごとに署名を計算する必要があった。新しい規則はもっと単純で、トークンをヘッダーに入れて HTTPS で送るだけ。その代わり、漏れたトークンは本物と同じように使える。"
-builds_on: [oauth-1]
+  en: "[[oauth-1]] normally made an app compute a signature for each request. [[oauth-2]] chose a simpler rule: put the token in a header and send it over HTTPS. The price is that a leaked token is as good as the real one. Most API keys have the same weakness."
+  ja: "[[oauth-1]] では、ふつうアプリが要求ごとに署名を計算する必要があった。[[oauth-2]] はもっと単純で、トークンをヘッダーに入れて HTTPS で送るだけ。その代わり、漏れたトークンは本物と同じように使える。多くの API キーにも同じ弱点がある。"
+builds_on: [oauth-2, oauth-1]
 still_used:
   en: "Most web APIs."
   ja: "ほとんどのウェブ API。"
+unverified:
+  en: "The remark about API keys is general knowledge; the RFCs do not discuss them."
+  ja: "API キーについての一文は一般に知られている話で、RFC には書かれていない。"
 sources:
   - title: "RFC 6750, Bearer Token Usage (2012)"
     url: https://www.rfc-editor.org/rfc/rfc6750

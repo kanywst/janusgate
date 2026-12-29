@@ -9,8 +9,8 @@ one_line:
   en: "When you log out in one place, the login service tells the other sites directly."
   ja: "1か所でログアウトすると、ログインサービスがほかのサイトに直接知らせる。"
 why:
-  en: "One login opened ten applications, but one logout closed one. Earlier attempts loaded hidden pages in the browser, which failed as soon as the tab was closed. This version goes from server to server and does not need the browser."
-  ja: "1回のログインで10個のアプリが開くのに、ログアウトで閉じるのは1個だけ。以前の方法は、ブラウザーに隠しページを読み込ませていて、タブを閉じると失敗した。この方式はサーバー同士で伝えるので、ブラウザーが要らない。"
+  en: "One login opened ten applications, but one logout closed one. A sister specification loads a hidden page from each site in the browser, which works only while the browser's session with that site is active. This version goes from server to server and does not need the browser."
+  ja: "1回のログインで10個のアプリに入れるのに、ログアウトできるのは1個だけだった。同時に確定した別の仕様は、各サイトの隠しページをブラウザーに読み込ませるもので、ブラウザーとそのサイトのセッションが生きている間しか働かない。この方式はサーバー同士で伝えるので、ブラウザーが要らない。"
 builds_on: [openid-connect]
 still_used:
   en: "Company single sign-on products."
@@ -20,3 +20,5 @@ sources:
     url: https://openid.net/specs/openid-connect-backchannel-1_0.html
   - title: "OpenID Foundation, Logout specifications are now final (2022)"
     url: https://openid.net/the-openid-connect-logout-specifications-are-now-final-specifications/
+  - title: "OpenID Connect Front-Channel Logout 1.0"
+    url: https://openid.net/specs/openid-connect-frontchannel-1_0.html

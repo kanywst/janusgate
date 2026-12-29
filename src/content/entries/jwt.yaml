@@ -1,15 +1,15 @@
 name: "JSON Web Token"
-aliases: ["JWT", "jot", "JWS", "JOSE", "claims", "signed token", "クレーム"]
+aliases: ["JWT", "jot", "JWS", "JOSE", "claims", "signed token", "クレーム", "RFC 7519", "JWK", "JWKS", "JWE"]
 year: 2015
 year_basis: standardized
 question: 2
 status: standard
 one_line:
-  en: "A short note in JSON, usually signed, that a service holding the right key can check on the spot."
-  ja: "短い JSON の書面。たいてい署名が付き、対応する鍵を持つサービスがその場で確かめられる。"
+  en: "A short note, usually signed, that a service holding the right key can check on the spot."
+  ja: "短い JSON のデータ。たいてい署名が付き、対応する鍵を持つサービスがその場で確かめられる。"
 why:
-  en: "A service that receives a random token has to ask the issuer what it means. [[saml]] notes could be checked on the spot but were too large for a web address or a header. JWT is the small version."
-  ja: "乱数のトークンを受け取ったサービスは、意味を発行元に問い合わせるしかない。[[saml]] の書面ならその場で確かめられるが、アドレスやヘッダーに入れるには大きすぎる。JWT はその小型版。"
+  en: "A service that receives a random token has to ask the issuer what it means. [[saml]] notes could be checked on the spot but were too large for a web address or a header. JWT is the small version, written in JSON."
+  ja: "乱数のトークンを受け取ったサービスは、意味を発行者に問い合わせるしかない。[[saml]] のアサーションならその場で確かめられるが、URL やヘッダーに入れるには大きすぎる。JWT はその小型版。"
 builds_on: [saml]
 still_used:
   en: "ID tokens, API access, links between services."

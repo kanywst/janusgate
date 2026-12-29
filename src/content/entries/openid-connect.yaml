@@ -1,5 +1,5 @@
 name: "OpenID Connect"
-aliases: ["OIDC", "ID token", "OpenID Connect Core", "Sign in with Google", "social login", "IDトークン", "ソーシャルログイン"]
+aliases: ["OIDC", "ID token", "OpenID Connect Core", "Sign in with Google", "social login", "IDトークン", "ソーシャルログイン", "Google login", "Log in with Google", "Sign in with Apple", "UserInfo"]
 year: 2014
 year_basis: standardized
 question: 1
@@ -8,10 +8,10 @@ one_line:
   en: "A small addition to OAuth 2.0 that tells the app who the user is."
   ja: "OAuth 2.0 に小さく足したもの。利用者が誰かをアプリに伝える。"
 why:
-  en: "Apps used [[oauth-2]] as a login: if the token could read a profile, that must be the person. But the token says what an app may do, not who is present, and a token issued to one app could be replayed at another. OpenID Connect added a separate signed note naming the user and the app it is meant for."
-  ja: "アプリは [[oauth-2]] をログイン代わりに使っていた。プロフィールを読めるなら本人だろう、という理屈だ。しかしトークンが示すのはアプリに何ができるかで、誰がいるかではない。別のアプリ向けのトークンを使い回される恐れもある。OpenID Connect は、利用者と宛先のアプリを書いた署名付きの書面を別に足した。"
+  en: "Apps used [[oauth-2]] as a login: if the token could read a profile, that must be the person. But the token says what an app may do, not who is present, and a token issued to one app could be replayed at another. OpenID Connect added a separate signed note, the ID token, which is a [[jwt|JWT]] naming the user and the app it is meant for."
+  ja: "アプリは [[oauth-2]] をログイン代わりに使っていた。プロフィールを読めるなら本人だろう、という理屈だ。しかしトークンが示すのはアプリに何ができるかで、誰がいるかではない。別のアプリ向けのトークンを使い回される恐れもある。OpenID Connect は、利用者と宛先のアプリを書いた署名付きの「ID トークン」([[jwt|JWT]] 形式) を加えた。"
 replaced: [openid]
-builds_on: [oauth-2, saml]
+builds_on: [oauth-2]
 still_used:
   en: "\"Sign in with Google\" and similar buttons, company single sign-on."
   ja: "「Google でログイン」などのボタン、企業のシングルサインオン。"

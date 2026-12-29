@@ -10,7 +10,7 @@ one_line:
   ja: "システム全体で決めた規則。ファイルの所有者でも緩められない。"
 why:
   en: "With an [[acl|access control list]], whoever may read a secret file can copy it into a public one. The US Air Force needed one machine to hold several levels of secrecy. David Bell and Leonard LaPadula wrote rules that stop information from flowing down to a lower level."
-  ja: "[[acl|アクセス制御リスト]]だけだと、機密ファイルを読める人は、その中身を公開ファイルに写せてしまう。米空軍は、1台の計算機で複数の機密レベルを扱う必要があった。David Bell と Leonard LaPadula は、情報が低いレベルへ流れるのを止める規則を書いた。"
+  ja: "[[acl|アクセス制御リスト]]だけだと、機密ファイルを読める人は、その中身を公開ファイルにコピーできてしまう。米空軍は、1台のコンピューターで複数の機密レベルを扱う必要があった。David Bell と Leonard LaPadula は、情報が低いレベルへ流れるのを止める規則を書いた。"
 builds_on: [access-matrix]
 still_used:
   en: "Military and government systems, SELinux on Linux servers and Android."
