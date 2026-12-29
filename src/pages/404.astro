@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { link, ui } from '../lib/i18n';
+---
+
+<Base lang="en" title="Not found | janusgate" description={ui.en.lost} path="" noindex>
+  <main id="main" class="missing">
+    <h1>{ui.en.lost}</h1>
+    <p><a href={link('en')}>{ui.en.lostBack}</a></p>
+    <p lang="ja">{ui.ja.lost} <a href={link('ja')}>{ui.ja.lostBack}</a></p>
+  </main>
+</Base>

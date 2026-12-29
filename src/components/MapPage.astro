@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntries, rich } from '../lib/entries';
+import { link, ui, type Lang } from '../lib/i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const entries = await getEntries(lang);
+const findings = entries.filter((e) => e.data.also);
+---
+
+<Base lang={lang} title={`${t.map} | janusgate`} description={t.mapLead} path="map/" here="map">
+  <main id="main" class="map">
+    <h1>{t.map}</h1>
+    <p class="lead">{t.mapLead} {t.draftKey} <span class="hover">{t.mapHint}</span></p>
+    <div class="grid">
+      {
+        t.questions.map((q, i) => (
+          <section class={`q${i + 1}`} id={`q${i + 1}`} style={`--col:${i + 2}`}>
+            <h2>{q}</h2>
+            {t.eras.map((era, j) => {
+              const here = entries.filter((e) => e.data.question === i + 1 && e.era === j);
+              return (
+                <div class:list={['cell', { empty: here.length === 0 }]} style={`--row:${j + 2}`}>
+                  <h3>{era}</h3>
+                  <ul>
+                    {here.map((e) => (
+                      <li>
+                        <a
+                          href={link(lang, `entries/${e.id}/`)}
+                          id={`m-${e.id}`}
+                          class:list={{ draft: e.data.status === 'draft' }}
+                          data-near={[...e.before, ...e.after].map((r) => r.entry.id).join(' ')}
+                          data-line={e.data.one_line[lang]}
+                        >
+                          {e.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </section>
+        ))
+      }
+      {t.eras.map((era, j) => <p class="era" style={`--row:${j + 2}`} aria-hidden="true">{era}</p>)}
+    </div>
+    <p class="tell" aria-live="polite" />
+
+    <section class="findings">
+      <h2>{t.findings}</h2>
+      <p class="lead">{t.findingsLead}</p>
+      <dl>
+        {
+          findings.map((e) => (
+            <div class={`q${e.data.question}`}>
+              <dt>
+                <a href={link(lang, `entries/${e.id}/`)}>{e.name}</a>
+                <small>{t.placed.replace('{a}', t.questions[e.data.question - 1]).replace('{b}', t.questions[e.data.also!.question - 1])}</small>
+              </dt>
+              <dd set:html={rich(e.data.also!.note[lang], lang, entries)} />
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('.grid')!;
+  const tell = document.querySelector<HTMLElement>('.tell')!;
+  const show = (a: HTMLAnchorElement | null) => {
+    for (const on of grid.querySelectorAll('.on, .near')) on.classList.remove('on', 'near');
+    grid.classList.toggle('pointing', Boolean(a));
+    tell.replaceChildren();
+    if (!a) return;
+    a.classList.add('on');
+    for (const id of a.dataset.near!.split(' ').filter(Boolean)) document.getElementById(`m-${id}`)!.classList.add('near');
+    const name = document.createElement('strong');
+    name.textContent = a.textContent!.trim();
+    tell.append(name, ` ${a.dataset.line}`);
+  };
+  const at = (e: Event) => (e.target as HTMLElement).closest<HTMLAnchorElement>('.cell a');
+  grid.addEventListener('pointerover', (e) => at(e) && show(at(e)));
+  grid.addEventListener('focusin', (e) => show(at(e)));
+  grid.addEventListener('pointerleave', () => show(null));
+  grid.addEventListener('focusout', () => show(null));
+</script>

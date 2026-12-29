@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Lookup from './Lookup.astro';
+import { getEntries } from '../lib/entries';
+import { link, ui, type Lang } from '../lib/i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const entries = await getEntries(lang);
+const answers = t.questions.map((q, i) => {
+  const [text, id] = t.answers[i];
+  const entry = entries.find((e) => e.id === id);
+  if (!entry || entry.data.question !== i + 1) throw new Error(`The home page example uses "${id}" for question ${i + 1}.`);
+  return { q, text, entry };
+});
+---
+
+<Base lang={lang} title={`janusgate: ${t.tagline}`} description={t.description} path="" here="lookup">
+  <main id="main" class="split home">
+    <Lookup lang={lang} />
+    <div class="stage">
+      <div class="intro">
+        <h1>{t.storyTitle}</h1>
+        <p>{t.story}</p>
+      </div>
+      <ol class="five">
+        {
+          answers.map(({ q, text, entry }, i) => (
+            <li class={`q${i + 1}`}>
+              <h2><a href={`${link(lang, 'map/')}#q${i + 1}`}>{q}</a></h2>
+              <p>
+                {text} <a href={link(lang, `entries/${entry.id}/`)}>{entry.name}</a>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="janus">{t.janus}</p>
+    </div>
+  </main>
+</Base>

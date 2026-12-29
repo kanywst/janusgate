@@ -1,0 +1,98 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles.css';
+import { link, repo, ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  here?: 'lookup' | 'timeline' | 'map';
+  noindex?: boolean;
+}
+const { lang, title, description, path, here, noindex = false } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'ja' : 'en';
+const abs = (l: Lang) => new URL(link(l, path), Astro.site).href;
+const nav = [
+  ['lookup', ''],
+  ['timeline', 'timeline/'],
+  ['map', 'map/'],
+] as const;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={abs(lang)} />
+          <link rel="alternate" hreflang="en" href={abs('en')} />
+          <link rel="alternate" hreflang="ja" href={abs('ja')} />
+          <link rel="alternate" hreflang="x-default" href={abs('en')} />
+          <meta property="og:url" content={abs(lang)} />
+        </>
+      )
+    }
+    <link rel="icon" type="image/svg+xml" href={link('en', 'favicon.svg')} />
+    <link rel="sitemap" href={link('en', 'sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="janusgate" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(link('en', `og-${lang}.png`), Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      {
+        let saved;
+        try {
+          saved = localStorage.getItem('janusgate-theme');
+        } catch {}
+        const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.add('js');
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="bar">
+      <a class="logo" href={link(lang)}>janusgate</a>
+      <nav aria-label={t.nav}>
+        {nav.map(([key, to]) => <a href={link(lang, to)} aria-current={here === key ? 'page' : undefined}>{t[key]}</a>)}
+      </nav>
+      <a class="lang" href={link(other, path)} lang={other} hreflang={other}>{t.otherLang}</a>
+      <button id="theme" type="button" aria-label={t.dark} title={t.dark}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+        </svg>
+      </button>
+    </header>
+    <slot />
+    <footer class="foot"><a href={repo}>{t.repo}</a></footer>
+    <script>
+      const root = document.documentElement;
+      const button = document.querySelector<HTMLButtonElement>('#theme')!;
+      const show = () => button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem('janusgate-theme', root.dataset.theme);
+        } catch {
+          // Storage is blocked: the choice lasts until the page is left.
+        }
+        show();
+      });
+      show();
+    </script>
+  </body>
+</html>

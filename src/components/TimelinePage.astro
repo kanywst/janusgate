@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntries, rich } from '../lib/entries';
+import { link, ui, type Lang } from '../lib/i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const entries = await getEntries(lang);
+---
+
+<Base lang={lang} title={`${t.timeline} | janusgate`} description={t.timelineLead} path="timeline/" here="timeline">
+  <main id="main" class="timeline">
+    <h1>{t.timeline}</h1>
+    <p class="lead">{t.timelineLead}</p>
+    <fieldset class="filter">
+      <legend>{t.show}</legend>
+      <label><input type="radio" name="show" value="0" checked /> <span>{t.all}</span></label>
+      {t.questions.map((q, i) => <label class={`q${i + 1}`}><input type="radio" name="show" value={i + 1} /> <span>{q}</span></label>)}
+    </fieldset>
+    <nav class="jump" aria-label={t.timeline}>{t.eras.map((era, i) => <a href={`#era${i + 1}`}>{era}</a>)}</nav>
+    {
+      t.eras.map((era, i) => (
+        <section>
+          <h2 id={`era${i + 1}`}>{era}</h2>
+          <ol>
+            {entries
+              .filter((e) => e.era === i)
+              .map((e) => (
+                <li class={`q${e.data.question}`} data-q={e.data.question}>
+                  <p class="year">
+                    {e.data.year}
+                    <small>{t.basis[e.data.year_basis]}</small>
+                  </p>
+                  <div class="problem">
+                    <p set:html={rich(e.data.why[lang], lang, entries)} />
+                  </div>
+                  <div class="answer">
+                    <h3>
+                      <a href={link(lang, `entries/${e.id}/`)}>{e.name}</a>
+                    </h3>
+                    <p>{e.data.one_line[lang]}</p>
+                    <p class="tags">
+                      {t.questions[e.data.question - 1]}
+                      {e.data.status === 'draft' && <strong>{t.status.draft}</strong>}
+                    </p>
+                  </div>
+                </li>
+              ))}
+          </ol>
+        </section>
+      ))
+    }
+  </main>
+</Base>

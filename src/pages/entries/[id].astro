@@ -1,0 +1,9 @@
+---
+import EntryPage from '../../components/EntryPage.astro';
+import { getEntries } from '../../lib/entries';
+
+export const getStaticPaths = async () => (await getEntries('en')).map((e) => ({ params: { id: e.id } }));
+const entry = (await getEntries('en')).find((e) => e.id === Astro.params.id)!;
+---
+
+<EntryPage lang="en" entry={entry} />
