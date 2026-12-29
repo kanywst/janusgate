@@ -161,6 +161,8 @@ async function layout(width, colorScheme) {
     for (const lang of ['', 'ja/']) {
       await page.goto(base + lang + path);
       await page.evaluate(() => document.fonts.ready);
+      // The marker is still being drawn when the page opens, and the colors halfway are not the ones to read.
+      await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       const bad = await page.evaluate(lowContrast);
       const label = `${lang ? 'ja' : 'en'}-${name}-${width}-${colorScheme}`;
