@@ -6,6 +6,8 @@ import { link, ui, type Lang } from '../lib/i18n';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const entries = await getEntries(lang);
+// The questions a decade has terms for, so the filter can hide the empty ones.
+const asked = (era: number) => [...new Set(entries.filter((e) => e.era === era).map((e) => e.data.question))].join(' ');
 ---
 
 <Base lang={lang} title={`${t.timeline} | janusgate`} description={t.timelineLead} path="timeline/" here="timeline">
@@ -17,10 +19,10 @@ const entries = await getEntries(lang);
       <label><input type="radio" name="show" value="0" checked /> <span>{t.all}</span></label>
       {t.questions.map((q, i) => <label class={`q${i + 1}`}><input type="radio" name="show" value={i + 1} /> <span>{q}</span></label>)}
     </fieldset>
-    <nav class="jump" aria-label={t.timeline}>{t.eras.map((era, i) => <a href={`#era${i + 1}`}>{era}</a>)}</nav>
+    <nav class="jump" aria-label={t.timeline}>{t.eras.map((era, i) => <a href={`#era${i + 1}`} data-q={asked(i)}>{era}</a>)}</nav>
     {
       t.eras.map((era, i) => (
-        <section>
+        <section data-q={asked(i)}>
           <h2 id={`era${i + 1}`}>{era}</h2>
           <ol>
             {entries

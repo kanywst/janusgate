@@ -16,8 +16,8 @@ const findings = entries.filter((e) => e.data.also);
     <div class="grid">
       {
         t.questions.map((q, i) => (
-          <section class={`q${i + 1}`} id={`q${i + 1}`} style={`--col:${i + 2}`}>
-            <h2>{q}</h2>
+          <section class={`q${i + 1}`} style={`--col:${i + 2}`}>
+            <h2 id={`q${i + 1}`}>{q}</h2>
             {t.eras.map((era, j) => {
               const here = entries.filter((e) => e.data.question === i + 1 && e.era === j);
               return (
@@ -34,6 +34,7 @@ const findings = entries.filter((e) => e.data.also);
                           data-line={e.data.one_line[lang]}
                         >
                           {e.name}
+                          {e.data.status === 'draft' && <span class="hidden">{t.draftMark}</span>}
                         </a>
                       </li>
                     ))}
@@ -79,7 +80,7 @@ const findings = entries.filter((e) => e.data.also);
     a.classList.add('on');
     for (const id of a.dataset.near!.split(' ').filter(Boolean)) document.getElementById(`m-${id}`)!.classList.add('near');
     const name = document.createElement('strong');
-    name.textContent = a.textContent!.trim();
+    name.textContent = a.textContent!.replace(/\s+/g, ' ').trim();
     tell.append(name, ` ${a.dataset.line}`);
   };
   const at = (e: Event) => (e.target as HTMLElement).closest<HTMLAnchorElement>('.cell a');

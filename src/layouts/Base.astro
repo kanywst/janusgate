@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
+import latin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import '../styles.css';
 import { link, repo, ui, type Lang } from '../lib/i18n';
 
@@ -42,6 +43,7 @@ const nav = [
         </>
       )
     }
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href={link('en', 'favicon.svg')} />
     <link rel="apple-touch-icon" href={link('en', 'apple-touch-icon.png')} />
     <link rel="sitemap" href={link('en', 'sitemap-index.xml')} />

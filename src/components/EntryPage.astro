@@ -11,7 +11,7 @@ const d = entry.data;
 const html = (text: string) => rich(text, lang, entries);
 const width = [...entry.name].reduce((n, c) => n + (c > '\u2fff' ? 1.7 : 1), 0);
 const size = width < 14 ? 'xl' : width < 26 ? 'l' : 'm';
-const draft = d.draft && Object.entries(d.draft).reduce((s, [k, v]) => s.replace(`{${k}}`, v), t.draftLine);
+const draft = d.draft && Object.entries({ ...d.draft, group: d.draft.group ?? t.noGroup }).reduce((s, [k, v]) => s.replace(`{${k}}`, v), t.draftLine);
 ---
 
 <Base lang={lang} title={`${entry.name} | janusgate`} description={d.one_line[lang]} path={`entries/${entry.id}/`} here="lookup">
