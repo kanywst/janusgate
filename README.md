@@ -22,7 +22,7 @@ The five columns are the questions a system has to answer when someone asks for 
 
 ## Add or correct an entry
 
-Each entry is one file in `src/content/entries`. The file name is its id and its address on the site. Add a file and it appears in search, on the timeline and on the map; no code changes.
+Each entry is one file in `src/content/entries`. The file name is its id and its address on the site. The name must end in `.yaml`. Add a file and it appears in search, on the timeline and on the map; no code changes.
 
 ```yaml
 name: "PKCE"
@@ -47,22 +47,45 @@ sources:
     url: https://www.rfc-editor.org/rfc/rfc7636
 ```
 
+Some entries need more. These fields take text in both languages, and `version` and `date` need quotes:
+
+```yaml
+status: draft
+draft:
+  group: "IETF OAuth" # optional, when a working group has adopted it
+  name: "draft-ietf-oauth-example"
+  version: "06"
+  date: "2026-10-31"
+also:
+  question: 4
+  note:
+    en: "Why it is not in that column."
+    ja: "その列に入れなかった理由。"
+origin:
+  en: "Which vendor coined the term."
+  ja: "どの企業が作った言葉か。"
+unverified:
+  en: "What the sources do not support."
+  ja: "出典で確かめられなかったこと。"
+```
+
 | Field | Rule |
 | --- | --- |
+| `year` | From 1960 to 2029, because the pages have one section per decade |
 | `year_basis` | What happened in that year: `standardized`, `shipped`, `published` or `first-draft` |
 | `question` | One number from 1 to 5, never two |
 | `also` | For a term that could have gone in a second column: that column's number and a note saying why it did not |
 | `status` | `standard`, `draft`, `product`, `concept` or `historical` |
-| `draft` | Required for a draft: `group`, `name`, `version` and `date` |
+| `draft` | Required for a draft: `name`, `version` and `date`, and `group` when a working group has adopted it. An Internet-Draft must also be one of the `sources` |
 | `replaced`, `replaced_by` | Ids of entries it took over from, or that took over from it |
-| `builds_on` | Ids of entries it needed but did not replace |
+| `builds_on` | Ids of earlier entries it needed or reacted to, but did not replace |
 | `origin` | Who coined the term, when a vendor did |
 | `unverified` | Any claim the sources do not support |
 | `sources` | At least one primary source: the RFC, the specification, the paper or the original announcement |
 
 Write a link between two entries in one file only. The other page shows it as well.
 
-The build stops on a missing field, a missing source, or a broken link or one to an entry that does not exist. The tests stop on an entry dated before something it builds on.
+The build stops on a missing field, a missing source, or a broken link or one to an entry that does not exist. The tests stop on an entry dated before something it builds on, except when one of the two is a draft, and on a name or alias that another entry already has.
 
 What goes in an entry:
 
@@ -91,4 +114,4 @@ A push to `main` runs both and publishes to GitHub Pages. A weekly job checks th
 
 ## License
 
-The code is under the [MIT License](LICENSE). The entries are under [CC BY-SA 4.0](LICENSE-CONTENT).
+The code is under the [MIT License](LICENSE). The entries are under [CC BY-SA 4.0](LICENSE-CONTENT). The fonts, Archivo and BIZ UDPGothic, are under the SIL Open Font License 1.1; the site serves both licenses from [`public/licenses`](public/licenses).
