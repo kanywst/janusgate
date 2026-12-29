@@ -141,7 +141,13 @@ try {
     for (const lang of ['en', 'ja']) {
       const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' });
       await page.goto(base + (lang === 'ja' ? 'ja/' : ''));
-      await page.addStyleTag({ content: '.lookup,.bar,.foot,.janus{display:none!important}.split{display:block!important}.stage{min-height:0!important;height:630px}.intro{padding-top:1.1rem}.five li{min-height:0!important}' });
+      await page.addStyleTag({ content: '.lookup,.bar,.foot,.janus p,.five p{display:none!important}.split{display:block!important}.stage{min-height:0!important;height:630px}.intro{padding-top:1.1rem}.five li{min-height:0!important;padding-block:0!important}.intro h1{font-size:3.4rem;font-weight:800;font-stretch:114%}.intro p{font-size:1.45rem}.janus{position:absolute;right:70px;bottom:28px;padding:0}.janus img{width:auto;height:574px}' });
+      await page.evaluate(() => {
+        // The page title is "janusgate: what the site is for".
+        const [name, line] = document.title.split(': ');
+        document.querySelector('.intro h1').textContent = name;
+        document.querySelector('.intro p').textContent = line;
+      });
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: `public/og-${lang}.png` });
     }

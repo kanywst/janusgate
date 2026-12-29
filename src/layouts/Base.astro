@@ -43,6 +43,7 @@ const nav = [
       )
     }
     <link rel="icon" type="image/svg+xml" href={link('en', 'favicon.svg')} />
+    <link rel="apple-touch-icon" href={link('en', 'apple-touch-icon.png')} />
     <link rel="sitemap" href={link('en', 'sitemap-index.xml')} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="janusgate" />
@@ -65,7 +66,7 @@ const nav = [
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     <header class="bar">
-      <a class="logo" href={link(lang)}>janusgate</a>
+      <a class="logo" href={link(lang)}><img src={link('en', 'favicon.svg')} alt="" width="40" height="40" />janusgate</a>
       <nav aria-label={t.nav}>
         {nav.map(([key, to]) => <a href={link(lang, to)} aria-current={here === key ? 'page' : undefined}>{t[key]}</a>)}
       </nav>

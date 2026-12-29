@@ -1,4 +1,4 @@
-/* One colour per question, taken from the sheets of a carbon-copy form. Nothing else on the site is coloured. */
+/* One colour per question, taken from the sheets of a carbon-copy form. Nothing else on the site is coloured, apart from the keyhole in the logo. */
 :root {
   color-scheme: light;
   --bg: #fff;
@@ -50,7 +50,7 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus { left: 0; top: 0; z-index: 9; padding: 0.75rem 1rem; background: var(--ink); color: var(--bg); }
 
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding: 0.7rem 1.25rem; }
-.logo { font-size: 1.4rem; font-weight: 800; font-stretch: 114%; text-decoration: none; }
+.logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.4rem; font-weight: 800; font-stretch: 114%; text-decoration: none; }
 .bar nav { display: flex; gap: 0.25rem; margin-right: auto; }
 .bar nav a, .lang { padding: 0.3rem 0.6rem; text-decoration: none; }
 .bar nav a:hover, .lang:hover { text-decoration: underline; }
@@ -88,7 +88,9 @@ a:hover { text-decoration-thickness: 2px; }
 .five p { font-size: 1.125rem; line-height: 1.4; }
 .five p a { display: inline-block; font-weight: 700; }
 :lang(ja) .five h2 { font-size: clamp(1.8rem, 3.6vw, 3.2rem); line-height: 1.15; }
-.janus { padding: 1rem var(--pad) 0; }
+.janus { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem var(--pad) 0; }
+.janus p { max-width: 30em; font-size: 1.125rem; }
+.janus img { flex: none; }
 
 /* Entry */
 .entry { min-height: 100vh; padding: 1.4rem var(--pad) 2.5rem; background: var(--c); }
@@ -205,7 +207,7 @@ html:has(.tell) { scroll-padding-bottom: 5rem; }
   .findings dd { padding-left: 0; }
 }
 @media (max-width: 480px) {
-  .bar { gap: 0 0.5rem; }
+  .bar { gap: 0.4rem 0.5rem; }
   .bar nav { order: 5; width: 100%; margin-left: -0.6rem; }
   .logo { margin-right: auto; }
 }

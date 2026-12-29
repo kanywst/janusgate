@@ -1,3 +1,5 @@
+<img src="public/logo.svg" width="140" alt="">
+
 # janusgate
 
 Look up identity and authorization: what a term means, what forced it into existence, and what came before and after it. It covers people logging in as well as services and AI agents, from the first passwords to WIMSE, AuthZEN and MCP authorization.
