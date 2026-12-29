@@ -1,0 +1,35 @@
+name: "Attestation-based client authentication"
+name_ja: "Attestation-Based Client Authentication"
+aliases: ["OAuth 2.0 Attestation-Based Client Authentication", "draft-ietf-oauth-attestation-based-client-auth", "client attestation", "wallet attestation", "attest_jwt_client_auth", "クライアントアテステーション", "ウォレットアテステーション"]
+year: 2023
+year_basis: first-draft
+question: 2
+status: draft
+draft:
+  group: "IETF OAuth Working Group"
+  name: draft-ietf-oauth-attestation-based-client-auth
+  version: "12"
+  date: "2026-10-13"
+one_line:
+  en: "The maker of an app signs a statement that this copy on this phone is genuine, and the app shows it to the login server."
+  ja: "アプリの提供元が「このスマートフォンのこのアプリは本物だ」と署名した書類を出し、アプリがそれをログインサーバーに見せる。"
+why:
+  en: "A phone app cannot keep a shared secret, because everyone who installs it gets the same one. The app's own backend could prove who it is instead, but then the backend sees every service the user visits. That is a problem for a wallet that holds a person's documents. Here the backend checks the app and signs a statement for a key on the phone. The app presents the statement itself and proves that it holds the key."
+  ja: "スマートフォンのアプリは、共有シークレットを守れない。インストールした全員に同じものが渡るからだ。アプリの提供元のサーバーが代わりに身元を証明する方法もあるが、それでは利用者がどのサービスを使ったかが提供元に見えてしまう。本人の証明書を入れるウォレットでは、これが問題になる。この方式では、提供元のサーバーがアプリを確かめ、スマートフォンの中の鍵に対して書類に署名する。アプリは書類を自分で見せ、その鍵を持っていることを証明する。"
+builds_on: [oauth-2, jwt]
+still_used:
+  en: "Not final. OpenID4VCI, the standard for putting documents into digital wallets, uses an earlier version of the draft."
+  ja: "未確定。デジタルウォレットに証明書を入れる標準の OpenID4VCI が、このドラフトの以前の版を使っている。"
+also:
+  question: 1
+  note:
+    en: "It tells the server which app is calling, which is \"who?\". The new part is the proof, which is a signed statement together with a key on the device."
+    ja: "どのアプリが呼んでいるのかをサーバーに伝えるので、「誰なのか」でもある。新しいのは証明の方法で、署名された書類と端末の中の鍵を組み合わせる。"
+unverified:
+  en: "That a phone app cannot keep a shared secret is general knowledge. The draft says only that authenticating phone apps is difficult with the usual methods."
+  ja: "スマートフォンのアプリが共有シークレットを守れないという点は、一般に知られている話。ドラフトは、従来の方法ではスマートフォンのアプリの認証が難しいとだけ書いている。"
+sources:
+  - title: "draft-ietf-oauth-attestation-based-client-auth"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-attestation-based-client-auth/
+  - title: "OpenID for Verifiable Credential Issuance 1.0, Wallet Attestation"
+    url: https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-final.html

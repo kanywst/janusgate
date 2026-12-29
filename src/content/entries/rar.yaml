@@ -1,0 +1,28 @@
+name: "Rich Authorization Requests (RAR)"
+name_ja: "RAR"
+full: "Rich Authorization Requests"
+aliases: ["RAR", "RFC 9396", "authorization_details", "fine-grained consent"]
+year: 2023
+year_basis: standardized
+question: 4
+status: standard
+one_line:
+  en: "An app asks for one exact thing, such as paying 45 euros to one shop, instead of a broad permission."
+  ja: "アプリが、広い権限ではなく「この店に45ユーロ払う」のような具体的な1つのことを頼む。"
+why:
+  en: "An [[oauth-scope|OAuth scope]] is a short word such as \"payments\". That is enough for \"read my profile\", but it cannot say how much money goes to whom. RAR lets the app send the amount, the currency and the receiver as structured data. The user can be shown those details, and the API can hold the app to them."
+  ja: "[[oauth-scope|OAuth のスコープ]]は「payments」のような短い言葉。「プロフィールを読む」なら足りるが、誰にいくら払うかは表せない。RAR では、金額、通貨、受取人を、決まった形のデータとして送る。利用者にはその中身を見せられ、API はアプリをその範囲に収められる。"
+builds_on: [oauth-2, oauth-scope]
+still_used:
+  en: "Payment and open banking APIs. OpenID4VCI also uses it to name the credential a wallet wants."
+  ja: "決済やオープンバンキングの API。OpenID4VCI でも、ウォレットが欲しい証明書を指定するのに使う。"
+also:
+  question: 3
+  note:
+    en: "It is part of the step where a user lets an app act. What it adds is not the letting but the detail: exactly what is allowed."
+    ja: "利用者がアプリに代理を任せる手順の一部ではある。ただし加えたのは「任せること」ではなく、何を許すかの細かさ。"
+sources:
+  - title: "RFC 9396, OAuth 2.0 Rich Authorization Requests (2023)"
+    url: https://www.rfc-editor.org/rfc/rfc9396
+  - title: "OpenID for Verifiable Credential Issuance 1.0"
+    url: https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-final.html

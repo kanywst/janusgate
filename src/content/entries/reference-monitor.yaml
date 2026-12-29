@@ -1,0 +1,22 @@
+name: "Reference monitor"
+name_ja: "Reference Monitor"
+aliases: ["reference validation mechanism", "Anderson report", "security kernel", "complete mediation", "リファレンスモニタ", "参照モニター", "参照モニタ", "リファレンスモニター"]
+year: 1972
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "One checkpoint that every request must pass, that nobody can tamper with, and that is small enough to test."
+  ja: "すべての要求が必ず通る検問所。誰にも細工できず、検査しきれるほど小さい。"
+why:
+  en: "The US Air Force wanted people with different clearances to share one computer, even if one of them wrote hostile programs. Operating systems of the day checked access in code too large for anyone to verify. A study by James P. Anderson set three demands for the part that checks: it cannot be tampered with, it is always invoked, and it is small enough to analyse and test. The rules it enforces can be drawn as an [[access-matrix|access matrix]]."
+  ja: "米空軍は、機密を扱う資格が違う人たちに1台のコンピューターを共用させたかった。中の誰かが悪意のあるプログラムを書いても守れる必要がある。当時の OS はアクセスを検査するコードが大きすぎて、正しいと確かめられなかった。James P. Anderson の研究報告は、検査する部分に3つの条件を求めた。改変されないこと、必ず呼び出されること、解析と試験ができるほど小さいこと。守らせる規則は [[access-matrix]] で書ける。"
+builds_on: [access-matrix]
+still_used:
+  en: "Operating system design, and AC-25 in the US government's list of security controls."
+  ja: "OS の設計。米政府のセキュリティ管理策の一覧にも、AC-25 として載っている。"
+sources:
+  - title: "Anderson, Computer Security Technology Planning Study, ESD-TR-73-51 Vol. I (1972)"
+    url: https://csrc.nist.gov/files/pubs/conference/1998/10/08/proceedings-of-the-21st-nissc-1998/final/docs/early-cs-papers/ande72a.pdf
+  - title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls, AC-25 (2020)"
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf

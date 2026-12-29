@@ -1,0 +1,35 @@
+name: "FAPI"
+aliases: ["Financial-grade API", "FAPI 1.0", "FAPI 2.0", "FAPI 2.0 Security Profile", "ISO/IEC 25791", "open banking security", "オープンバンキング", "JARM", "PSD2"]
+year: 2021
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A strict set of rules for using OAuth where a mistake costs money, such as bank APIs."
+  ja: "銀行の API のように、間違いがお金の損失につながる場所で OAuth を使うための、厳しい決まりごと。"
+why:
+  en: "Money apps asked for people's bank passwords and logged in as them to read the pages. [[oauth-2]] could replace that, but it leaves many choices open, and some are too weak for payments. FAPI takes choices away. At its stricter levels, apps must prove who they are with keys, and a stolen token must not work for anyone else. Version 1.0 became final in 2021. Version 2.0, final in 2025, requires [[par|pushed requests]] and [[pkce]], and ties tokens to a key with [[mtls]] or [[dpop]]."
+  ja: "家計簿などのアプリは、銀行のパスワードを預かり、本人としてログインして画面を読み取っていた。[[oauth-2]] で置き換えられるが、選択肢が多く、支払いに使うには弱いものもある。FAPI は選択肢を減らした。厳しいほうの水準では、アプリは鍵で自分を証明しなければならず、盗まれたトークンが他人の手で使えてはならない。バージョン1.0は2021年に確定した。2025年に確定した2.0は、[[par]] と [[pkce]] を必須とし、[[mtls]] か [[dpop]] でトークンを鍵に結び付ける。"
+builds_on: [openid-connect, pkce, mtls]
+still_used:
+  en: "Open banking in the UK, Australia and Brazil. FAPI 1.0 also became an ISO/IEC standard in 2026."
+  ja: "イギリス、オーストラリア、ブラジルなどのオープンバンキング。FAPI 1.0 は2026年に ISO/IEC の規格にもなった。"
+also:
+  question: 3
+  note:
+    en: "Like OAuth, it is used so that an app can act for a customer. What FAPI adds is stronger proof: that the app is the right one and that the token is in the right hands."
+    ja: "OAuth と同じく、アプリが顧客の代わりに動くために使う。FAPI が加えたのは、より強い証明。アプリが本物であること、トークンが正しい相手の手にあることを確かめる。"
+origin:
+  en: "OpenID Foundation. The name first stood for \"Financial-grade API\". It is now just FAPI, because it is used outside finance too."
+  ja: "OpenID Foundation。もとは「Financial-grade API」の略だった。金融以外でも使うため、今は単に FAPI と呼ぶ。"
+sources:
+  - title: "Financial-grade API Security Profile 1.0, Part 1: Baseline (2021)"
+    url: https://openid.net/specs/openid-financial-api-part-1-1_0.html
+  - title: "Financial-grade API Security Profile 1.0, Part 2: Advanced (2021)"
+    url: https://openid.net/specs/openid-financial-api-part-2-1_0.html
+  - title: "FAPI 2.0 Security Profile (2025)"
+    url: https://openid.net/specs/fapi-security-profile-2_0-final.html
+  - title: "OpenID Foundation, FAPI Working Group"
+    url: https://openid.net/wg/fapi/
+  - title: "OpenID Foundation, Both parts of FAPI 1.0 published as ISO/IEC International Standards (2026)"
+    url: https://openid.net/both-parts-of-fapi-1-0-published-as-iso-iec-international-standards/

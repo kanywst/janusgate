@@ -1,0 +1,35 @@
+name: "User-Managed Access (UMA)"
+name_ja: "UMA"
+full: "User-Managed Access"
+aliases: ["UMA", "UMA 2.0", "Kantara UMA", "permission ticket", "requesting party token", "RPT"]
+year: 2018
+year_basis: standardized
+question: 4
+status: standard
+one_line:
+  en: "You set the rules for who else may see your data, and one server applies them even when you are away."
+  ja: "自分のデータを他の誰に見せてよいかを本人が決めておく。本人がいないときも、1つのサーバーがその規則を当てはめる。"
+why:
+  en: "[[oauth-2]] lets an app act for you while you are there to press \"allow\". It has no standard way to let another person in, such as a doctor or a family member, with their own app and at a time when you are not there. UMA lets the owner set conditions in advance. The other person's app takes a ticket from the data server to the authorization server, which checks the conditions and gives out a token."
+  ja: "[[oauth-2]] は、本人がその場で「許可」を押して、アプリに代理を任せる仕組み。医師や家族のような別の人が、その人のアプリで、本人のいないときに見るための標準の方法はない。UMA では、データの持ち主が前もって条件を決めておける。相手のアプリは、データのあるサーバーで受け取ったチケットを認可サーバーに渡す。認可サーバーは条件を確かめて、トークンを出す。"
+builds_on: [oauth-2]
+still_used:
+  en: "Access products such as Keycloak, for sharing records and files between people."
+  ja: "Keycloak などのアクセス管理製品。人から人へ記録やファイルを共有するときに使う。"
+also:
+  question: 3
+  note:
+    en: "It is built as an OAuth grant, and OAuth is about acting on someone's behalf. Here the other person acts for themselves, and the question is whether the owner's rules let them in."
+    ja: "OAuth のグラントとして作られていて、OAuth は代理の仕組み。ただしここでは相手は自分のために動き、問われるのは、持ち主の規則がその人を通すかどうか。"
+unverified:
+  en: "The doctor and the family member are our examples. Version 1.0 was approved in 2015, and the year here is that of version 2.0."
+  ja: "医師と家族は当サイトが挙げた例。バージョン1.0は2015年に承認されていて、ここの年はバージョン2.0のもの。"
+sources:
+  - title: "Kantara Initiative, UMA 2.0 Grant for OAuth 2.0 Authorization (2018)"
+    url: https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-grant-2.0.html
+  - title: "Kantara Initiative, Federated Authorization for UMA 2.0 (2018)"
+    url: https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-federated-authz-2.0.html
+  - title: "Kantara Initiative, UMA 2.0 release announcement (2018)"
+    url: https://kantarainitiative.org/kantara-initiative-releases-user-managed-access-version-2-0-specifications/
+  - title: "Keycloak, Authorization Services Guide"
+    url: https://www.keycloak.org/docs/latest/authorization_services/index.html

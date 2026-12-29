@@ -1,0 +1,37 @@
+name: "TACACS+"
+full: "Terminal Access Controller Access-Control System Plus"
+aliases: ["TACACS", "XTACACS", "RFC 8907", "RFC 9887", "RFC 1492", "device administration"]
+year: 1996
+year_basis: first-draft
+question: 4
+status: standard
+one_line:
+  en: "Routers ask a central server who may log in, and may ask again about each command that person types."
+  ja: "ルーターが、誰をログインさせてよいかを中央のサーバーに尋ねる。入力されたコマンドごとに尋ねることもできる。"
+why:
+  en: "An older protocol, TACACS, let network equipment ask a central server about a [[password|password]]. Cisco extended it several times, then split the work into three separate conversations: who is this, what may they do, and what did they do. That split lets a server allow one command and refuse the next."
+  ja: "ネットワーク機器が[[password]]を中央のサーバーに確かめる方式には、もっと古い TACACS があった。Cisco はそれを何度か拡張したあと、やり取りを3つに分けた。誰なのか、何をしてよいか、何をしたか。分けたことで、あるコマンドは許し、次のコマンドは断る、といった判断ができる。"
+builds_on: [password]
+still_used:
+  en: "Managing routers and switches in large networks. An RFC recorded the protocol for information in 2020, and a standards-track RFC put it over TLS in December 2025."
+  ja: "大規模なネットワークのルーターやスイッチの管理。2020年にInformational の RFC として記録され、2025年12月には TLS の上で使う方法がStandards Track の RFC になった。"
+also:
+  question: 2
+  note:
+    en: "It also checks the login, as [[radius]] does. What sets it apart is that permission is a separate question, asked command by command."
+    ja: "[[radius]] と同じく、ログインの確認もする。違いは、許可を別の問いとして切り離し、コマンドごとに尋ねられる点にある。"
+origin:
+  en: "Written at Cisco Systems. The first public draft, of October 1996, calls it the latest generation of TACACS, which BBN developed for the military network MILNET."
+  ja: "Cisco Systems で書かれた。1996年10月の最初の公開ドラフトは、TACACS の最新世代と説明している。TACACS は、BBN が軍のネットワーク MILNET のために作ったもの。"
+unverified:
+  en: "The year is that of the first public draft; Cisco products may have used the protocol earlier."
+  ja: "年は最初の公開ドラフトのもの。Cisco の製品では、もっと早くから使われていた可能性がある。"
+sources:
+  - title: "draft-grant-tacacs-00, The TACACS+ Protocol Version 1.75 (1996)"
+    url: https://www.ietf.org/archive/id/draft-grant-tacacs-00.txt
+  - title: "RFC 8907, The TACACS+ Protocol (2020)"
+    url: https://www.rfc-editor.org/rfc/rfc8907
+  - title: "RFC 9887, TACACS+ over TLS 1.3 (2025)"
+    url: https://www.rfc-editor.org/rfc/rfc9887
+  - title: "RFC 1492, An Access Control Protocol, Sometimes Called TACACS (1993)"
+    url: https://www.rfc-editor.org/rfc/rfc1492

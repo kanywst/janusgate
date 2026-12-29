@@ -1,0 +1,26 @@
+name: "Discretionary access control"
+name_ja: "DAC"
+full: "Discretionary Access Control"
+aliases: ["DAC", "owner-controlled access", "裁量アクセス制御", "自由裁量アクセス制御", "任意アクセス制御"]
+year: 1975
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "The person who made a file decides who else may use it."
+  ja: "ファイルを作った人が、ほかの誰に使わせるかを決める。"
+why:
+  en: "On a shared computer, people needed to let a colleague into a file without asking an administrator. An [[acl|access control list]] that the owner can edit does that. Jerome Saltzer and Michael Schroeder called such controls discretionary, because the creator of the object may change them. The US Department of Defense later wrote down the weak point: someone who is let in can pass the access on, unless [[mandatory-access-control|mandatory rules]] stop it."
+  ja: "共用のコンピューターでは、管理者に頼まずに同僚へファイルを見せたい場面がある。所有者が書き換えられる [[acl]] なら、それができる。Jerome Saltzer と Michael Schroeder は、対象の作成者が変えられることから、この種の制御を「discretionary」と呼んだ。後に米国防総省の基準が弱点を書いている。アクセスをもらった人は、[[mandatory-access-control]] が止めない限り、ほかの人にも渡せてしまう。"
+builds_on: [acl]
+still_used:
+  en: "File permissions on Windows, macOS and Linux, and the share button on online documents."
+  ja: "Windows、macOS、Linux のファイル権限や、オンライン文書の共有ボタン。"
+unverified:
+  en: "The examples of where it is used today are ours. 1975 is the year of the glossary; the practice is older."
+  ja: "今どこで使われているかの例は当サイトのもの。1975年は用語集の年で、実践はもっと古い。"
+sources:
+  - title: "Saltzer and Schroeder, The Protection of Information in Computer Systems, glossary (1975)"
+    url: https://web.mit.edu/Saltzer/www/publications/protection/
+  - title: "DoD 5200.28-STD, Trusted Computer System Evaluation Criteria, the \"Orange Book\" (1985)"
+    url: https://csrc.nist.gov/files/pubs/conference/1998/10/08/proceedings-of-the-21st-nissc-1998/final/docs/early-cs-papers/dod85.pdf

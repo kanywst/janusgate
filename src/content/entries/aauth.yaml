@@ -1,0 +1,38 @@
+name: "AAuth"
+aliases: ["AAuth Protocol", "OpenID AAuth", "aauth-protocol-1_0", "draft-hardt-oauth-aauth-protocol", "draft-hardt-aauth-protocol", "person server", "agent token", "Agent Auth"]
+year: 2026
+year_basis: first-draft
+question: 3
+status: draft
+draft:
+  group: "OpenID AAuth Working Group"
+  name: aauth-protocol-1_0
+  version: "00"
+  date: "2026-12-06"
+one_line:
+  en: "A way for an AI agent to sign every request with its own key and show which person or organization it acts for."
+  ja: "AI エージェントが、すべてのリクエストに自分の鍵で署名し、どの人や組織のために動いているかを示す方法。"
+why:
+  en: "With [[oauth-2]], a developer registers an app at each service before the first call, and an [[api-key|API key]] is a secret that has to be copied to wherever the program runs. An agent finds services while it works, so nobody has registered it there. In AAuth the agent has its own name and key, and needs no registration. A server chosen by the person says who the agent acts for, asks for consent and keeps a record."
+  ja: "[[oauth-2]] では、最初に呼び出す前に、開発者がサービスごとにアプリを登録する。[[api-key]]は、プログラムを動かす場所へ写さなければならない秘密の文字列。エージェントは仕事の途中でサービスを見つけるので、そこに登録した人はいない。AAuth では、エージェントが自分の名前と鍵を持ち、事前の登録は要らない。本人が選んだサーバーが、誰のためのエージェントかを示し、同意を取り、記録を残す。"
+builds_on: [oauth-2, openid-connect, api-key, http-message-signatures]
+still_used:
+  en: "Not final. The first version from the OpenID working group is dated December 2026."
+  ja: "未確定。OpenID の WG から出た最初の版は2026年12月付け。"
+also:
+  question: 1
+  note:
+    en: "Giving each agent its own name is where the draft starts, and a service may stop there. Most of the text is about the next step, linking the agent to a person and that person's consent, so it is here."
+    ja: "ドラフトの出発点はエージェントごとの名前で、サービスはそこまでで済ませてもよい。ただ、文書の大半は、その先にある「エージェントを人とその同意に結び付ける」部分を扱うので、ここに置く。"
+origin:
+  en: "Written by Dick Hardt, who published it as an individual IETF draft in April 2026 and then brought it to the OpenID Foundation. A separate IETF draft, draft-rosenberg-oauth-aauth, uses the same name for a different design that extends OAuth."
+  ja: "Dick Hardt が書いた。2026年4月に IETF の個人ドラフトとして公開し、その後 OpenID Foundation に持ち込んだ。IETF には同じ名前の別のドラフト draft-rosenberg-oauth-aauth もあり、こちらは OAuth を拡張する別の設計。"
+sources:
+  - title: "OpenID Foundation, AAuth Protocol 1.0, draft 00"
+    url: https://openid.net/specs/aauth-protocol-1_0.html
+  - title: "OpenID Foundation, AAuth Working Group specifications"
+    url: https://openid.net/wg/aauth/specifications/
+  - title: "draft-hardt-oauth-aauth-protocol, history since April 2026"
+    url: https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol/
+  - title: "draft-rosenberg-oauth-aauth, the other draft with this name"
+    url: https://datatracker.ietf.org/doc/draft-rosenberg-oauth-aauth/

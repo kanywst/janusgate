@@ -1,0 +1,26 @@
+name: "Multi-factor authentication"
+name_ja: "MFA"
+full: "Multi-Factor Authentication"
+aliases: ["two-step verification", "2-step verification", "2SV", "authentication factor", "something you know", "something you have", "something you are", "二段階認証", "2段階認証", "2要素認証", "認証要素", "MFA", "2FA", "two-factor authentication", "二要素認証", "多要素認証", "MFA fatigue", "push notification", "SCA", "Strong Customer Authentication"]
+year: 1977
+year_basis: published
+question: 2
+status: concept
+one_line:
+  en: "Asking for two or more different kinds of proof, such as a password and a device you carry, so that stealing one is not enough."
+  ja: "パスワードと手元の機器のように、種類の違う証明を2つ以上求める。片方を盗まれても破られない。"
+why:
+  en: "A [[password|password]] can be learned by someone else, and a card can be stolen. A US government guideline of 1977 sorted proofs of identity into three kinds: something you know, something you have, and something about you, such as a fingerprint. It noted that combining two or more methods can give greater certainty, and that accepting a person only when both agree lets fewer impostors through."
+  ja: "[[password]]は人に知られることがあり、カードは盗まれることがある。1977年の米政府の指針は、身元の証明を3種類に分けた。知っているもの、持っているもの、指紋のような本人の特徴。2つ以上の方法を組み合わせれば確実さが増し、両方に通った人だけを受け入れれば、なりすましが通りにくくなるとも書いている。"
+builds_on: [password]
+still_used:
+  en: "Bank, mail and work logins, with an app, a code or a security key as the second step."
+  ja: "銀行、メール、職場のログイン。2つ目の証明には、アプリ、確認コード、セキュリティキーを使う。"
+unverified:
+  en: "The 1977 guideline does not use the name multi-factor authentication, and we do not know who first used it. The places where a reader meets it today are general knowledge."
+  ja: "1977年の指針に「多要素認証」という名前は出てこない。誰が最初にこう呼んだかは分からない。今どこで使われているかは、一般に知られている話。"
+sources:
+  - title: "NBS, FIPS PUB 48, Guidelines on Evaluation of Techniques for Automated Personal Identification (1977)"
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub48.pdf
+  - title: "NBS, FIPS PUB 83, Guideline on User Authentication Techniques for Computer Network Access Control (1980)"
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub83.pdf

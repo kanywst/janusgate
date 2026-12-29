@@ -1,0 +1,32 @@
+name: "OpenID4VP"
+full: "OpenID for Verifiable Presentations"
+aliases: ["OID4VP", "DCQL", "Digital Credentials Query Language", "verifiable presentation", "vp_token", "クレデンシャル提示"]
+year: 2025
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "The steps by which a website asks your wallet app for proof, and the wallet sends it."
+  ja: "ウェブサイトがウォレットアプリに証明を求め、ウォレットがそれを送るまでの手順。"
+why:
+  en: "A [[verifiable-credentials|digital credential]] in a wallet is of little use if each site needs its own way to ask for it. This specification uses [[oauth-2]] messages in a new role: the site names the items it wants, and the wallet answers directly. If the wallet is on another device, you scan a QR code. The same request works for several card formats, including [[mdoc]] and [[sd-jwt]]."
+  ja: "ウォレットに [[verifiable-credentials]] があっても、求め方がサイトごとに違えば使いにくい。この仕様は [[oauth-2]] のメッセージを別の役割で使う。サイトが欲しい項目を示し、ウォレットが直接答える。ウォレットが別の端末にあれば、QR コードを読み取る。[[mdoc]] や [[sd-jwt]] など、複数の形式に同じ方法で使える。"
+builds_on: [oauth-2, verifiable-credentials, mdoc]
+still_used:
+  en: "Chrome's way for websites to ask a phone wallet for an ID, and the European Union's wallet framework."
+  ja: "ウェブサイトがスマートフォンのウォレットに身分証を求める Chrome の機能と、EU のウォレットの枠組み。"
+also:
+  question: 1
+  note:
+    en: "The answer often says who you are. This specification covers the asking and the showing; the card itself is a separate entry."
+    ja: "答えの中身は「誰か」であることが多い。この仕様が扱うのは求め方と見せ方で、身分証そのものは別の項目にある。"
+unverified:
+  en: "That sites would each need their own way to ask is our reading; the specification does not say it."
+  ja: "求め方がサイトごとに違ってしまうという点は当サイトの解釈で、仕様には書かれていない。"
+sources:
+  - title: "OpenID for Verifiable Presentations 1.0 (2025)"
+    url: https://openid.net/specs/openid-4-verifiable-presentations-1_0.html
+  - title: "Chrome for Developers, Digital Credentials API shipped"
+    url: https://developer.chrome.com/blog/digital-credentials-api-shipped
+  - title: "EU Digital Identity Wallet, Architecture and Reference Framework, high-level requirements"
+    url: https://eudi.dev/latest/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/

@@ -1,0 +1,26 @@
+name: "OPAQUE"
+aliases: ["aPAKE", "PAKE", "augmented PAKE", "asymmetric PAKE", "password-authenticated key exchange", "RFC 9807", "パスワード認証鍵交換", "SRP", "Secure Remote Password"]
+year: 2018
+year_basis: published
+question: 2
+status: concept
+one_line:
+  en: "You log in with a password, but the server never sees it, not even when you sign up."
+  ja: "パスワードでログインするのに、サーバーはそのパスワードを一度も見ない。登録のときも見ない。"
+why:
+  en: "Even a site with careful [[password-hashing|password hashing]] receives the [[password|password]] itself at each login, and could write it to a log by mistake. Earlier protocols that hid it let an attacker prepare a list of guesses in advance and use it the moment the server's file leaked. OPAQUE hides the password and makes such a list useless; apart from trying passwords at the login itself, guessing can start only after a leak."
+  ja: "[[password-hashing|パスワードのハッシュ化]]をきちんとしているサイトでも、ログインのたびに[[password]]そのものを受け取るので、誤ってログに残すことがある。パスワードを隠す方式は前からあったが、攻撃者は推測の一覧を先に作っておき、サーバーのファイルが漏れた瞬間に使えた。OPAQUE はパスワードを隠し、そうした一覧も役に立たなくする。ログインで1つずつ試す攻撃を除けば、推測を始められるのは漏れたあとになる。"
+builds_on: [password-hashing, public-key-cryptography]
+still_used:
+  en: "WhatsApp's password-protected backups. RFC 9807, published in 2025 by an internet research group, describes it but says it is not a standard."
+  ja: "WhatsApp の、パスワードで守るバックアップ。2025年にインターネットの研究グループが RFC 9807 を出したが、標準ではないと明記されている。"
+origin:
+  en: "Designed by Stanislaw Jarecki, Hugo Krawczyk and Jiayu Xu in a 2018 paper."
+  ja: "Stanislaw Jarecki、Hugo Krawczyk、Jiayu Xu が2018年の論文で示した。"
+sources:
+  - title: "Jarecki, Krawczyk and Xu, OPAQUE: An Asymmetric PAKE Protocol Secure Against Pre-Computation Attacks (2018)"
+    url: https://eprint.iacr.org/2018/163
+  - title: "RFC 9807, The OPAQUE Augmented Password-Authenticated Key Exchange Protocol (2025)"
+    url: https://www.rfc-editor.org/rfc/rfc9807
+  - title: "WhatsApp, Security of End-to-End Encrypted Backups (2021, updated 2026)"
+    url: https://www.whatsapp.com/security/WhatsApp_Security_Encrypted_Backups_Whitepaper.pdf

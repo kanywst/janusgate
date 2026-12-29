@@ -1,0 +1,32 @@
+name: "Access review"
+name_ja: "Access Review"
+aliases: ["access recertification", "access certification", "recertification", "user access review", "UAR", "entitlement review", "periodic access review", "identity governance", "IGA", "アクセスレビュー", "ID 棚卸し", "ID棚卸し", "アカウント棚卸し", "権限の棚卸し", "NIST SP 800-12", "アクセス権の棚卸し"]
+year: 1995
+year_basis: published
+question: 5
+status: concept
+one_line:
+  en: "At regular times, someone goes through who has access to what and removes what is no longer needed."
+  ja: "決まった時期に、誰が何を使えるかを見直し、要らなくなったものを外す。"
+why:
+  en: "People change jobs and keep the access from the old one, because nobody asks for it to be removed. The security handbook NIST, the US standards agency, published in 1995 said to look again from time to time: is the account still in use, and does it keep to [[least-privilege|least privilege]]? As good practice it had the manager of each application check every user's access monthly and sign a list, because that manager is often the only one who knows who still needs what."
+  ja: "人は異動しても、前の仕事のアクセス権を持ち続ける。外してほしいと言う人がいないからだ。NIST (米国立標準技術研究所) が1995年に出したセキュリティのハンドブックは、ときどき見直すよう求めた。そのアカウントはまだ使われているか。[[least-privilege|最小権限]]に沿っているか。良い例として、アプリの責任者が毎月全利用者の権限を確かめ、一覧に署名する方法を挙げた。誰に何がまだ必要かを知っているのは、その責任者だけということが多いからだ。"
+builds_on: [least-privilege]
+still_used:
+  en: "Yearly or quarterly checks in audited companies, and identity management products that send managers the list."
+  ja: "監査を受ける会社の年次や四半期の点検。上司に一覧を送る ID 管理製品。"
+also:
+  question: 4
+  note:
+    en: "The reviewer decides again whether someone may have access. We place it here because its purpose is to take away access given earlier."
+    ja: "見直す人は、アクセスを許してよいかをもう一度判断する。ただし目的は前に渡した権限を取り上げることなので、ここに置いた。"
+unverified:
+  en: "That nobody asks for old access to be removed is our description. The handbook says only that access needs change over time. Yearly or quarterly checks in audited companies are a common example that the sources do not mention."
+  ja: "外してほしいと言う人がいないという点は、当サイトの説明。ハンドブックにあるのは、必要な権限は時とともに変わるということだけ。監査を受ける会社の年次や四半期の点検は一般的な例で、出典には出てこない。"
+sources:
+  - title: "NIST SP 800-12, An Introduction to Computer Security: The NIST Handbook, section 10.2.2 (1995)"
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-12.pdf
+  - title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls, AC-2 and AC-6(7) (2020)"
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+  - title: "Microsoft, What are access reviews?"
+    url: https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview

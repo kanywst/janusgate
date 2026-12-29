@@ -1,0 +1,24 @@
+name: "HTTP Message Signatures"
+aliases: ["HTTP signatures", "Signature-Input", "draft-cavage-http-signatures", "signed HTTP requests", "HTTP メッセージ署名", "RFC 9421"]
+year: 2024
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A standard way to sign chosen parts of a web request, so the receiver can check who sent it and that those parts were not changed."
+  ja: "HTTP リクエストのうち、選んだ部分に署名する標準の方法。受け取った側は、送り主と、その部分が変わっていないことを確かめられる。"
+why:
+  en: "HTTPS protects a request only as far as the next machine that opens the connection, which is often a gateway in front of the real service. A signature over the whole request would break, because gateways change headers on the way. This standard signs only the parts that matter, and sets exact rules for writing them out, so both sides sign and check the same text."
+  ja: "HTTPS がリクエストを守るのは、接続を開く次の機械まで。多くの場合、それは本来のサービスの手前にあるゲートウェイだ。途中でヘッダーが変わるので、リクエスト全体に署名しても検証に失敗する。この標準は、大事な部分だけに署名する。その部分の書き出し方も細かく決めたので、署名する側と確かめる側が同じ文字列を扱える。"
+builds_on: [jwt, public-key-cryptography]
+still_used:
+  en: "Bots and AI agents that identify themselves to websites, as in [[web-bot-auth]]."
+  ja: "ウェブサイトに身元を示すボットや AI エージェント。[[web-bot-auth]] がその例。"
+unverified:
+  en: "The remark that a signature over the whole request would break is our summary of the RFC's reasoning."
+  ja: "リクエスト全体への署名が検証に失敗するという説明は、RFC の理由付けを当サイトで要約したもの。"
+sources:
+  - title: "RFC 9421, HTTP Message Signatures (2024)"
+    url: https://www.rfc-editor.org/rfc/rfc9421
+  - title: "draft-cavage-http-signatures, Signing HTTP Messages (2013 to 2019), the draft it started from"
+    url: https://datatracker.ietf.org/doc/draft-cavage-http-signatures/

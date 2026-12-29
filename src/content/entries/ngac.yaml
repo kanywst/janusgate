@@ -1,0 +1,30 @@
+name: "Next Generation Access Control (NGAC)"
+name_ja: "NGAC"
+full: "Next Generation Access Control"
+aliases: ["NGAC", "Policy Machine", "INCITS 499", "INCITS 526", "INCITS 525", "INCITS 565", "NIST SP 800-178", "NIST Policy Machine"]
+year: 2013
+year_basis: standardized
+question: 4
+status: standard
+one_line:
+  en: "A standard that writes access rules as links between groups of people and groups of things, not as formulas."
+  ja: "アクセスの規則を、式ではなく、人のグループと対象のグループを結ぶ線で表す標準。"
+why:
+  en: "Organizations had many kinds of access rules, and the products they could buy enforced only a few of them. NIST, the US standards agency, began building the Policy Machine in 2003 to run [[discretionary-access-control|owner-set]], [[mandatory-access-control|mandatory]], [[rbac|role-based]] and other rules in one system. NGAC is the standard that came out of it. [[xacml]] computes an answer from written conditions; NGAC follows the links, so it can also list everything one person can reach."
+  ja: "組織が必要とするアクセスの規則は多様なのに、買える製品で守らせられるのはその一部だけだった。NIST (米国立標準技術研究所) は2003年に Policy Machine の開発を始めた。[[discretionary-access-control]]、[[mandatory-access-control]]、[[rbac]] などを、1つの仕組みで動かすためだ。そこから生まれた標準が NGAC。[[xacml]] は書かれた条件から答えを計算する。NGAC は線をたどるので、ある人が触れるものを一覧にすることもできる。"
+builds_on: [mandatory-access-control, rbac]
+still_used:
+  en: "NIST's open-source reference implementation. In 2016 NIST knew of at least one commercial deployment."
+  ja: "NIST のオープンソースのリファレンス実装。2016年に NIST が把握していた商用の導入は、少なくとも1件。"
+unverified:
+  en: "ANSI sells the standards and we have not read them. This entry follows NIST's 2016 comparison with XACML. 2013 is the year of the first part, INCITS 499. INCITS 565-2020, reaffirmed in 2025, was written to combine the three parts into one standard."
+  ja: "標準の本文は ANSI が販売しており、読んでいない。この項目は、XACML と比べた NIST の2016年の文書に基づく。2013年は最初の部分 INCITS 499 の年。その後、3つに分かれていた標準を1つにまとめるために INCITS 565-2020 が作られ、2025年に再承認された。"
+sources:
+  - title: "NIST SP 800-178, A Comparison of Attribute Based Access Control (ABAC) Standards for Data Service Applications (2016)"
+    url: https://csrc.nist.gov/pubs/sp/800/178/final
+  - title: "NIST, Policy Machine project"
+    url: https://csrc.nist.gov/projects/policy-machine
+  - title: "NIST, Policy Machine core, reference implementation of NGAC"
+    url: https://github.com/usnistgov/policy-machine-core
+  - title: "INCITS, project page of INCITS 565-2020 (reaffirmed 2025)"
+    url: https://standards.incits.org/higherlogic/ws/public/projects/2328/details

@@ -1,0 +1,33 @@
+name: "JWT client authentication"
+name_ja: "JWT Client Authentication"
+aliases: ["private_key_jwt", "client_secret_jwt", "client assertion", "client_assertion", "JWT bearer", "RFC 7523", "RFC 7521", "RFC 10070", "OAuth client authentication", "JWT クライアント認証", "クライアントアサーション"]
+year: 2015
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "An app proves which app it is by signing a short note with its own key, instead of sending a shared secret."
+  ja: "アプリが、共有シークレットを送る代わりに、自分の鍵で短い文書に署名して、どのアプリかを証明する。"
+why:
+  en: "In [[oauth-2]] an app commonly proved itself by sending a client secret, in effect a [[password|password]], to the server that issues tokens. Here the app signs a [[jwt]] naming itself and the server it is meant for. With the private_key_jwt method, the server holds only the public key, so nothing it stores can be used to pose as the app."
+  ja: "[[oauth-2]] では、アプリがクライアントシークレット、つまりアプリ用の[[password]]を、トークンを発行するサーバーに送って自分を証明することが多かった。この方式では、自分の名前と宛先のサーバーを書いた [[jwt]] にアプリが署名する。private_key_jwt ならサーバーが持つのは公開鍵だけなので、保存された情報を使ってアプリになりすますことはできない。"
+builds_on: [oauth-2, jwt, public-key-cryptography]
+still_used:
+  en: "Banking APIs under the FAPI 2.0 profile, and apps that log in to Microsoft Entra ID with a certificate. In November 2026 RFC 10070 tightened the rule on naming the destination server, after researchers found an attack."
+  ja: "FAPI 2.0 に従う銀行などの API と、Microsoft Entra ID に証明書でログインするアプリ。攻撃方法が見つかったため、2026年11月の RFC 10070 で、宛先の書き方の規則が厳しくなった。"
+unverified:
+  en: "That client secrets were the common way is general knowledge, as is the use of FAPI 2.0 by banks. The RFC says only that it offers an alternative that does not send a secret."
+  ja: "クライアントシークレットを送る方法が一般的だったことと、銀行が FAPI 2.0 を使うことは、一般に知られている話。RFC にあるのは、シークレットを送らない代わりの方法を用意するという説明だけ。"
+sources:
+  - title: "RFC 7523, JWT Profile for OAuth 2.0 Client Authentication and Authorization Grants (2015)"
+    url: https://www.rfc-editor.org/rfc/rfc7523
+  - title: "RFC 7521, Assertion Framework for OAuth 2.0 (2015)"
+    url: https://www.rfc-editor.org/rfc/rfc7521
+  - title: "OpenID Connect Core 1.0, section 9, which names private_key_jwt"
+    url: https://openid.net/specs/openid-connect-core-1_0.html
+  - title: "RFC 10070, Updates to OAuth 2.0 JWT Client Authentication (2026)"
+    url: https://www.rfc-editor.org/rfc/rfc10070
+  - title: "OpenID Foundation, FAPI 2.0 Security Profile (2025)"
+    url: https://openid.net/specs/fapi-security-profile-2_0-final.html
+  - title: "Microsoft, Microsoft identity platform application authentication certificate credentials"
+    url: https://learn.microsoft.com/en-us/entra/identity-platform/certificate-credentials

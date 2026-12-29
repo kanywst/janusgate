@@ -1,0 +1,24 @@
+name: "OpenID Connect RP-Initiated Logout"
+aliases: ["RP-initiated logout", "RP-Initiated Logout 1.0", "end_session_endpoint", "post_logout_redirect_uri", "id_token_hint", "relying party initiated logout", "RP 起点ログアウト"]
+year: 2022
+year_basis: standardized
+question: 5
+status: standard
+one_line:
+  en: "When you log out of a site, the site sends your browser to the login service to ask it to log you out too."
+  ja: "サイトでログアウトすると、サイトがブラウザーをログインサービスに送り、そちらのログアウトも頼む。"
+why:
+  en: "You logged out of a site, pressed \"log in\" again and were back at once without a password, because the login service still remembered you. On a shared computer the next person could do the same. This gives sites one standard address to send you to. The login service should ask whether you want to leave it as well, and can then tell the other sites, for example with [[backchannel-logout|back-channel logout]]."
+  ja: "サイトからログアウトしても、もう一度「ログイン」を押すと、パスワードなしですぐに戻れた。ログインサービスがまだ覚えているからだ。共用のコンピューターなら、次の人にも同じことができる。この仕様は、利用者を送る先を標準の形で決めた。ログインサービスは、そちらからもログアウトするかを本人に尋ねるべきとされる。その後、[[backchannel-logout|Back-Channel Logout]] などでほかのサイトにも知らせられる。"
+builds_on: [openid-connect]
+still_used:
+  en: "The log out button of sites that use a separate login service."
+  ja: "別のログインサービスを使うサイトのログアウトボタン。"
+unverified:
+  en: "The shared computer is our illustration. The specification describes the request and not the problem behind it."
+  ja: "共用のコンピューターの場面は説明のために置いた。仕様に書かれているのはリクエストの形で、背景の問題ではない。"
+sources:
+  - title: "OpenID Connect RP-Initiated Logout 1.0 (2022)"
+    url: https://openid.net/specs/openid-connect-rpinitiated-1_0.html
+  - title: "OpenID Foundation, Logout specifications are now final (2022)"
+    url: https://openid.net/the-openid-connect-logout-specifications-are-now-final-specifications/

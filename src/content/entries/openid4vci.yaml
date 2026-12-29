@@ -1,0 +1,30 @@
+name: "OpenID4VCI"
+full: "OpenID for Verifiable Credential Issuance"
+aliases: ["OID4VCI", "credential issuance", "credential offer", "pre-authorized code", "クレデンシャル発行"]
+year: 2025
+year_basis: standardized
+question: 1
+status: standard
+one_line:
+  en: "The steps by which a wallet app collects a digital ID card from whoever issues it."
+  ja: "ウォレットアプリが、発行元からデジタルの身分証を受け取るまでの手順。"
+why:
+  en: "A [[verifiable-credentials|digital credential]] format says what the card looks like, not how it gets into your phone. Without a shared way, every issuer would need its own arrangement with every wallet. This specification reuses [[oauth-2]]: you log in at the issuer, or scan its QR code, and your wallet receives permission to fetch the card. The issuer can tie the card to a key that your wallet holds."
+  ja: "[[verifiable-credentials]] の形式が決めるのは身分証の中身で、スマートフォンに入れる方法ではない。共通の方法がなければ、発行元はウォレットごとに別の取り決めが要る。この仕様は [[oauth-2]] を使い回す。発行元でログインするか、QR コードを読み取ると、ウォレットが身分証を取りに行く許可を得る。発行元は、ウォレットが持つ鍵に身分証を結び付けることもできる。"
+builds_on: [oauth-2, verifiable-credentials, mdoc]
+still_used:
+  en: "The European Union's wallet framework, for adding a card to a wallet."
+  ja: "EU のウォレットの枠組み。ウォレットに身分証を追加するときに使う。"
+also:
+  question: 3
+  note:
+    en: "The wallet acts for you with an OAuth token. But the result is not access to your data somewhere else; it is a statement about who you are."
+    ja: "ウォレットは OAuth のトークンを使い、あなたの代わりに動く。ただし、受け取るのはよそにあるデータへのアクセス権ではなく、あなたが誰かを示す身分証。"
+unverified:
+  en: "That each issuer would need its own arrangement with each wallet is our reading; the specification does not say it."
+  ja: "発行元がウォレットごとに取り決めを要するという点は当サイトの解釈で、仕様には書かれていない。"
+sources:
+  - title: "OpenID for Verifiable Credential Issuance 1.0 (2025)"
+    url: https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html
+  - title: "EU Digital Identity Wallet, Architecture and Reference Framework, high-level requirements"
+    url: https://eudi.dev/latest/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/

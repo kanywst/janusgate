@@ -1,0 +1,31 @@
+name: "Single sign-on"
+name_ja: "SSO"
+full: "Single Sign-On"
+aliases: ["XSSO", "single login", "enterprise SSO", "web SSO", "SSO", "シングルサインオン", "IAM Identity Center", "Native SSO", "CAS"]
+year: 1997
+year_basis: published
+question: 1
+status: concept
+one_line:
+  en: "You log in once, and the other systems you use accept that login."
+  ja: "一度ログインすれば、ほかのシステムもそのログインを受け入れる。"
+why:
+  en: "Office workers signed on to each system separately, often with a different name and [[password|password]] for each, and administrators kept every one of those accounts in step by hand. [[kerberos]] had already spared users this inside one network. In 1997 The Open Group described the general problem and a common interface for it. [[saml]] and [[openid-connect]] later carried the idea to websites."
+  ja: "会社員はシステムごとにログインしていて、名前も[[password]]も別々のことが多かった。管理者は、そのアカウントを1つずつ手で合わせていた。1つのネットワークの中では、[[kerberos]] がすでにこの手間をなくしていた。The Open Group は1997年に、問題の全体像と共通のインターフェースを文書にした。その後、[[saml]] と [[openid-connect]] が同じ考え方をウェブサイトに広げた。"
+builds_on: [kerberos, password]
+still_used:
+  en: "The one company login that opens mail, chat and the expense system."
+  ja: "メール、チャット、経費精算を1回で開ける会社のログイン。"
+also:
+  question: 2
+  note:
+    en: "You do prove yourself, but only once and in one place. What the other systems receive is the answer to \"who?\"."
+    ja: "本人だと証明するのは一度だけで、場所も1か所。ほかのシステムが受け取るのは「誰なのか」の答え。"
+unverified:
+  en: "The year is that of the Open Group document, the earliest we opened that uses the term. The term itself is probably older. That administrators worked by hand is our description."
+  ja: "年は The Open Group の文書のもの。この言葉を使う文書のうち、確認できた中で最も古い。言葉自体はもっと古い可能性が高い。管理者が手で合わせていたという点は、説明のために書いたもの。"
+sources:
+  - title: "The Open Group, X/Open Single Sign-on Service (XSSO), Introduction to Single Sign-on (1997)"
+    url: https://pubs.opengroup.org/onlinepubs/8329799/chap1.htm
+  - title: "The Open Group, publication page for P702 (15 June 1997)"
+    url: https://publications.opengroup.org/p702

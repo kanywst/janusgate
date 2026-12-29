@@ -1,0 +1,29 @@
+name: "SD-JWT"
+full: "Selective Disclosure for JSON Web Tokens"
+aliases: ["Selective Disclosure for JWTs", "selective disclosure", "RFC 9901", "SD-JWT VC", "SD-JWT+KB", "key binding", "選択的開示", "BBS", "zero-knowledge proof", "ZKP", "ゼロ知識証明"]
+year: 2025
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A signed set of facts about you, from which you show only the ones you choose."
+  ja: "自分についての署名付きの情報のうち、見せたい項目だけを見せられる。"
+why:
+  en: "A [[jwt|JWT]] is all or nothing: take one line out and the signature no longer matches. That was fine when a login server made a fresh one for each site, but not when a person keeps one and shows it in many places. In an SD-JWT the issuer signs scrambled stand-ins (salted hashes) for the hidden items. The holder hands over the real value only for the items to be shown, and the checker confirms that each matches."
+  ja: "[[jwt]] は全部見せるか、まったく見せないかしかない。1行でも抜くと署名が合わなくなる。ログインサーバーがサイトごとに作り直すならそれで済んだが、1つを手元に置いてあちこちで見せる使い方には合わない。SD-JWT では、発行者は隠せる項目を、元の値が分からない文字列 (ソルト付きハッシュ) に置き換えて署名する。持ち主は見せたい項目だけ本当の値を渡し、受け取った側は両者が合うかを確かめる。"
+builds_on: [jwt, openid-connect]
+still_used:
+  en: "Digital wallets, including the European Union's wallet framework, through a format called SD-JWT VC."
+  ja: "EU のウォレットの枠組みなどのデジタルウォレット。SD-JWT VC という形式で使われる。"
+also:
+  question: 1
+  note:
+    en: "The items inside say who you are. This specification does not define them; it defines how a chosen part can still be checked."
+    ja: "中の項目は「誰か」を示す。ただし、この仕様が決めるのは項目の中身ではなく、一部だけ見せても確かめられるようにする方法。"
+sources:
+  - title: "RFC 9901, Selective Disclosure for JSON Web Tokens (2025)"
+    url: https://www.rfc-editor.org/rfc/rfc9901
+  - title: "draft-ietf-oauth-sd-jwt-vc (approved, in the RFC Editor queue)"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/
+  - title: "EU Digital Identity Wallet, Architecture and Reference Framework, high-level requirements"
+    url: https://eudi.dev/latest/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/

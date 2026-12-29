@@ -1,0 +1,28 @@
+name: "Macaroons"
+aliases: ["macaroon", "caveat", "caveats", "third-party caveat", "attenuation", "マカロン", "Biscuit"]
+year: 2014
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "A token to which anyone holding it can add limits, but from which nobody can take limits away."
+  ja: "持っている人が制限を書き足せるトークン。書いてある制限は誰にも消せない。"
+why:
+  en: "Websites and cloud services ran on [[session-cookie|cookies]] and other [[bearer-token|bearer tokens]], which work in full for anyone who gets a copy. You could hardly mail a link to a private picture so that only the members of a group you keep at another service could open it. Researchers, most of them at Google, designed a token that carries its own conditions, such as a time limit or \"only if this other service confirms the user\". Before passing it on, you add a condition, and it is sealed in with a chain of HMACs (checksums made with a key)."
+  ja: "ウェブサイトやクラウドのサービスは、[[session-cookie|Cookie]] などの [[bearer-token]] で動いていた。写しを手に入れた人は、誰でも全部の権限を使える。非公開の写真のリンクをメールで送り、別のサービスで管理しているグループの人だけが開けるようにすることも、ほぼできなかった。Google の研究者を中心とするグループは、条件を自分で持ち歩くトークンを設計した。条件は「この時刻まで」や「別のサービスが本人だと確認した場合だけ」など。人に渡す前に条件を足すと、HMAC (鍵を使って作る検証用の値) の連鎖で封じられる。"
+builds_on: [bearer-token, session-cookie]
+still_used:
+  en: "API tokens at the hosting company Fly.io, among others."
+  ja: "ホスティング会社 Fly.io の API トークンなど。"
+also:
+  question: 3
+  note:
+    en: "Macaroons are made for handing part of your access to someone else. But what a macaroon says is a list of conditions on what is allowed, not a name of the person behind it."
+    ja: "Macaroons は、自分の権限の一部を人に渡すために作られた。ただしトークンに書かれるのは許可の条件で、後ろにいる人の名前ではない。"
+sources:
+  - title: "Birgisson et al., Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud (NDSS 2014)"
+    url: https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/
+  - title: "Fly.io, Macaroons Escalated Quickly"
+    url: https://fly.io/blog/macaroons-escalated-quickly/
+  - title: "Birgisson et al., Macaroons, full paper (2014)"
+    url: https://research.google.com/pubs/archive/41892.pdf

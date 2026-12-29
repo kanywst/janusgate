@@ -1,0 +1,30 @@
+name: "Implicit and password grants"
+name_ja: "Implicit Grant / Password Grant"
+aliases: ["implicit grant", "implicit flow", "response_type=token", "インプリシットフロー", "インプリシットグラント", "resource owner password credentials", "ROPC", "password grant", "パスワードグラント", "インプリシットグラントとパスワードグラント"]
+year: 2012
+year_basis: standardized
+question: 3
+status: historical
+one_line:
+  en: "Two shortcuts in OAuth 2.0: one put the token in the web address, the other gave the app your password."
+  ja: "OAuth 2.0 にあった2つの近道。1つはトークンを URL に載せ、もう1つはアプリにパスワードを渡した。"
+why:
+  en: "In 2012 a web page could not send the second request that [[oauth-2]] normally needs to a server on another domain. The implicit grant skipped it and returned the token in the address, where it could leak. The password grant was for apps the user already trusted, but it taught people to type a [[password|password]] outside the login page, and it did not fit a second login step. Browsers later lifted the limit and [[pkce]] protected the normal path. In 2025, RFC 9700 said that the password grant must not be used and advised against the implicit grant."
+  ja: "2012年のウェブページは、[[oauth-2]] で普通は必要な2回目のリクエストを、別ドメインのサーバーに送れなかった。Implicit Grant はそれを省き、トークンを URL に載せて返したが、そこから漏れることがあった。Password Grant は、利用者がすでに信頼しているアプリのためのもの。だが、ログイン画面以外の場所で[[password]]を打つ癖をつけさせ、2段階のログインにも合わなかった。その後ブラウザーの制限がゆるみ、[[pkce]] が通常の手順を守れるようになった。2025年の RFC 9700 は、Password Grant を使用禁止とし、Implicit Grant も避けるよう求めた。"
+replaced_by: [pkce]
+builds_on: [oauth-2]
+still_used:
+  en: "Older apps that have not been changed. The OAuth 2.1 draft leaves both out."
+  ja: "作り替えられていない古いアプリ。OAuth 2.1 のドラフトには、どちらも入っていない。"
+unverified:
+  en: "That older apps still use them is general knowledge, not from the sources."
+  ja: "古いアプリに残っているという点は一般に知られている話で、出典にはない。"
+sources:
+  - title: "RFC 6749, The OAuth 2.0 Authorization Framework (2012)"
+    url: https://www.rfc-editor.org/rfc/rfc6749
+  - title: "RFC 9700, Best Current Practice for OAuth 2.0 Security (2025)"
+    url: https://www.rfc-editor.org/rfc/rfc9700
+  - title: "RFC 10017, OAuth 2.0 for Browser-Based Applications (2026)"
+    url: https://www.rfc-editor.org/rfc/rfc10017
+  - title: "draft-ietf-oauth-v2-1"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/

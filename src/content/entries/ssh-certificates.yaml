@@ -1,0 +1,30 @@
+name: "SSH certificate"
+name_ja: "SSH 証明書"
+aliases: ["OpenSSH certificate", "OpenSSH certificates", "SSH certificates", "SSH CA", "SSH certificate authority", "TrustedUserCAKeys", "draft-ietf-sshm-cert", "SSH 認証局"]
+year: 2010
+year_basis: shipped
+question: 2
+status: product
+one_line:
+  en: "One trusted key signs people's login keys, so a server needs to know only that one key."
+  ja: "信頼する1つの鍵が、各自のログイン用の鍵に署名する。サーバーが知っておくのはその1つだけでよい。"
+why:
+  en: "With plain [[ssh-keys|SSH keys]], every user's key had to be copied to every server, and removed from every one when the person left. OpenSSH added a small certificate: a key, a name and an end date, signed by a key the servers already trust. It also works the other way, so a user's computer can recognize a server it has never seen. It is not an [[x509|X.509]] certificate: the designers wanted something smaller, without its many options and complex encoding."
+  ja: "普通の [[ssh-keys|SSH 鍵]]では、全員の鍵を全サーバーにコピーし、辞めた人の鍵は全サーバーから消す必要があった。OpenSSH は小さな証明書を加えた。鍵と名前と期限を書き、サーバーが信頼済みの鍵で署名する。逆向きにも使え、利用者の側が初めてつなぐサーバーを見分けられる。これは [[x509|X.509]] 証明書ではない。X.509 は選択肢が多くエンコードも複雑なので、もっと小さな形式を作った。"
+builds_on: [ssh-keys, x509]
+still_used:
+  en: "Companies with many servers. An IETF working group is turning the format into a standard; the draft dates from November 2026."
+  ja: "多くのサーバーを持つ会社。IETF の WG が書式の標準化を進めていて、最新のドラフトは2026年11月のもの。"
+origin:
+  en: "The OpenSSH project, in version 5.4, released on 8 March 2010."
+  ja: "OpenSSH プロジェクト。2010年3月8日に公開されたバージョン 5.4 で加わった。"
+unverified:
+  en: "Copying keys to every server, and use by companies with many servers, are our description. OpenSSH's own text speaks of \"centrally managed, passwordless authentication\"."
+  ja: "全サーバーに鍵をコピーするという説明と、サーバーの多い会社で使われるという点は、当サイトの説明。OpenSSH の文書にあるのは「中央で管理する、パスワードなしの認証」という言葉。"
+sources:
+  - title: "OpenSSH 5.4 release notes (2010)"
+    url: https://www.openssh.org/txt/release-5.4
+  - title: "OpenSSH, PROTOCOL.certkeys"
+    url: https://raw.githubusercontent.com/openssh/openssh-portable/V_9_9_P2/PROTOCOL.certkeys
+  - title: "draft-ietf-sshm-cert, SSH Certificate Format"
+    url: https://datatracker.ietf.org/doc/draft-ietf-sshm-cert/

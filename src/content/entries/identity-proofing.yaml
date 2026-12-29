@@ -1,0 +1,34 @@
+name: "Identity proofing"
+name_ja: "Identity Proofing"
+aliases: ["eKYC", "KYC", "know your customer", "identity proofing and enrollment", "SP 800-63A", "NIST SP 800-63A", "ID verification", "オンライン本人確認", "本人特定事項の確認", "犯収法", "身元確認"]
+year: 2004
+year_basis: published
+question: 1
+status: concept
+one_line:
+  en: "Checking, before an account is opened, that a real person is who they say they are."
+  ja: "アカウントを作る前に、その人が名乗っているとおりの実在の人物かを確かめること。"
+why:
+  en: "A [[password|password]] shows that the same person came back, not who that person is. Someone could register under another person's name with false papers, and every later login would look right. When US agencies moved services online, NIST set rules for checking identity papers before giving out a login. The current rules have three steps: find the one person meant, check that the evidence is genuine, and check that it belongs to the applicant."
+  ja: "[[password]]で分かるのは、前と同じ人が来たことで、その人が誰かではない。偽の書類を使って他人の名前で登録されると、その後のログインはすべて正しく見えてしまう。米政府の機関がサービスをオンラインに移すとき、NIST は、ログイン手段を渡す前に身分証明書などを確かめる規則を決めた。今の規則は3段階。1人の人物に絞り、証拠が本物かを調べ、それが申請者本人のものかを確かめる。"
+builds_on: [password, assurance-levels]
+still_used:
+  en: "Opening a bank account by phone, government services, signing up with a phone company. Japan has allowed fully online checks for financial accounts by photo of an ID and face since November 2018. From April 2027 the online methods that use an ID card read its chip instead of taking a photo of the card."
+  ja: "スマートフォンでの銀行口座の開設、行政サービス、携帯電話の契約。日本では2018年11月から、金融機関の口座などで、身分証と顔の画像を送るオンライン完結の方法が使える。2027年4月からは、オンラインで身分証を使う方法では、身分証の画像ではなく IC チップの情報を送る。"
+also:
+  question: 2
+  note:
+    en: "It also asks for proof, but only once, and the result is a name tied to a real person. Proving at each login that you are that same person is authentication, which belongs under \"how do they prove it?\"."
+    ja: "ここでも証明を求めるが、1回だけで、結果は実在の人物に結び付いた名前になる。ログインのたびに同じ人だと示すのは認証 (当人認証) で、「どう証明するのか」の問いに入る。"
+unverified:
+  en: "2004 is the year of the first NIST guideline, not of the practice, which is much older. That false registration makes later logins look right is our explanation. Phone contracts are a common example that the sources do not mention."
+  ja: "2004年は NIST の最初のガイドラインの年で、身元を確かめる習慣そのものはずっと古い。偽の登録のあとはログインが正しく見えるという説明は、当サイトによるもの。携帯電話の契約は一般的な例で、出典には出てこない。"
+sources:
+  - title: "NIST SP 800-63 Version 1.0, section 7: Registration and Identity Proofing (June 2004)"
+    url: https://csrc.nist.gov/csrc/media/publications/sp/800-63/ver-10/archive/2004-06-30/documents/sp800-63-v1-0.pdf
+  - title: "NIST SP 800-63A-4, Identity Proofing and Enrollment (2025)"
+    url: https://pages.nist.gov/800-63-4/sp800-63a.html
+  - title: "Financial Services Agency of Japan, amended rule on online identity checks (30 November 2018, in Japanese)"
+    url: https://www.fsa.go.jp/news/30/sonota/20181130/20181130.html
+  - title: "Financial Services Agency of Japan, online methods until March 2027 and from April 2027 (in Japanese)"
+    url: https://www.fsa.go.jp/common/law/guide/kakunin-qa.html

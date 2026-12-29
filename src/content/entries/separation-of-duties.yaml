@@ -1,0 +1,25 @@
+name: "Separation of duties"
+name_ja: "Separation of Duties"
+aliases: ["SoD", "separation of duty", "segregation of duties", "separation of privilege", "Clark-Wilson", "Clark-Wilson model", "four-eyes principle", "two-person rule", "職務分離", "職務の分離", "権限分離", "職務分掌"]
+year: 1987
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "Split a risky job into steps and give each step to a different person."
+  ja: "危ない仕事をいくつかの手順に分け、手順ごとに別の人に任せる。"
+why:
+  en: "If one person can order goods, record that they arrived and approve the payment, that person can pay a company that does not exist, and the books still balance. Businesses split those steps long before computers. In 1987 David Clark and David Wilson pointed out that the [[mandatory-access-control|military rules]] built into secure systems guarded secrets and did not cover this. They asked for systems that let each person run only certain programs."
+  ja: "発注し、納品を記録し、支払いを承認するところまで1人でできれば、実在しない会社に支払える。それでも帳簿は合ってしまう。企業はコンピューターが生まれるずっと前から、この手順を別の人に分けていた。1987年、David Clark と David Wilson は、安全とされるシステムに組み込まれた[[mandatory-access-control|軍の規則]]は秘密を守るためのもので、これを扱えないと指摘した。2人が求めたのは、人ごとに使えるプログラムを限るシステムだった。"
+builds_on: [mandatory-access-control]
+still_used:
+  en: "Accounting and payment systems, and code changes that a second person must approve."
+  ja: "会計や支払いのシステム、別の人の承認が要るコードの変更。"
+unverified:
+  en: "The approval of code changes is our example of today's use."
+  ja: "コードの変更の承認は、今の使われ方として当サイトが挙げた例。"
+sources:
+  - title: "Clark and Wilson, A Comparison of Commercial and Military Computer Security Policies (1987)"
+    url: https://groups.csail.mit.edu/ana/Publications/PubPDFs/A%20Comparison%20of%20Commercial%20and%20Military%20Computer%20Security%20Policies.pdf
+  - title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls, AC-5 (2020)"
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf

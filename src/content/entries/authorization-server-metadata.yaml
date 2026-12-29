@@ -1,0 +1,29 @@
+name: "Authorization server metadata"
+name_ja: "Authorization Server Metadata"
+aliases: ["RFC 8414", "OpenID Connect Discovery", "OIDC Discovery", "openid-configuration", ".well-known/openid-configuration", ".well-known/oauth-authorization-server", "discovery document", "ディスカバリー", "RFC 9207", "mix-up attack", "認可サーバーメタデータ", "WebFinger"]
+year: 2018
+year_basis: standardized
+question: 1
+status: standard
+one_line:
+  en: "A login server publishes its own addresses and abilities in a file at a fixed place, so apps can set themselves up."
+  ja: "ログインサーバーが、自分の URL や対応機能を決まった場所のファイルで公開する。アプリはそれを読んで自分で設定できる。"
+why:
+  en: "To connect an app to a login server, a developer copied each address and the signing key from its documentation into the settings. If one changed, the app broke. In 2014 [[openid-connect]] put the addresses, including the one where the keys are published, in one file, under the name Discovery. RFC 8414 made the same file usable for any [[oauth-2]] server in 2018."
+  ja: "アプリをログインサーバーにつなぐとき、開発者はドキュメントから URL や署名の鍵を1つずつ設定に書き写していた。どれかが変わると、アプリは動かなくなる。[[openid-connect]] は2014年に、鍵の公開場所も含めた URL を1つのファイルにまとめ、Discovery と名付けた。2018年の RFC 8414 で、同じファイルがどの [[oauth-2]] サーバーでも使えるようになった。"
+builds_on: [oauth-2, openid-connect]
+still_used:
+  en: "\"Sign in with\" buttons, company single sign-on, cloud logins for programs, and AI tool connections."
+  ja: "「〜でログイン」のボタン、会社の SSO、プログラムのクラウド認証、AI ツールの接続。"
+unverified:
+  en: "That developers copied the addresses by hand is general knowledge, and so are the uses listed, except AI tool connections. The specifications do not say it."
+  ja: "開発者が手で書き写していたことと、AI ツールの接続を除く使われ方は、一般に知られている話で、仕様には書かれていない。"
+sources:
+  - title: "RFC 8414, OAuth 2.0 Authorization Server Metadata (2018)"
+    url: https://www.rfc-editor.org/rfc/rfc8414
+  - title: "OpenID Connect Discovery 1.0, original final version (2014)"
+    url: https://openid.net/specs/openid-connect-discovery-1_0-final.html
+  - title: "OpenID Connect Discovery 1.0 incorporating errata set 2 (2023)"
+    url: https://openid.net/specs/openid-connect-discovery-1_0.html
+  - title: "MCP specification 2026-07-28, Authorization"
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization

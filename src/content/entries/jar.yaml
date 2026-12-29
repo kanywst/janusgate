@@ -1,0 +1,25 @@
+name: "JWT-Secured Authorization Request (JAR)"
+name_ja: "JAR"
+full: "JWT-Secured Authorization Request"
+aliases: ["JAR", "RFC 9101", "request object", "signed request object", "リクエストオブジェクト"]
+year: 2021
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "The app signs the request it sends through the browser, so the login server can tell who wrote it and whether it was changed."
+  ja: "アプリが、ブラウザー経由で送るリクエストに署名する。ログインサーバーは、誰が書いたか、途中で変えられていないかを確かめられる。"
+why:
+  en: "In [[oauth-2]] the app's request travels through the user's browser as plain text in a web address. HTTPS protects each hop but ends inside the browser, so the server could not tell whether the text had been changed there or who had written it. JAR puts the same details into a signed [[jwt|JWT]], which can also be encrypted."
+  ja: "[[oauth-2]] では、アプリのリクエストは URL の中の文字として、利用者のブラウザーを通る。HTTPS が守るのは区間ごとで、ブラウザーの中でいったん終わる。そこで書き換えられたのか、そもそも誰が書いたのかを、サーバーは確かめられなかった。JAR は同じ中身を署名付きの [[jwt]] に入れる。暗号化もできる。"
+builds_on: [oauth-2, jwt]
+still_used:
+  en: "Open banking built on FAPI 1.0, and FAPI 2.0 when signed requests are needed as evidence."
+  ja: "FAPI 1.0 を使うオープンバンキング。FAPI 2.0 では、署名したリクエストを証拠として残したい場合に使う。"
+sources:
+  - title: "RFC 9101, JWT-Secured Authorization Request (2021)"
+    url: https://www.rfc-editor.org/rfc/rfc9101
+  - title: "Financial-grade API Security Profile 1.0, Part 2: Advanced (2021)"
+    url: https://openid.net/specs/openid-financial-api-part-2-1_0.html
+  - title: "FAPI 2.0 Message Signing (2025)"
+    url: https://openid.net/specs/fapi-message-signing-2_0-final.html

@@ -1,0 +1,34 @@
+name: "FedCM"
+full: "Federated Credential Management"
+aliases: ["Federated Credential Management API", "FedCM API", "third-party cookies", "サードパーティ Cookie"]
+year: 2024
+year_basis: first-draft
+question: 1
+status: draft
+draft:
+  group: "W3C Federated Identity Working Group"
+  name: fedcm-1
+  version: "1"
+  date: "2024-08-20"
+one_line:
+  en: "The browser itself shows the \"sign in with\" window and passes the answer to the site."
+  ja: "「○○でログイン」の画面をブラウザー自身が出し、結果をサイトに渡す。"
+why:
+  en: "Some \"sign in with\" buttons relied on third-party cookies, which let a login company recognize you while you are on someone else's site. The same cookies follow people around the web, so browsers began to restrict them, and those login features stopped working. FedCM puts the browser in the middle. The site and the login company learn of their link to you only after you agree."
+  ja: "「○○でログイン」のボタンの中には、サードパーティ Cookie に頼るものがあった。よそのサイトを見ている人を、ログイン会社が見分けるための Cookie だ。同じ Cookie は人の行動を追うのにも使われるので、ブラウザーが制限を始め、こうしたログインの機能も動かなくなった。FedCM では、ブラウザーが間に立つ。サイトとログイン会社があなたとのつながりを知るのは、あなたが同意した後になる。"
+builds_on: [openid-connect, session-cookie, identity-provider]
+still_used:
+  en: "Not final, and not in every major browser. Chrome shipped it in 2022, and Google's sign-in uses it there."
+  ja: "未確定で、対応していない主要ブラウザーもある。Chrome は2022年に搭載し、Google のログインが使っている。"
+unverified:
+  en: "The date is that of the first public W3C draft. It was still the latest one W3C had published on 30 December 2026, although the editors keep a newer copy."
+  ja: "日付は W3C の最初の公開ドラフトのもの。2026年12月30日の時点でも、W3C が公開した最新の版はこれだった。公開されている Editor's Draft はもっと新しい。"
+sources:
+  - title: "W3C, Federated Credential Management API, First Public Working Draft (2024)"
+    url: https://www.w3.org/TR/fedcm-1/
+  - title: "Chrome, Federated Credential Management API is shipping (2022)"
+    url: https://privacysandbox.google.com/blog/fedcm-shipping
+  - title: "Google Identity, Migrate to FedCM"
+    url: https://developers.google.com/identity/gsi/web/guides/fedcm-migration
+  - title: "MDN, FedCM API"
+    url: https://developer.mozilla.org/en-US/docs/Web/API/FedCM_API

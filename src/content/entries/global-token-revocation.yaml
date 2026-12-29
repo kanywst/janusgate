@@ -1,0 +1,28 @@
+name: "Global Token Revocation"
+aliases: ["draft-parecki-oauth-global-token-revocation", "GTR", "Universal Logout", "Okta Universal Logout", "global_token_revocation_endpoint", "revoke all tokens", "全トークンの失効"]
+year: 2023
+year_basis: first-draft
+question: 5
+status: draft
+draft:
+  name: draft-parecki-oauth-global-token-revocation
+  version: "06"
+  date: "2026-02-25"
+one_line:
+  en: "One request tells an app's login server to cancel everything it has issued for one user."
+  ja: "1回のリクエストで、アプリのログイン用サーバーに、ある利用者へ発行したものをすべて無効にさせる。"
+why:
+  en: "An employee is dismissed or an account is taken over, and the company closes the account at its [[identity-provider|identity provider]]. The apps the person had opened keep working on tokens they already hold. [[token-revocation|OAuth token revocation]] does not help, because the app itself must send it, one token at a time. [[backchannel-logout|Back-channel logout]] says nothing about access tokens. This draft lets the company's side name the user, and the app's server must cancel all refresh tokens and make the person log in again."
+  ja: "社員が解雇されたり、アカウントを乗っ取られたりすると、会社は [[identity-provider]] 側でアカウントを止める。それでも、本人がすでに開いていたアプリは、手元のトークンで動き続ける。[[token-revocation]] は、アプリ自身がトークンを1つずつ送る仕組みなので使えない。[[backchannel-logout|Back-Channel Logout]] は、アクセストークンに触れていない。このドラフトでは、会社側が利用者を指定する。アプリのサーバーは、その人のリフレッシュトークンをすべて無効にし、もう一度ログインさせなければならない。"
+builds_on: [token-revocation, backchannel-logout]
+still_used:
+  en: "Not final, and not adopted by a working group. The latest draft expired in August 2026. Okta's Universal Logout calls an endpoint of this kind."
+  ja: "未確定で、WG にも採択されていない。最新のドラフトは2026年8月に期限が切れた。Okta の Universal Logout は、この種のエンドポイントを呼び出す。"
+origin:
+  en: "Written by Aaron Parecki of Okta. The first draft is from November 2023."
+  ja: "Okta の Aaron Parecki が書いた。最初のドラフトは2023年11月。"
+sources:
+  - title: "draft-parecki-oauth-global-token-revocation, Global Token Revocation"
+    url: https://datatracker.ietf.org/doc/draft-parecki-oauth-global-token-revocation/
+  - title: "Okta developer guide, Universal Logout"
+    url: https://developer.okta.com/docs/guides/oin-universal-logout-overview/

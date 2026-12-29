@@ -1,0 +1,27 @@
+name: "JWT access token"
+name_ja: "JWT アクセストークン"
+aliases: ["RFC 9068", "at+jwt", "JWT profile for OAuth 2.0 access tokens", "self-contained token", "structured access token"]
+year: 2021
+year_basis: standardized
+question: 3
+status: standard
+one_line:
+  en: "A common layout for a token an API can read and check by itself, without asking the server that issued it."
+  ja: "発行元に問い合わせなくても、API が自分で読んで確かめられるトークンの、共通の書式。"
+why:
+  en: "[[oauth-2]] never said what an access token looks like. Many products chose a signed [[jwt|JWT]], but some field names and formats differed from product to product, so an API could not count on reading the tokens of another product the same way. RFC 9068 fixes the names for the issuer, the user, the app and the API it is meant for. It also marks the token as an access token, so that it is not mistaken for another kind of JWT."
+  ja: "[[oauth-2]] は、アクセストークンの形を決めなかった。多くの製品が署名付きの [[jwt]] を選んだが、項目の名前や書き方が製品によって違い、ある製品向けに書いた API が、別の製品のトークンも同じように読めるとは限らなかった。RFC 9068 は、発行元、利用者、アプリ、宛先の API を表す項目名をそろえた。アクセストークンだと分かる印も付け、別の種類の JWT と取り違えないようにした。"
+builds_on: [oauth-2, jwt, resource-indicators]
+still_used:
+  en: "APIs behind login products. Some products, such as Auth0, offer it next to their own older layout."
+  ja: "認証製品を使う API。Auth0 のように、以前からの独自の書式と並べて提供する製品もある。"
+also:
+  question: 2
+  note:
+    en: "The signature is what lets the API check the token, but that comes from JWT. This standard sets what the token says: which app is acting, for whom, and at which API."
+    ja: "API がトークンを確かめられるのは署名のおかげだが、それは JWT の働き。この標準が決めたのは、どのアプリが、誰の代わりに、どの API で動くのかという中身。"
+sources:
+  - title: "RFC 9068, JWT Profile for OAuth 2.0 Access Tokens (2021)"
+    url: https://www.rfc-editor.org/rfc/rfc9068
+  - title: "Auth0 Docs, Access Token Profiles"
+    url: https://auth0.com/docs/secure/tokens/access-tokens/access-token-profiles

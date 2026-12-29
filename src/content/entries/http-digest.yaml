@@ -1,0 +1,27 @@
+name: "HTTP Digest authentication"
+name_ja: "HTTP Digest 認証"
+aliases: ["Digest auth", "Digest access authentication", "RFC 2069", "RFC 2617", "RFC 7616", "HTTP Digest 認証", "Digest 認証", "ダイジェスト認証"]
+year: 1997
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "The browser sends a scrambled result worked out from your password, not the password itself."
+  ja: "ブラウザーが、パスワードそのものではなく、パスワードから計算した値を送る。"
+why:
+  en: "[[http-basic|Basic authentication]] sent the [[password|password]] across the network where anyone listening could read it. Digest has the server send a fresh value, and the browser mixes that value with the password into a checksum. The authors called it weak by cryptographic standards, and meant it only to replace something weaker."
+  ja: "[[http-basic|Basic 認証]]では[[password]]がネットワークにそのまま流れ、盗み聞きすれば読めた。Digest では、サーバーがその場で作った値 (nonce) を送り、ブラウザーはそれをパスワードと混ぜて計算した値を返す。作者自身も、暗号の基準では弱い方式だと認めている。もっと弱いものを置き換えるのが目的だった。"
+builds_on: [http-basic]
+still_used:
+  en: "Internet phone systems (SIP), and some devices and older web servers."
+  ja: "インターネット電話 (SIP)。一部の機器や古いウェブサーバーにも残る。"
+unverified:
+  en: "Its use in devices and older web servers is general knowledge."
+  ja: "機器や古いウェブサーバーで使われている点は、一般に知られている話。"
+sources:
+  - title: "RFC 2069, An Extension to HTTP: Digest Access Authentication (1997)"
+    url: https://www.rfc-editor.org/rfc/rfc2069
+  - title: "RFC 7616, HTTP Digest Access Authentication (2015)"
+    url: https://www.rfc-editor.org/rfc/rfc7616
+  - title: "RFC 8760, The Session Initiation Protocol (SIP) Digest Access Authentication Scheme (2020)"
+    url: https://www.rfc-editor.org/rfc/rfc8760

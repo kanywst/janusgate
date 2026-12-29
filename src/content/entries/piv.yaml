@@ -1,0 +1,32 @@
+name: "PIV card"
+name_ja: "PIV カード"
+full: "Personal Identity Verification"
+aliases: ["PIV", "FIPS 201", "FIPS 201-3", "HSPD-12", "smart card", "smart card login", "derived PIV credential", "スマートカード", "IC カード認証", "スマートカード認証"]
+year: 2005
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A US government staff card with a chip that proves who you are, both at a door and at a computer."
+  ja: "米政府の職員証。IC チップで本人だと証明でき、建物の入口でもコンピューターでも使える。"
+why:
+  en: "Staff showed badges to enter buildings and typed [[password|passwords]] into computers. Badges varied widely in quality and were a worry at buildings that could be attacked. In August 2004 a presidential directive ordered one standard, and NIST published it six months later. The card holds a private key that cannot be copied out, and an [[x509|X.509 certificate]] for it."
+  ja: "職員は、建物では身分証を見せ、コンピューターでは[[password]]を打っていた。身分証の質はばらばらで、攻撃されるおそれのある施設では問題だった。2004年8月の大統領指令が1つの標準を作るよう命じ、NIST が半年後に公開した。カードには、外へ写し出せない秘密鍵と、その [[x509]]が入っている。"
+builds_on: [password, x509, public-key-cryptography]
+still_used:
+  en: "US federal employees and contractors. Since the second revision in 2013, the same person can also hold credentials on other devices. The third, from January 2022, covers more kinds of device."
+  ja: "米連邦政府の職員と請負業者。2013年の第2改訂版 (FIPS 201-2) から、同じ人に結び付けた認証情報をカード以外の機器にも入れられる。2022年1月の第3改訂版 (FIPS 201-3) で、対象の機器が広がった。"
+also:
+  question: 1
+  note:
+    en: "The standard also says how to check a person before giving out a card, which is \"who?\". The card itself is the means of proof, so it is here. The check before it is under [[identity-proofing]]."
+    ja: "標準は、カードを渡す前に本人をどう確かめるかも決めていて、それは「誰なのか」の問い。カード自体は証明の手段なので、ここに置く。渡す前の確認は [[identity-proofing]] に置いた。"
+sources:
+  - title: "NIST, FIPS 201 (25 February 2005)"
+    url: https://csrc.nist.gov/pubs/fips/201/final
+  - title: "NIST, FIPS 201-2 (August 2013)"
+    url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-2.pdf
+  - title: "NIST, FIPS 201-3 (January 2022)"
+    url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf
+  - title: "Homeland Security Presidential Directive 12 (27 August 2004)"
+    url: https://www.dhs.gov/homeland-security-presidential-directive-12

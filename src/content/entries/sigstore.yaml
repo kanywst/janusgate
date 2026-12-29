@@ -1,0 +1,37 @@
+name: "Sigstore"
+aliases: ["cosign", "Fulcio", "Rekor", "keyless signing", "code signing", "software signing", "artifact signing", "npm provenance", "キーレス署名", "コード署名", "ソフトウェア署名", "SLSA", "in-toto"]
+year: 2021
+year_basis: published
+question: 2
+status: product
+one_line:
+  en: "Lets you sign software by logging in, instead of keeping a signing key safe for years."
+  ja: "署名用の鍵を何年も守る代わりに、ログインするだけでソフトウェアに署名できる仕組み。"
+why:
+  en: "Few open source projects signed their releases, because the maintainers had to guard a key for years and users had to work out which key to trust. With Sigstore you log in through [[openid-connect]], and a short-lived certificate ties a new key to your email address or build job. The key is thrown away after one signature. The signature goes into a public log, in the manner of [[certificate-transparency]], so misuse of a name can be noticed."
+  ja: "公開するソフトウェアに署名するオープンソースのプロジェクトは少なかった。開発者は鍵を何年も守らなければならず、利用者は、どの鍵を信じればよいかを自分で調べる必要があった。Sigstore では [[openid-connect]] でログインする。すると、作ったばかりの鍵とメールアドレスやビルドのジョブを結び付ける、期限の短い証明書が出る。鍵は1回署名したら捨てる。署名は [[certificate-transparency]] のような公開の記録に残り、名前が悪用されても気付ける。"
+builds_on: [openid-connect, certificate-transparency, x509]
+still_used:
+  en: "Packages on npm and PyPI that show where they were built, and the official Kubernetes releases."
+  ja: "ビルド元を示す npm や PyPI のパッケージ、Kubernetes の公式リリース。"
+also:
+  question: 5
+  note:
+    en: "The public log lets people notice a wrong signature afterwards. It does not stop one from being made, and the main result is proof of who signed."
+    ja: "公開の記録があるので、不正な署名にあとから気付ける。ただし、署名を止めるわけではなく、中心にあるのは「誰が署名したか」の証明。"
+origin:
+  en: "Announced by the Linux Foundation in March 2021, with Red Hat, Google and Purdue University as founding members. Its public services were declared ready for general use in October 2022."
+  ja: "2021年3月に Linux Foundation が発表した。創設メンバーは Red Hat、Google、パデュー大学。公開サービスは2022年10月に正式版になった。"
+sources:
+  - title: "Linux Foundation, sigstore announcement (9 March 2021)"
+    url: https://www.linuxfoundation.org/press/press-release/linux-foundation-announces-free-sigstore-signing-service-to-confirm-origin-and-authenticity-of-software
+  - title: "Sigstore documentation, Overview"
+    url: https://docs.sigstore.dev/about/overview/
+  - title: "Sigstore, General Availability for Rekor and Fulcio (25 October 2022)"
+    url: https://blog.sigstore.dev/sigstore-ga-ddd6ba67894d/
+  - title: "npm documentation, Generating provenance statements"
+    url: https://docs.npmjs.com/generating-provenance-statements/
+  - title: "PyPI documentation, attestation security model"
+    url: https://docs.pypi.org/attestations/security-model/
+  - title: "Kubernetes documentation, Verify Signed Kubernetes Artifacts"
+    url: https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/

@@ -1,0 +1,31 @@
+name: "mdoc"
+aliases: ["ISO/IEC 18013-5", "ISO 18013-5", "ISO mdoc", "mobile document", "mobile driver's license", "mobile driver license", "モバイル運転免許", "モバイルドキュメント", "mDL", "mobile driving licence", "モバイル運転免許証"]
+year: 2021
+year_basis: standardized
+question: 1
+status: standard
+one_line:
+  en: "A driving licence or other ID kept on a phone, in a form that a reader anywhere can check."
+  ja: "スマートフォンに入れた運転免許証などの身分証。どこの読み取り機でも確かめられる形になっている。"
+why:
+  en: "A plastic licence shows everything printed on it to anyone who looks, and a photo of one on a phone proves nothing. The ISO standard sets how a phone and a reader talk, and how the reader checks who issued the data and that nobody changed it. The reader need not belong to the office that issued the licence, and the holder decides what to release."
+  ja: "プラスチックの免許証は、印刷された内容が見た人に全部伝わる。スマートフォンに入れた写真では、何の証明にもならない。この ISO 規格は、スマートフォンと読み取り機のやり取り、発行元の確認、改ざんされていないことの確認を定めた。読み取る側は発行した役所と無関係でもよく、何を見せるかは持ち主が決める。"
+builds_on: [x509]
+still_used:
+  en: "Mobile driving licences in parts of North America, and the European Union's wallet framework."
+  ja: "北米の一部のモバイル運転免許証と、EU のウォレットの枠組み。"
+also:
+  question: 2
+  note:
+    en: "Much of the standard is about checking the document. What the reader learns in the end is who the holder is, or a fact about them."
+    ja: "規格の多くは、文書を確かめる方法について書かれている。それでも、読み取る側が最後に知るのは、持ち主が誰か、またはその人についての事実。"
+unverified:
+  en: "We read only the free preview of the standard (contents, introduction and scope), not the paid text. The comparison with plastic cards and photos is ours."
+  ja: "読んだのは無料の見本 (目次、序文、適用範囲) だけで、有料の本文は確認していない。プラスチックのカードや写真との比較は、説明のために書いたもの。"
+sources:
+  - title: "ISO/IEC 18013-5:2021, Mobile driving licence (mDL) application, preview (PDF)"
+    url: https://cdn.standards.iteh.ai/samples/iso/iso-iec-18013-5-2021/7ebcd2522dd9488d8135e897a8b7217b/iso-iec-18013-5-2021.pdf
+  - title: "AAMVA, Mobile Driver License"
+    url: https://www.aamva.org/topics/mobile-driver-license
+  - title: "EU Digital Identity Wallet, Architecture and Reference Framework, high-level requirements"
+    url: https://eudi.dev/latest/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/

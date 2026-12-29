@@ -1,0 +1,33 @@
+name: "ACME"
+full: "Automatic Certificate Management Environment"
+aliases: ["RFC 8555", "ACMEv2", "Let's Encrypt", "Certbot", "HTTP-01", "DNS-01", "domain validation", "証明書の自動更新", "証明書の自動発行", "SCEP", "EST", "CMP", "CAA"]
+year: 2019
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A web server proves that it controls its domain name and gets its certificate, with no person involved."
+  ja: "ウェブサーバーが、ドメイン名を管理していることを自分で証明し、人の手を借りずに証明書を受け取る。"
+why:
+  en: "To get an [[x509|X.509 certificate]], a site owner pasted a request into a web page, put a given text on the server or answered an email, then downloaded and installed the result. The authors' informal tests found that this often took one to three hours. ACME turned the same steps into messages between two programs. Renewal could then run by itself, which made [[short-lived-credentials|short-lived certificates]] practical."
+  ja: "[[x509]]をもらうために、サイトの持ち主は CSR (証明書の発行要求) をウェブページに貼り、指定された文字列をサーバーに置くかメールに答え、できた証明書をダウンロードして入れていた。仕様の著者たちが非公式に試したところ、1～3時間かかることが多かった。ACME は、同じ手順をプログラム同士のやり取りに変えた。更新も自動で回せるようになり、[[short-lived-credentials]] が現実的になった。"
+builds_on: [x509]
+still_used:
+  en: "Let's Encrypt and other certificate issuers, and the servers that renew from them."
+  ja: "Let's Encrypt などの認証局 (CA) と、そこから自動で更新するサーバー。"
+also:
+  question: 1
+  note:
+    en: "The certificate says which site this is. ACME is the step before that: showing that you control the name."
+    ja: "どのサイトかを示すのは証明書。ACME はその手前で、名前を管理していることを示す段階。"
+origin:
+  en: "Let's Encrypt used a first version from its launch in 2015. The IETF standard is the second version."
+  ja: "Let's Encrypt は、2015年の開始時から最初の版を使っていた。IETF の標準は2番目の版にあたる。"
+unverified:
+  en: "That automatic renewal made short-lived certificates practical is our reading. That issuers other than Let's Encrypt support ACME is general knowledge."
+  ja: "自動更新が Short-lived Certificates を現実的にしたという点は、当サイトの解釈。Let's Encrypt 以外の CA も対応していることは、一般に知られている話。"
+sources:
+  - title: "RFC 8555, Automatic Certificate Management Environment (2019)"
+    url: https://www.rfc-editor.org/rfc/rfc8555
+  - title: "Let's Encrypt, The ACME Protocol is an IETF Standard (2019)"
+    url: https://letsencrypt.org/2019/03/11/acme-protocol-ietf-standard

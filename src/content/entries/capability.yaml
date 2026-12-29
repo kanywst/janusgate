@@ -1,0 +1,28 @@
+name: "Capability"
+name_ja: "Capability"
+aliases: ["capability-based security", "object capability", "ocap", "C-list", "capability list", "ケーパビリティ", "ケイパビリティベースセキュリティ", "ケイパビリティ"]
+year: 1966
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "A ticket that cannot be forged; whoever holds it may use the thing it names."
+  ja: "偽造できないチケット。持っている人は、そこに書かれた対象を使える。"
+why:
+  en: "Programs of many users ran side by side on one machine, and each had to be kept out of memory it was not allowed to touch. Jack Dennis and Earl Van Horn gave each running computation a list of capabilities. Each one points to an object and says what may be done with it. An [[acl|access control list]] works the other way round: the object holds the names of the people."
+  ja: "1台の機械で大勢のプログラムが並んで動き、触ってはいけないメモリーには触らせない仕組みが要った。Jack Dennis と Earl Van Horn は、実行中の計算ごとに「capability」の一覧を持たせた。1つ1つが対象を指し、何をしてよいかを示す。[[acl]] は逆で、対象の側が人の名前を持つ。"
+still_used:
+  en: "Capsicum in FreeBSD and the seL4 operating system kernel."
+  ja: "FreeBSD の Capsicum と、OS のカーネル seL4。"
+unverified:
+  en: "The comparison with a ticket comes from the 1975 glossary, not from the 1966 paper."
+  ja: "チケットというたとえは1975年の用語集のもので、1966年の論文にはない。"
+sources:
+  - title: "Dennis and Van Horn, Programming Semantics for Multiprogrammed Computations (1966)"
+    url: https://www.princeton.edu/~rblee/ELE572Papers/Fall04Readings/ProgramSemantics_DennisvanHorn.pdf
+  - title: "Saltzer and Schroeder, The Protection of Information in Computer Systems, glossary (1975)"
+    url: https://web.mit.edu/Saltzer/www/publications/protection/
+  - title: "FreeBSD manual page, capsicum(4)"
+    url: https://man.freebsd.org/cgi/man.cgi?query=capsicum&sektion=4
+  - title: "seL4, Frequently Asked Questions"
+    url: https://sel4.systems/About/FAQ.html

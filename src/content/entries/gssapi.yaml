@@ -1,0 +1,31 @@
+name: "GSS-API"
+full: "Generic Security Service Application Program Interface"
+aliases: ["GSSAPI", "Generic Security Service API", "RFC 2743", "RFC 1508", "RFC 4178", "RFC 4559", "Integrated Windows Authentication", "統合 Windows 認証", "SPNEGO", "Negotiate"]
+year: 1993
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "One set of function calls that lets a program log in to another without knowing which login method is used underneath."
+  ja: "どの認証方式が使われているかを知らなくても、プログラムが相手と認証できるようにする、共通の関数の呼び出し方。"
+why:
+  en: "A program that wanted [[kerberos]] had to be written for Kerberos, and written again for anything else. GSS-API gave programmers one set of calls. The library behind them produces opaque messages, and the program only has to carry them to the other side."
+  ja: "[[kerberos]] を使いたいプログラムは Kerberos 用に書く必要があり、別の方式を使うには書き直しになった。GSS-API は、呼び出し方を1つにそろえた。裏側のライブラリが中身の見えないメッセージを作り、プログラムはそれを相手に運ぶだけでよい。"
+builds_on: [kerberos]
+still_used:
+  en: "Browsers logging in to company sites with a Windows account (the Negotiate header), and SSH with Kerberos."
+  ja: "Windows のアカウントで社内サイトにログインするブラウザー (Negotiate ヘッダー) と、Kerberos を使う SSH。"
+unverified:
+  en: "That programs had to be rewritten for each method is our description. The RFC says only that the interface lets the same source code work in different environments."
+  ja: "方式ごとに書き直していたという背景は、説明のために書いたもの。RFC にあるのは、同じソースコードを異なる環境で使えるようにするという目的だけ。"
+sources:
+  - title: "RFC 1508, Generic Security Service Application Program Interface (1993)"
+    url: https://www.rfc-editor.org/rfc/rfc1508
+  - title: "RFC 2743, GSS-API Version 2, Update 1 (2000)"
+    url: https://www.rfc-editor.org/rfc/rfc2743
+  - title: "RFC 4178, The Simple and Protected GSS-API Negotiation Mechanism (2005)"
+    url: https://www.rfc-editor.org/rfc/rfc4178
+  - title: "RFC 4559, SPNEGO-based Kerberos and NTLM HTTP Authentication in Microsoft Windows (2006)"
+    url: https://www.rfc-editor.org/rfc/rfc4559
+  - title: "RFC 4462, GSS-API Authentication and Key Exchange for SSH (2006)"
+    url: https://www.rfc-editor.org/rfc/rfc4462

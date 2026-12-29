@@ -1,0 +1,24 @@
+name: "Public-key cryptography"
+name_ja: "公開鍵暗号"
+aliases: ["asymmetric cryptography", "digital signature", "public key", "private key", "key pair", "RSA", "Diffie-Hellman", "公開鍵", "秘密鍵", "電子署名", "デジタル署名", "鍵ペア"]
+year: 1976
+year_basis: published
+question: 2
+status: concept
+one_line:
+  en: "A pair of matching keys: you keep one secret and publish the other, and anyone can use the public one to check what the secret one signed."
+  ja: "対になった2つの鍵。片方は秘密にし、もう片方は公開する。秘密の鍵で付けた署名を、公開した鍵で誰でも確かめられる。"
+why:
+  en: "Two people who wanted to talk in secret first had to share a key, sent by courier or registered mail. A shared key also could not replace a signature, because either side could have written the message. Diffie and Hellman proposed splitting the key in two. RSA, by Rivest, Shamir and Adleman, was an early practical way to do it."
+  ja: "秘密の会話をしたい2人は、まず同じ鍵を持つ必要があり、専門の配達人や書留で送っていた。同じ鍵を持つ方法では署名の代わりにもならない。どちらが書いた文書なのか、区別できないからだ。Diffie と Hellman は、鍵を2つに分けることを提案した。それを実際に使える形にした初期の方式が、Rivest、Shamir、Adleman の RSA。"
+still_used:
+  en: "HTTPS, passkeys, SSH logins, signed tokens and signed software."
+  ja: "HTTPS、パスキー、SSH のログイン、署名付きトークン、ソフトウェアの署名。"
+unverified:
+  en: "Where it is used today, and RSA's place as an early practical method, are general knowledge."
+  ja: "今どこで使われているかと、RSA が初期の実用的な方式だったことは、一般に知られている話。"
+sources:
+  - title: "Diffie and Hellman, New Directions in Cryptography (1976)"
+    url: https://ee.stanford.edu/~hellman/publications/24.pdf
+  - title: "Rivest, Shamir and Adleman, A Method for Obtaining Digital Signatures and Public-Key Cryptosystems"
+    url: https://people.csail.mit.edu/rivest/Rsapaper.pdf

@@ -1,0 +1,39 @@
+name: "AWS IAM role"
+name_ja: "AWS IAM ロール"
+aliases: ["IAM role", "IAM ロール", "AWS IAM", "AWS STS", "sts:AssumeRole", "AWS Security Token Service", "cross-account access", "クロスアカウントアクセス", "external ID", "外部 ID", "trust policy", "信頼ポリシー", "instance profile", "AssumeRole", "IMDS", "instance metadata", "AWS の IAM ロール"]
+year: 2012
+year_basis: shipped
+question: 3
+status: product
+one_line:
+  en: "A set of permissions in an AWS account that a person or program takes on for a short time."
+  ja: "AWS アカウントの中にある権限のまとまり。人やプログラムが、短い間だけ引き受けて使う。"
+why:
+  en: "To let a program or another company into an AWS account, people made a user and handed over its [[api-key|long-lived key]]. A role has no key of its own. One policy says who may take it on, another says what it may do, and the AssumeRole call returns credentials that expire. If a company serves many customers this way, one customer could trick it into using another's role. An external ID guards against that [[confused-deputy|confused deputy]]."
+  ja: "プログラムや他社を AWS アカウントに入れるとき、人はユーザーを作り、その[[api-key|長く使える鍵]]を渡していた。ロールは自分の鍵を持たない。誰が引き受けてよいかを1つのポリシーに、何をしてよいかを別のポリシーに書く。AssumeRole を呼ぶと、期限付きの認証情報が返る。多くの顧客を抱える会社がこの方法を使うと、ある顧客にだまされて別の顧客のロールを使うおそれがある。この [[confused-deputy]] を防ぐために、外部 ID がある。"
+builds_on: [aws-iam-policy]
+still_used:
+  en: "Programs running on AWS, access between AWS accounts, and outside services that work on a customer's account."
+  ja: "AWS 上で動くプログラム、AWS アカウント間のアクセス、顧客のアカウントで作業する外部のサービス。"
+also:
+  question: 4
+  note:
+    en: "A role carries a list of permissions, which is \"may they?\". What sets it apart is that someone else takes it on: the caller puts its own permissions aside and acts with those of the role."
+    ja: "ロールには権限の一覧が付いていて、それは「してよいのか」の話。ただし特徴は、別の誰かがそれを引き受ける点にある。呼び出し側は自分の権限をいったん手放し、ロールの権限で動く。"
+origin:
+  en: "Amazon Web Services. Roles for EC2 instances were announced in June 2012, and roles that users of another account can take on in November 2012."
+  ja: "Amazon Web Services。EC2 インスタンス用のロールは2012年6月に、別のアカウントの利用者が引き受けられるロールは同年11月に発表された。"
+unverified:
+  en: "That people handed over long-lived keys before 2012 is our description. AWS documents advise against doing it but do not tell the history. We did not find when the external ID was added."
+  ja: "2012年より前に長く使える鍵を渡していたという点は、当サイトの説明。AWS の文書はそうしないよう勧めているが、歴史は書いていない。外部 ID がいつ加わったかは確かめられなかった。"
+sources:
+  - title: "AWS, Announcing IAM roles for EC2 instances (2012)"
+    url: https://aws.amazon.com/about-aws/whats-new/2012/06/11/Announcing-IAM-Roles-for-EC2-instances/
+  - title: "AWS, Announcing Cross-Account API Access using IAM roles (2012)"
+    url: https://aws.amazon.com/about-aws/whats-new/2012/11/19/Announcing-Cross-Account-API-Access-Using-IAM-Roles/
+  - title: "AWS IAM User Guide, IAM roles"
+    url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+  - title: "AWS STS API Reference, AssumeRole"
+    url: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html
+  - title: "AWS IAM User Guide, Access to AWS accounts owned by third parties (external ID)"
+    url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html

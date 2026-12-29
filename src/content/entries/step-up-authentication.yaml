@@ -1,0 +1,28 @@
+name: "Step-up authentication"
+name_ja: "Step-up Authentication"
+aliases: ["step up authentication", "RFC 9470", "OAuth 2.0 Step Up Authentication Challenge Protocol", "insufficient_user_authentication", "acr_values", "max_age", "re-authentication", "sudo mode", "ステップアップ認証", "再認証", "追加認証"]
+year: 2023
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "You are already logged in, but a risky action makes the service ask you to prove yourself again, or more strongly."
+  ja: "ログイン済みでも、危険の大きい操作の前には、もう一度、またはもっと強い方法で本人だと証明させること。"
+why:
+  en: "The strength of a login was decided before anyone knew what the user would do. A shop's API might accept a small order but want a stronger login for a large one, and it had no standard way to say so. RFC 9470 lets the API answer that the login behind this token is too weak or too old, and state what it needs. The app then sends the user back to log in again."
+  ja: "ログインの強さは、利用者が何をするか分からないうちに決まっていた。通販の API が、少額の注文は受け付け、高額ならもっと強いログインを求めたくても、それを伝える標準の方法がなかった。RFC 9470 では、API が「このトークンの元になったログインは弱すぎる、または古すぎる」と答え、必要な条件を示せる。アプリは利用者をログインへ戻す。"
+builds_on: [oauth-2, bearer-token, openid-connect]
+still_used:
+  en: "A second check before a bank transfer or a change to account settings."
+  ja: "銀行の振り込みや、アカウント設定の変更の前に出る追加の確認。"
+also:
+  question: 4
+  note:
+    en: "The API refuses the action for now, which is a permission decision. But what it asks for is better proof of the same person, not more rights."
+    ja: "API はその操作をいったん断るので、許可の判断でもある。ただ、求めているのは権限の追加ではなく、同じ人であることのより確かな証明。"
+unverified:
+  en: "Asking again before a risky action is older than the RFC, which standardizes it for OAuth. We did not trace who did it first. The bank and settings examples are general knowledge."
+  ja: "危険な操作の前に確認し直すやり方は、RFC より古い。RFC はそれを OAuth 向けに標準化したもの。誰が最初に始めたかは調べきれていない。銀行と設定変更の例は、一般に知られている話。"
+sources:
+  - title: "RFC 9470, OAuth 2.0 Step Up Authentication Challenge Protocol (2023)"
+    url: https://www.rfc-editor.org/rfc/rfc9470

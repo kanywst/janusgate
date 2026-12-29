@@ -1,0 +1,35 @@
+name: "Privileged access management"
+name_ja: "PAM"
+full: "Privileged Access Management"
+aliases: ["PAM", "privileged account management", "privileged identity management", "PIM", "just-in-time access", "JIT access", "JIT", "privileged account", "break glass", "password vault", "特権 ID 管理", "特権ID管理", "特権アカウント", "ジャストインタイムアクセス", "特権アクセス管理", "bastion", "踏み台"]
+year: 2018
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "Extra control over the few accounts that can change everything: ask first, use it briefly, and be recorded."
+  ja: "何でも変えられる少数のアカウントを特別に管理する。使う前に申請し、短い間だけ使い、記録を残す。"
+why:
+  en: "Administrators shared the password of an all-powerful account, so nobody could tell which of them had made a change, and a thief who got it had everything. With privileged access management the password sits in a locked store. A person asks for access, someone approves it, it ends after a set time, and what they did is [[audit-log|recorded]]. This is [[least-privilege|least privilege]] with a clock: the power exists only while it is needed."
+  ja: "管理者たちは、何でもできるアカウントのパスワードを共有していた。誰が変更したのか分からず、盗まれればすべてを握られる。PAM では、パスワードを鍵のかかった保管庫に置く。使う人が申請し、別の人が承認し、決めた時間で終わり、したことは[[audit-log|記録]]される。いわば時間制限の付いた[[least-privilege|最小権限]]で、強い権限は必要な間だけ存在する。"
+builds_on: [least-privilege, audit-log]
+still_used:
+  en: "Banks, large companies and cloud administrator roles."
+  ja: "銀行、大企業、クラウドの管理者ロール。"
+also:
+  question: 5
+  note:
+    en: "Access that ends by itself also answers \"can it be stopped later?\". The main point is still who may use the powerful accounts, and for what."
+    ja: "自動で終わるアクセスは、「後から止められるか」への答えでもある。それでも中心は、強い権限を誰が何のために使ってよいか。"
+unverified:
+  en: "2018 is the year of the NIST draft we read. The practice and the products are older, and we did not find who coined the term. NIST stopped work on that draft in 2022, so it was never made final."
+  ja: "2018年は、読んだ NIST のドラフトの年。実践も製品ももっと古く、誰が作った言葉かは確かめられなかった。NIST は2022年にこのドラフトの作業をやめたので、最終版は出ていない。"
+sources:
+  - title: "NIST SP 1800-18, Privileged Account Management for the Financial Services Sector, draft (2018, work ceased in 2022)"
+    url: https://csrc.nist.gov/pubs/sp/1800/18/ipd
+  - title: "Microsoft, Privileged Access Management for Active Directory Domain Services"
+    url: https://learn.microsoft.com/en-us/microsoft-identity-manager/pam/privileged-identity-management-for-active-directory-domain-services
+  - title: "Microsoft, What is Microsoft Entra Privileged Identity Management?"
+    url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+  - title: "NIST SP 1800-18 draft, full text (2018)"
+    url: https://www.nccoe.nist.gov/sites/default/files/library/sp1800/fs-pam-nist-sp1800-18-draft.pdf

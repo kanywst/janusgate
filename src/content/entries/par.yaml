@@ -1,0 +1,30 @@
+name: "Pushed Authorization Requests (PAR)"
+name_ja: "PAR"
+full: "Pushed Authorization Requests"
+aliases: ["PAR", "RFC 9126", "pushed authorization request", "request_uri"]
+year: 2021
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "The app sends the details of its request straight to the login server, and the browser carries only a short reference to them."
+  ja: "アプリはリクエストの中身をログインサーバーに直接送り、ブラウザーには、それを指す短い参照だけを運ばせる。"
+why:
+  en: "An [[oauth-2]] app put everything it asked for in a web address and sent the user's browser there. The user or an attacker could change it on the way, it could leak into server logs, and it could grow too long. With PAR the app sends those details from its own side first and gets back a reference. The server can also check which app is asking before the user sees anything."
+  ja: "[[oauth-2]] のアプリは、頼みたいことをすべて URL に書き、利用者のブラウザーをそこへ送っていた。途中で利用者や攻撃者が書き換えられるし、サーバーのログに漏れることも、長くなりすぎることもある。PAR では、アプリが先に中身を直接送り、参照を受け取る。サーバーは、利用者に画面を見せる前に、どのアプリからのリクエストかも確かめられる。"
+builds_on: [oauth-2, jar]
+still_used:
+  en: "Open banking and other high-security APIs. FAPI 2.0 requires it."
+  ja: "オープンバンキングなど、高い安全性が要る API。FAPI 2.0 では必須。"
+also:
+  question: 3
+  note:
+    en: "The request being sent is a request to act for the user. PAR does not change what is asked. It lets the server know that the request came from this app and was not altered."
+    ja: "送っているのは、利用者の代わりに動くためのリクエスト。PAR は頼む内容を変えない。リクエストがこのアプリから来たこと、途中で変えられていないことを、サーバーが分かるようにする。"
+sources:
+  - title: "RFC 9126, OAuth 2.0 Pushed Authorization Requests (2021)"
+    url: https://www.rfc-editor.org/rfc/rfc9126
+  - title: "RFC 10070, Updates to OAuth 2.0 JWT Client Authentication and Assertion-Based Authorization Grants (2026), which updates RFC 9126"
+    url: https://www.rfc-editor.org/rfc/rfc10070
+  - title: "FAPI 2.0 Security Profile (2025)"
+    url: https://openid.net/specs/fapi-security-profile-2_0-final.html

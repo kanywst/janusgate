@@ -1,0 +1,28 @@
+name: "OAuth scope"
+name_ja: "OAuth スコープ"
+aliases: ["OAuth scopes", "OAuth スコープ", "scope parameter", "insufficient_scope", "scope-token", "scope", "scopes", "スコープ", "OAuth のスコープ", "SMART on FHIR"]
+year: 2012
+year_basis: standardized
+question: 4
+status: standard
+one_line:
+  en: "A short word that says what an app may do with your account, such as read mail but not send it."
+  ja: "アプリがあなたのアカウントで何をしてよいかを表す短い言葉。「メールを読む」は許し、「送る」は許さない、など。"
+why:
+  en: "An app that had your [[password|password]] could do everything you could. In [[oauth-2]] the app asks for a list of words, and the server may grant fewer than were asked for and must then say which. Each service makes up its own words, so the same word can mean different things in two places. A scope limits the app. It does not give the user any right they did not have."
+  ja: "[[password]]を預かったアプリは、本人にできることを何でもできた。[[oauth-2]] では、アプリが言葉の一覧で頼む。サーバーは頼まれたより少なく認めてもよく、その場合は何を認めたかを伝える決まり。言葉はサービスごとに決めるので、同じ言葉でも場所が違えば意味が変わりうる。スコープはアプリの範囲を絞るもので、本人にない権限が増えるわけではない。"
+builds_on: [oauth-2]
+still_used:
+  en: "The list on the screen that asks whether to allow an app, and the settings of most API tokens."
+  ja: "アプリを許可するか尋ねる画面の一覧と、多くの API トークンの設定。"
+also:
+  question: 3
+  note:
+    en: "A scope is asked for at the moment you let an app act for you. The word itself answers a narrower question, which is what the app may do."
+    ja: "スコープを頼むのは、アプリに代理を任せるその時。ただし言葉そのものが答えるのは、アプリが何をしてよいかという、もっと狭い問い。"
+unverified:
+  en: "The mail example and the places where a reader meets scopes are general knowledge. That a scope adds nothing to the user's own rights is how services commonly treat it, and the RFC does not state it."
+  ja: "メールの例と、今どこで出会うかは、一般に知られている話。本人の権限が増えないという点は、サービスでの一般的な扱いで、RFC には明記されていない。"
+sources:
+  - title: "RFC 6749, The OAuth 2.0 Authorization Framework, section 3.3 (2012)"
+    url: https://www.rfc-editor.org/rfc/rfc6749#section-3.3

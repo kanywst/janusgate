@@ -1,0 +1,35 @@
+name: "Decentralized identifiers"
+name_ja: "DID"
+full: "Decentralized Identifiers"
+aliases: ["DID", "DIDs", "Decentralized Identifier", "DID Core", "DID document", "DID method", "did:web", "did:key", "did:plc", "分散型 ID", "分散型アイデンティティ", "分散型識別子"]
+year: 2022
+year_basis: standardized
+question: 1
+status: standard
+one_line:
+  en: "A name you create yourself and can prove is yours, without a company or office handing it out."
+  ja: "会社や役所からもらうのではなく、自分で作り、自分のものだと証明できる名前。"
+why:
+  en: "Phone numbers, email addresses and account names are issued by someone else, who can take them back or go out of business. A DID points to a small document that lists public keys. Whoever holds the matching private key can prove control of the name without asking anyone. Where the document is kept depends on the kind of DID, called a method."
+  ja: "電話番号、メールアドレス、アカウント名は、ほかの誰かが発行する。取り上げられることも、発行元がなくなることもある。DID は、公開鍵を載せた小さな文書を指す。対になる秘密鍵を持つ人は、誰にも頼まずに、その名前が自分のものだと証明できる。文書の置き場所は、「メソッド」と呼ばれる DID の種類によって違う。"
+builds_on: [public-key-cryptography, x509]
+still_used:
+  en: "Account names on the AT Protocol, which Bluesky uses, and some [[verifiable-credentials|verifiable credentials]]."
+  ja: "Bluesky が使う AT Protocol のアカウントの識別子と、一部の [[verifiable-credentials]]。"
+also:
+  question: 2
+  note:
+    en: "The keys in the document are what you prove yourself with. The thing being standardized is the name, so it is here."
+    ja: "証明に使うのは文書の中の鍵。ただし、標準になったのは名前のほうなので、ここに置く。"
+unverified:
+  en: "That Bluesky uses the AT Protocol is general knowledge; the page cited here speaks only of the protocol. Version 1.1 was still a W3C Candidate Recommendation Draft on 16 December 2026."
+  ja: "Bluesky が AT Protocol を使うことは一般に知られている話で、ここに挙げたページにはプロトコルのことだけが書かれている。バージョン1.1は、2026年12月16日の時点で W3C の勧告候補のドラフト。"
+sources:
+  - title: "W3C, Decentralized Identifiers (DIDs) v1.0 (2022)"
+    url: https://www.w3.org/TR/did-core/
+  - title: "W3C, Decentralized Identifiers (DIDs) v1.1, Candidate Recommendation Draft"
+    url: https://www.w3.org/TR/did-1.1/
+  - title: "AT Protocol specification: DID"
+    url: https://atproto.com/specs/did
+  - title: "W3C, Verifiable Credentials Data Model 2.0 (2025)"
+    url: https://www.w3.org/TR/vc-data-model-2.0/

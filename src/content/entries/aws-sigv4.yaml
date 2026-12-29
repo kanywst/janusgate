@@ -1,0 +1,31 @@
+name: "AWS Signature Version 4"
+name_ja: "AWS SigV4"
+full: "AWS Signature Version 4"
+aliases: ["SigV4", "SigV4a", "AWS SigV4", "Signature Version 4", "AWS request signing", "AWS4-HMAC-SHA256", "pre-signed URL", "presigned URL", "署名付き URL", "AWS 署名バージョン 4", "署名バージョン 4"]
+year: 2012
+year_basis: published
+question: 2
+status: product
+one_line:
+  en: "A program signs each request to Amazon's cloud with a key made from its secret key, and the secret key itself is never sent."
+  ja: "Amazon のクラウドへのリクエストを、プログラムが1つずつ、秘密の鍵から作った鍵で署名する。秘密の鍵そのものは送らない。"
+why:
+  en: "An [[api-key|API key]] sent with each request can be copied on the way. AWS has customers sign each request instead, so if a signed part of the request is changed, it no longer matches its signature. Version 4 replaced version 2 and signs with a key made for one day, one region and one service, so that key is of little use anywhere else."
+  ja: "リクエストと一緒に送る [[api-key]]は、途中で写し取られるおそれがある。AWS は代わりに、リクエストを1つずつ署名させる。署名した部分を途中で書き換えれば、署名と合わなくなる。バージョン4はバージョン2の後継で、日付、リージョン、サービスごとに作った鍵で署名する。その鍵は、ほかの場所ではほとんど役に立たない。"
+builds_on: [api-key]
+still_used:
+  en: "Almost all signed calls to AWS, usually hidden inside its tools, and temporary links to files in S3. Some older regions still accept version 2 for S3."
+  ja: "AWS への署名付きの呼び出しのほとんど。たいていは AWS のツールが裏で行う。S3 のファイルへの期限付きリンクにも使う。古いリージョンの一部では、S3 がまだバージョン2も受け付ける。"
+origin:
+  en: "Designed by Amazon Web Services for its own APIs. It is not a standard."
+  ja: "Amazon Web Services が自社の API のために作った。標準規格ではない。"
+unverified:
+  en: "We could not find the 2012 announcement. The year comes from a later post on the AWS News Blog. The comparison with a plain API key is ours."
+  ja: "2012年の発表そのものは見つからなかった。年は、AWS 公式ブログの後の記事による。普通の API キーとの比較は当サイトの説明。"
+sources:
+  - title: "AWS Identity and Access Management, AWS Signature Version 4 for API requests"
+    url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html
+  - title: "AWS News Blog, Amazon S3 Update: SigV2 Deprecation Period Extended and Modified"
+    url: https://aws.amazon.com/blogs/aws/amazon-s3-update-sigv2-deprecation-period-extended-modified/
+  - title: "Amazon S3, Authenticating Requests (AWS Signature Version 4)"
+    url: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-authenticating-requests.html

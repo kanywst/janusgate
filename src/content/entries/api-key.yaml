@@ -1,0 +1,31 @@
+name: "API key"
+name_ja: "API キー"
+aliases: ["license key", "developer key", "access key", "X-API-Key", "アクセスキー", "APIキー"]
+year: 2002
+year_basis: shipped
+question: 1
+status: concept
+one_line:
+  en: "A long random string that a program sends with every request, so the service knows which customer is calling."
+  ja: "プログラムがリクエストのたびに送る長い文字列。サービスは、どの利用者からの呼び出しかをこれで見分ける。"
+why:
+  en: "Google opened its search to other people's programs in 2002 and gave each developer 1,000 free queries a day. To count them it had to know whose program was calling. Developers signed up, received a license key by email, and put it in every query."
+  ja: "Google は2002年、検索を他人のプログラムにも開放し、開発者ごとに1日1,000回まで無料とした。回数を数えるには、誰のプログラムが呼んでいるかを知る必要がある。開発者は登録し、メールでライセンスキーを受け取り、すべての検索リクエストに付けた。"
+still_used:
+  en: "Maps, payment and AI services, and many other public APIs."
+  ja: "地図、決済、AI などのサービス。ほかの公開 API の多くも使う。"
+also:
+  question: 2
+  note:
+    en: "The key is also the only proof: whoever copies it counts as you. But it was handed out to tell callers apart, so we file it under \"who?\"."
+    ja: "キーは唯一の証明でもあり、写し取った人は誰でも本人として扱われる。ただ、配られた目的は呼び出し元を見分けることなので、「誰なのか」に置いた。"
+unverified:
+  en: "Google's key is the earliest one we could confirm in an original document; others may be older. That keys are long and random, and which services use them today apart from maps, is general knowledge."
+  ja: "Google のキーは、当時の文書で確かめられた中で最も古い例。もっと古いものがあるかもしれない。キーが長い乱数であることと、地図以外で今使われているサービスは、一般に知られている話。"
+sources:
+  - title: "Google Web APIs (beta), home page (2002, archived copy)"
+    url: https://web.archive.org/web/20020504114242/http://www.google.com/apis/
+  - title: "Google Web APIs, FAQ (2002, archived copy)"
+    url: https://web.archive.org/web/20020602174215/http://www.google.com/apis/api_faq.html
+  - title: "Google Maps Platform, Use API Keys"
+    url: https://developers.google.com/maps/documentation/javascript/get-api-key

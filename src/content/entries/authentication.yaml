@@ -1,0 +1,30 @@
+name: "Authentication"
+name_ja: "認証 (AuthN)"
+aliases: ["AuthN", "authenticate", "identity verification", "log in", "login", "sign in", "ログイン", "本人確認"]
+year: 1975
+year_basis: published
+question: 2
+status: concept
+one_line:
+  en: "Checking that someone really is who they say they are."
+  ja: "名乗った相手が、本当にその人かを確かめること。"
+why:
+  en: "Computers had been asking for a [[password|password]] for years, but one word, protection, covered every safeguard inside them. In 1975 Saltzer and Schroeder separated two jobs. To authenticate is to verify the identity of the person making a request; to authorize is to grant access to certain information, which is [[authorization]]."
+  ja: "コンピューターは何年も前から[[password]]を求めていたが、内部の守りはどれも「保護」という1つの言葉で呼ばれていた。1975年、Saltzer と Schroeder は2つの仕事を分けた。認証 (authenticate) は、要求している人の身元を確かめること。認可 (authorize) は、特定の情報を使うことを許すことで、[[authorization]] の項目で扱う。"
+builds_on: [password]
+still_used:
+  en: "Every login screen, and every connection between programs that must know each other."
+  ja: "すべてのログイン画面と、互いを確かめる必要があるプログラム同士の接続。"
+also:
+  question: 1
+  note:
+    en: "Giving a name is \"who?\". Authentication is the check that the name is true, so it sits under proof."
+    ja: "名前を告げるのは「誰なのか」の問い。認証は、その名前が本当かを確かめることなので、証明の列に置いた。"
+unverified:
+  en: "The paper defines the word but does not claim to be the first to use it. That one word covered every safeguard is our summary; the paper says that the literature had given \"protection\" a narrower meaning."
+  ja: "論文は言葉を定義しているが、最初に使ったとは述べていない。守りがどれも1つの言葉で呼ばれていたという点は、当サイトの要約。論文にあるのは、過去の文献が「protection」をより狭い意味で使ってきたという説明。"
+sources:
+  - title: "Saltzer and Schroeder, The Protection of Information in Computer Systems (1975), with its glossary"
+    url: https://web.mit.edu/Saltzer/www/publications/protection/
+  - title: "Saltzer and Schroeder, section I, Basic Principles of Information Protection"
+    url: https://web.mit.edu/Saltzer/www/publications/protection/Basic.html

@@ -1,0 +1,30 @@
+name: "CIBA"
+full: "Client-Initiated Backchannel Authentication"
+aliases: ["OpenID Connect CIBA", "backchannel authentication", "decoupled authentication", "バックチャネル認証"]
+year: 2021
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A service starts the login, and you approve it on your own phone, with no browser redirect."
+  ja: "サービスの側からログインを始め、本人は自分のスマートフォンで承認する。ブラウザーの画面遷移は使わない。"
+why:
+  en: "[[openid-connect]] sends the user's browser to a login page and back. That does not work when a call center agent needs to know who is calling, or when you pay at a shop terminal. With CIBA the service names the user and asks the login server directly, and the server contacts the user on a device they already have. Both screens can show the same short message, so the user can see which request they are approving."
+  ja: "[[openid-connect]] は、利用者のブラウザーをログイン画面へ送り、また戻す。電話窓口で相手が本人か確かめたいときや、店の端末で支払うときには、この方法が使えない。CIBA では、サービスが利用者を指定してログインサーバーに直接頼み、サーバーが本人の手元の端末に連絡する。両方の画面に同じ短い文を出せるので、どのリクエストを承認するのかを本人が見比べられる。"
+builds_on: [openid-connect]
+still_used:
+  en: "Approving something on your phone that began elsewhere: in a call, at a bank counter or at a shop terminal."
+  ja: "電話、銀行の窓口、店の端末など、別の場所で始まったことを、自分のスマートフォンで承認する場面。"
+also:
+  question: 3
+  note:
+    en: "The user can also agree to give the service access, as in the device authorization grant. We place it by its name and purpose: checking who the user is."
+    ja: "Device Authorization Grant のように、サービスに権限を渡す同意もできる。ここでは名前と目的のとおり、本人かどうかの確認として分類した。"
+unverified:
+  en: "The places listed as current use are the examples in the specification, not a survey of real deployments. Auth0 documents support for it."
+  ja: "今の使われ方として挙げた場面は仕様書の例で、実際の導入を調べたものではない。Auth0 は対応を文書にしている。"
+sources:
+  - title: "OpenID Connect CIBA Flow, Core 1.0 (2021)"
+    url: https://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html
+  - title: "Auth0 Docs, Configure Client-Initiated Backchannel Authentication"
+    url: https://auth0.com/docs/get-started/applications/configure-client-initiated-backchannel-authentication

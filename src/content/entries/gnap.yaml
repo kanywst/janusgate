@@ -1,0 +1,29 @@
+name: "GNAP"
+full: "Grant Negotiation and Authorization Protocol"
+aliases: ["RFC 9635", "RFC 9767"]
+year: 2024
+year_basis: standardized
+question: 3
+status: standard
+one_line:
+  en: "A new way for an app to ask for permission to act for you, designed from scratch instead of added to OAuth."
+  ja: "アプリが「代わりに動いてよいか」を尋ねるための新しい方式。OAuth への追加ではなく、一から設計された。"
+why:
+  en: "[[oauth-2]] mostly assumes a web browser, and it assumes that the person using the app is the one who approves. Each new need brought another extension. In GNAP every request starts at the same place, and the app and the server work out the next steps from there. The person who approves can be someone else, and no browser is needed. It does not work with OAuth 2.0 software as it is."
+  ja: "[[oauth-2]] は、多くの場合ウェブブラウザーがあることを前提にし、アプリを使う人と承認する人が同じだと考えている。新しい必要が出るたびに、拡張が増えた。GNAP では、どのリクエストも同じ場所から始まり、次に何をするかをアプリとサーバーがやり取りして決める。承認するのは別の人でもよく、ブラウザーもなくてよい。OAuth 2.0 のソフトウェアとそのままではつながらない。"
+builds_on: [oauth-2]
+still_used:
+  en: "Open Payments, a payment API from the Interledger project. The RFC expects it to exist next to OAuth 2.0."
+  ja: "Interledger プロジェクトの決済 API である Open Payments。RFC は、OAuth 2.0 と並んで使われると見ている。"
+unverified:
+  en: "That OAuth 2.0 gained an extension for each new need is our description. The RFC says only that a family of protocols grew up around it."
+  ja: "OAuth 2.0 に新しい必要のたびに拡張が増えたという点は、当サイトの説明。RFC は、周りに多くの仕様が育ったとだけ書いている。"
+sources:
+  - title: "RFC 9635, Grant Negotiation and Authorization Protocol (2024)"
+    url: https://www.rfc-editor.org/rfc/rfc9635
+  - title: "RFC 9767, GNAP Resource Server Connections (2025)"
+    url: https://www.rfc-editor.org/rfc/rfc9767
+  - title: "Open Payments, Grant negotiation and authorization"
+    url: https://openpayments.dev/identity/grants/
+  - title: "GitHub, interledger/open-payments"
+    url: https://github.com/interledger/open-payments

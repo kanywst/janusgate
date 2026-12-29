@@ -1,0 +1,32 @@
+name: "Token Binding"
+aliases: ["RFC 8471", "RFC 8472", "RFC 8473", "tokbind", "TLS Token Binding", "OAuth 2.0 Token Binding", "draft-ietf-oauth-token-binding", "トークンバインディング"]
+year: 2018
+year_basis: standardized
+question: 2
+status: historical
+one_line:
+  en: "The browser proved with a key of its own that a cookie or token was being used by the browser it was given to."
+  ja: "Cookie やトークンを使っているのが、受け取ったブラウザー自身だと、ブラウザーが自分の鍵で証明する仕組み。"
+why:
+  en: "A stolen [[session-cookie|cookie]] or [[bearer-token|bearer token]] worked for whoever held it. Token Binding had the browser make a key for each site and use it on every encrypted connection, and the site marked its cookies with that key. A copy without the key was refused. But both browser and server had to support it deep in their encryption layer. Chrome never turned it on by default and removed its code, and Edge dropped it in version 130."
+  ja: "盗まれた[[session-cookie]] や [[bearer-token]] は、持っている人なら誰でも使えた。Token Binding では、ブラウザーがサイトごとに鍵を作り、暗号化された接続のたびにその鍵で証明する。サイトは、Cookie にその鍵の印を付ける。鍵のない相手がコピーを使っても断られる。ただし、ブラウザーとサーバーの両方が、TLS の層で対応しなければならない。Chrome は既定で有効にしないままコードを消し、Edge はバージョン130で対応をやめた。"
+builds_on: [session-cookie, bearer-token, public-key-cryptography]
+still_used:
+  en: "No longer in Chrome or Edge. The documents remain published standards. Later designs do the same job in the application instead of the encryption layer: [[dpop]] signs each request, and [[dbsc]] uses the key to renew a short-lived cookie."
+  ja: "Chrome にも Edge にも、もうない。文書は標準として公開されたまま残っている。あとから出た方式は、同じことを TLS の層ではなくアプリケーション側で行う。[[dpop]] はリクエストごとに署名し、[[dbsc]] は寿命の短い Cookie を更新するときに鍵を使う。"
+unverified:
+  en: "The Chromium post from August 2018 is a plan to remove the code; we did not open the change itself. That needing support in the encryption layer held it back is our reading of the sources."
+  ja: "Chromium の2018年8月の投稿はコードを消す計画で、変更そのものは確認していない。TLS の層での対応が必要だったことが普及を妨げたという点は、出典を読んだうえでの当サイトの解釈。"
+sources:
+  - title: "RFC 8471, The Token Binding Protocol Version 1.0 (2018)"
+    url: https://www.rfc-editor.org/rfc/rfc8471
+  - title: "RFC 8473, Token Binding over HTTP (2018)"
+    url: https://www.rfc-editor.org/rfc/rfc8473
+  - title: "Chromium, Intent to Remove: Token Binding (2018)"
+    url: https://groups.google.com/a/chromium.org/g/blink-dev/c/OkdLUyYmY1E
+  - title: "Microsoft Edge, site compatibility changes: removal of Token Binding support"
+    url: https://learn.microsoft.com/en-us/microsoft-edge/web-platform/site-impacting-changes
+  - title: "RFC 9449, DPoP, section 1: why Token Binding was not an option for browser apps (2023)"
+    url: https://www.rfc-editor.org/rfc/rfc9449#section-1
+  - title: "DBSC explainer, on Token Binding as an earlier proposal"
+    url: https://github.com/w3c/webappsec-dbsc/blob/main/README.md

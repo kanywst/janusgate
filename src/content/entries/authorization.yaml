@@ -1,0 +1,25 @@
+name: "Authorization"
+name_ja: "認可 (AuthZ)"
+aliases: ["AuthZ", "authorisation", "access control", "permission", "permissions", "アクセス制御", "権限", "権限管理", "オーソリゼーション", "entitlements"]
+year: 1975
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "Deciding what someone may do, once you know who they are."
+  ja: "相手が誰か分かった後で、何をしてよいかを決めること。"
+why:
+  en: "Once many people shared one computer, knowing who was asking was not enough: a booking agent and a boarding agent needed different rights in the same airline system. Jerome Saltzer and Michael Schroeder defined the words for their 1975 paper. To authenticate is to verify who is asking; to authorize is to grant access to certain information. They showed two ways to do it: put a name on [[acl|a list the guard holds]], or hand over [[capability|a ticket]]."
+  ja: "1台のコンピューターを大勢で使うようになると、誰の要求かが分かるだけでは足りなくなった。同じ航空会社のシステムでも、予約係と搭乗係では必要な権限が違う。Jerome Saltzer と Michael Schroeder は、1975年の論文で使う言葉を定義した。「authenticate」は要求者が誰かを確かめること、「authorize」は特定の情報へのアクセスを与えること。やり方も2つ示した。[[acl|番人が持つ一覧]]に名前を載せるか、[[capability|チケット]]を渡すか。"
+builds_on: [acl, capability]
+still_used:
+  en: "Every \"you do not have permission\" message, and the 403 error on websites."
+  ja: "「権限がありません」という表示や、ウェブサイトの 403 エラー。"
+unverified:
+  en: "1975 is the year of the paper whose definition we use. The word and the practice are older. The 403 error is our example."
+  ja: "1975年は、ここで使った定義が載っている論文の年。言葉も実践ももっと古い。403 エラーの例は当サイトが足した。"
+sources:
+  - title: "Saltzer and Schroeder, The Protection of Information in Computer Systems, glossary (1975)"
+    url: https://web.mit.edu/Saltzer/www/publications/protection/
+  - title: "Saltzer and Schroeder, section I, Basic Principles of Information Protection (1975)"
+    url: https://web.mit.edu/Saltzer/www/publications/protection/Basic.html

@@ -1,0 +1,31 @@
+name: "OpenID Federation"
+aliases: ["OpenID Connect Federation", "OIDC Federation", "OIDFed", "trust anchor", "trust chain", "entity statement", "trust mark", "トラストアンカー", "トラストチェーン", "trust framework", "トラストフレームワーク"]
+year: 2026
+year_basis: standardized
+question: 1
+status: standard
+one_line:
+  en: "Apps and login servers that have never met can trust each other because someone they both trust vouches for them."
+  ja: "初めてやり取りするアプリとログインサーバーが、どちらも信頼する第三者の保証によって、互いを信頼できる。"
+why:
+  en: "With [[openid-connect]], an app and a login server are usually introduced to each other one pair at a time. That does not scale to a country or to hundreds of universities. Here each member publishes a signed description of itself, and an organization above it signs a statement about it, up to a shared root. Either side can follow the signatures and accept the other without a separate agreement."
+  ja: "[[openid-connect]] では、アプリとログインサーバーを1組ずつ引き合わせるのが普通だ。国全体や何百もの大学となると、手が回らない。この仕様では、参加者が自分の説明に署名して公開し、上位の組織がその参加者について署名する。これを共通の頂点までつなぐ。どちらの側も署名をたどれば、個別の取り決めなしに相手を受け入れられる。"
+builds_on: [openid-connect, oauth-2, jwt, dynamic-client-registration]
+still_used:
+  en: "Italy's national login systems, SPID and CIE id, adopted an earlier version of it."
+  ja: "イタリアの公的なログインの仕組み SPID と CIE id が、以前の版を採用している。"
+origin:
+  en: "Version 1.0 became final in February 2026. Version 1.1, in May 2026, added no features; it moved the parts specific to OpenID Connect and OAuth out of the main document."
+  ja: "1.0 は2026年2月に確定した。2026年5月の 1.1 に新しい機能はなく、OpenID Connect と OAuth に固有の部分を本体から分けた。"
+unverified:
+  en: "That pairs are usually introduced one at a time, and that this fails at the size of a country, is our explanation. The specification says only that two-party agreements \"might not be practical\"."
+  ja: "1組ずつ引き合わせるのが普通で、国の規模では手が回らないという点は、説明のために書いたもの。仕様には、二者間の取り決めは「現実的でない場合がある」とだけ書かれている。"
+sources:
+  - title: "OpenID Federation 1.0 (2026)"
+    url: https://openid.net/specs/openid-federation-1_0.html
+  - title: "OpenID Federation 1.1 (2026)"
+    url: https://openid.net/specs/openid-federation-1_1.html
+  - title: "OpenID Foundation, OpenID Federation 1.0 Final Specification Approved (2026)"
+    url: https://openid.net/openid-federation-1-0-final-specification-approved/
+  - title: "SPID/CIE id OpenID Connect technical rules (Italy)"
+    url: https://italia.github.io/spid-cie-oidc-docs/en/la_federazione_delle_identita.html

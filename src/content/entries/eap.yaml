@@ -1,0 +1,35 @@
+name: "EAP and 802.1X"
+name_ja: "EAP / 802.1X"
+full: "Extensible Authentication Protocol / IEEE 802.1X"
+aliases: ["Extensible Authentication Protocol", "EAP", "IEEE 802.1X", "802.1X", "dot1x", "EAP-TLS", "WPA2-Enterprise", "WPA3-Enterprise", "network access control", "RFC 3748", "RFC 2284", "RFC 5216", "EAP と 802.1X", "IEEE 802.1X 認証"]
+year: 1998
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "Your laptop has to log in before the office Wi-Fi or network socket lets anything else through."
+  ja: "職場の Wi-Fi や LAN の差し込み口が、ログインを済ませるまで通信を通さない仕組み。"
+why:
+  en: "Dial-up connections had to settle on one login method before the login began, and new methods such as [[one-time-password|one-time codes]] kept arriving. EAP is a common envelope: the two ends agree on a method inside it, and the box in the middle can pass the messages to a central server without understanding them. In 2001 IEEE 802.1X brought login to the ports of office networks, and EAP is what it carries."
+  ja: "ダイヤルアップ接続では、ログインの前に方式を1つ決める必要があったが、[[one-time-password|ワンタイムパスワード]]のような新しい方式が増えていった。EAP は共通の封筒。両端はその中で方式を決め、間の機器は中身を理解しなくても中央のサーバーへ渡せる。2001年の IEEE 802.1X は、社内ネットワークの接続口にログインを持ち込んだ。そこで運ばれるのが EAP。"
+builds_on: [password, radius]
+still_used:
+  en: "Company and university Wi-Fi, wired office networks."
+  ja: "企業や大学の Wi-Fi、職場の有線ネットワーク。"
+also:
+  question: 4
+  note:
+    en: "802.1X decides whether a port opens, which sounds like permission. But it opens because the login succeeded, so we file it under proof."
+    ja: "802.1X は接続口を開くかどうかを決めるので、許可の話にも見える。ただ、開く理由はログインに成功したことなので、証明の列に置いた。"
+unverified:
+  en: "We could not open the text of the 802.1X standard. What we say about it comes from the IEEE working group page and from RFC 3580 and RFC 3748. Where it is used today is general knowledge."
+  ja: "802.1X の規格本文は入手できず、確認していない。内容は IEEE の WG のページと RFC 3580、RFC 3748 による。今どこで使われているかは、一般に知られている話。"
+sources:
+  - title: "RFC 2284, PPP Extensible Authentication Protocol (1998)"
+    url: https://www.rfc-editor.org/rfc/rfc2284
+  - title: "RFC 3748, Extensible Authentication Protocol (2004)"
+    url: https://www.rfc-editor.org/rfc/rfc3748
+  - title: "IEEE 802.1 Working Group, 802.1X-2001, Port Based Network Access Control"
+    url: https://www.ieee802.org/1/pages/802.1x-2001.html
+  - title: "RFC 3580, IEEE 802.1X RADIUS Usage Guidelines (2003)"
+    url: https://www.rfc-editor.org/rfc/rfc3580

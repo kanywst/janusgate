@@ -1,0 +1,27 @@
+name: "AWS IAM policy"
+name_ja: "AWS IAM ポリシー"
+aliases: ["IAM policy", "IAM ポリシー", "policy document", "ポリシードキュメント", "identity-based policy", "resource-based policy", "bucket policy", "バケットポリシー", "permissions boundary", "service control policy", "SCP", "explicit deny", "明示的な拒否", "AWS Identity and Access Management", "AWS の IAM ポリシー"]
+year: 2011
+year_basis: shipped
+question: 4
+status: product
+one_line:
+  en: "A short document that lists which actions on which AWS resources are allowed or denied."
+  ja: "AWS のどのリソースに、どの操作を許すか、または拒むかを書いた短い文書。"
+why:
+  en: "A company's AWS account had one key, and whoever held it controlled everything in the account. IAM let the company create a user for each person and program. A new user can do nothing until a policy grants something. A policy that says deny beats any that says allow. A policy can also be attached to an [[iam-role|IAM role]], which people and programs take on for a while."
+  ja: "会社の AWS アカウントには鍵が1つしかなく、持っている人は中のものをすべて操作できた。IAM では、人やプログラムごとにユーザーを作れる。新しいユーザーは、ポリシーで許されるまで何もできない。拒否と書いたポリシーは、許可と書いたどのポリシーにも勝つ。人やプログラムが一時的に引き受ける [[iam-role|IAM ロール]]にも、ポリシーを付けられる。"
+still_used:
+  en: "Every AWS account."
+  ja: "すべての AWS アカウント。"
+origin:
+  en: "Amazon Web Services. IAM became generally available on 3 May 2011."
+  ja: "Amazon Web Services。IAM は2011年5月3日に一般提供になった。"
+unverified:
+  en: "2011 is the year IAM became generally available. The policy shown in that announcement carries the version date 2008-10-17, so the format is probably older. The single key is described in the announcement in the words of an outside author."
+  ja: "2011年は IAM が一般提供になった年。その発表に載っているポリシーのバージョンは2008年10月17日の日付なので、書式はもっと古いと思われる。鍵が1つだったという話は、発表の中で社外の筆者の言葉として引用されている。"
+sources:
+  - title: "AWS, IAM: AWS Identity and Access Management, Now Generally Available (2011)"
+    url: https://aws.amazon.com/blogs/aws/iam-identity-access-management/
+  - title: "AWS IAM User Guide, Policies and permissions"
+    url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html

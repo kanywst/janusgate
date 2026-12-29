@@ -1,0 +1,25 @@
+name: "OAuth protected resource metadata"
+name_ja: "Protected Resource Metadata"
+aliases: ["OAuth 2.0 Protected Resource Metadata", ".well-known/oauth-protected-resource", "resource_metadata", "保護リソースメタデータ", "Protected Resource Metadata", "RFC 9728", "OAuth 保護リソースメタデータ"]
+year: 2025
+year_basis: standardized
+question: 1
+status: standard
+one_line:
+  en: "An API publishes a file that says what it is and which login server gives out tokens for it."
+  ja: "API が、自分が何者で、どのログインサーバーのトークンを受け付けるのかをファイルで公開する。"
+why:
+  en: "An app that called an unfamiliar API got only a refusal, and nothing told it where to log in. A developer had to look that up and write it into the app. [[authorization-server-metadata]] describes the login server, but the app first has to know which one. With this file the API names it, and the refusal itself can point to the file."
+  ja: "知らない API を呼んだアプリに返ってくるのは拒否だけで、どこでログインすればよいかは分からなかった。開発者が調べて、アプリに書き込んでいた。[[authorization-server-metadata]] はログインサーバーを説明するが、その前に、どのサーバーなのかを知る必要がある。このファイルでは API がそれを名指しする。拒否の応答から、このファイルを指し示すこともできる。"
+builds_on: [oauth-2, authorization-server-metadata, dynamic-client-registration]
+still_used:
+  en: "AI tool connections: the MCP specification requires servers to publish it."
+  ja: "AI ツールの接続。MCP の仕様は、サーバーに公開を義務づけている。"
+unverified:
+  en: "That developers looked up the login server and wrote it into the app is our description. The RFC says only that the login server's location may be known by some other means."
+  ja: "開発者が調べてアプリに書き込んでいたという点は、当サイトの説明。RFC にあるのは、ログインサーバーの場所が別の手段で分かっている場合もあるという説明だけ。"
+sources:
+  - title: "RFC 9728, OAuth 2.0 Protected Resource Metadata (2025)"
+    url: https://www.rfc-editor.org/rfc/rfc9728
+  - title: "MCP specification 2026-07-28, Authorization"
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization

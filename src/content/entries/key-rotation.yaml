@@ -1,0 +1,26 @@
+name: "Key rotation"
+name_ja: "キーローテーション"
+aliases: ["cryptoperiod", "rekeying", "re-keying", "secret rotation", "credential rotation", "password rotation", "key rollover", "NIST SP 800-57", "キーローテーション", "鍵の更新", "鍵更新", "暗号鍵の有効期間", "Key Rotation", "鍵のローテーション", "鍵ローテーション"]
+year: 2005
+year_basis: published
+question: 5
+status: concept
+one_line:
+  en: "Replace a secret key with a new one after a set time, so that a stolen one can do only limited harm."
+  ja: "決めた期間が過ぎたら秘密の鍵を新しいものに替え、鍵が盗まれたときの被害を限る。"
+why:
+  en: "A key that stays the same for years gives a thief years to steal it and years to use it, often without anyone noticing. NIST, the US standards agency, told organizations to give each key a set lifetime, which it calls a cryptoperiod. It also warned that changing keys by hand too often can expose them. [[short-lived-credentials|Short-lived certificates]] take the same idea further, with lifetimes of days. Data encrypted with an old key can still be read with it, unless it is encrypted again."
+  ja: "何年も同じ鍵を使うと、盗む時間も使う時間も何年もあり、気付かれないことも多い。NIST (米国立標準技術研究所) は、鍵ごとに使う期間を決めるよう組織に求め、その期間を「cryptoperiod」と呼んだ。手作業での交換が多すぎると、かえって鍵が漏れやすくなるとも注意している。[[short-lived-credentials]] は同じ考えを進め、期間を数日にしたもの。ただし、古い鍵で暗号化したデータは、暗号化し直さない限り古い鍵で読める。"
+still_used:
+  en: "Cloud key services that change keys on a schedule, website certificates, signing keys of login services."
+  ja: "予定どおりに鍵を替えるクラウドの鍵管理サービス、ウェブサイトの証明書、ログインサービスの署名鍵。"
+unverified:
+  en: "2005 is the year of the first edition of NIST's guide. Changing keys is much older. That thieves often go unnoticed is our remark. NIST's guide speaks of cryptoperiods and re-keying; we did not find who first said \"rotation\"."
+  ja: "2005年は NIST のガイドラインの初版の年。鍵を替えること自体はずっと古い。盗まれても気付かれないことが多いという点は、当サイトの補足。ガイドラインの言葉は「cryptoperiod」と「re-keying」で、「rotation」と最初に呼んだのが誰かは確かめられなかった。"
+sources:
+  - title: "NIST SP 800-57 Part 1, Recommendation for Key Management, first edition (2005)"
+    url: https://csrc.nist.gov/pubs/sp/800/57/pt1/final
+  - title: "NIST SP 800-57 Part 1 Rev. 5, section 5.3, Cryptoperiods (2020)"
+    url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - title: "AWS KMS Developer Guide, Rotate AWS KMS keys"
+    url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html

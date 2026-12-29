@@ -1,0 +1,42 @@
+name: "Device Bound Session Credentials (DBSC)"
+name_ja: "DBSC"
+full: "Device Bound Session Credentials"
+aliases: ["DBSC", "device-bound session", "device bound cookies", "cookie theft", "session hijacking", "infostealer", "Cookie の窃取", "セッションハイジャック", "デバイスバウンドセッション"]
+year: 2025
+year_basis: first-draft
+question: 2
+status: draft
+draft:
+  group: "W3C Web Application Security Working Group"
+  name: "dbsc-1"
+  version: "First Public Working Draft"
+  date: "2025-08-21"
+one_line:
+  en: "Ties your login to the computer you logged in on, so a copied cookie soon stops working elsewhere."
+  ja: "ログインを、そのとき使ったパソコンに結び付ける。Cookie を写し取られても、別の機械ではすぐに使えなくなる。"
+why:
+  en: "Malware on a computer could copy a [[session-cookie|session cookie]] and send it to someone who then used the account from elsewhere, with no [[password|password]] or second step needed. With DBSC the browser makes a key pair that stays on the device. The cookie lives only a short time, and the browser has to use the key to get the next one."
+  ja: "パソコンに入り込んだマルウェアは、[[session-cookie]] を写し取って外へ送れた。受け取った人は、[[password]]も2段階目の確認もなしに、別の場所からアカウントを使える。DBSC では、ブラウザーが鍵のペアを作り、端末から出さない。Cookie の寿命は短く、次の Cookie をもらうには、ブラウザーがその鍵を使う必要がある。"
+builds_on: [session-cookie, public-key-cryptography, token-binding]
+still_used:
+  en: "Not final. Chrome has it on Windows since version 145 and began rolling it out on macOS in version 147. Google Workspace accounts use it by default in Chrome on Windows since 2026."
+  ja: "未確定。Chrome は Windows 版のバージョン145で対応し、macOS 版でもバージョン147から順に使えるようにしている。Windows 版 Chrome の Google Workspace アカウントでは、2026年から既定で有効。"
+origin:
+  en: "Proposed by Google's Chrome team, which announced a prototype in April 2024."
+  ja: "Google の Chrome チームが提案した。2024年4月に試作版を発表している。"
+unverified:
+  en: "That a stolen cookie needs no password or second step is general knowledge; the draft says only that malware can take the credentials and misuse them elsewhere."
+  ja: "盗まれた Cookie があればパスワードも2段階目も要らないという点は、一般に知られている話。ドラフトにあるのは、マルウェアが認証情報を持ち出し、別の場所で悪用できるということだけ。"
+sources:
+  - title: "W3C, Device Bound Session Credentials, First Public Working Draft (2025)"
+    url: https://www.w3.org/TR/2025/WD-dbsc-1-20250821/
+  - title: "Chromium, Fighting cookie theft using device bound sessions (2024)"
+    url: https://blog.google/chromium/fighting-cookie-theft-using-device/
+  - title: "Chrome for Developers, Device Bound Session Credentials now available on Windows (2026)"
+    url: https://developer.chrome.com/blog/dbsc-windows-announcement
+  - title: "Google Workspace Updates, DBSC now generally available in the Chrome browser for Windows (2026)"
+    url: https://workspaceupdates.googleblog.com/2026/05/prevent-account-takeovers-with-DBSC-now-generally-available-in-the-Chrome-browser-for-Windows.html
+  - title: "Chrome Enterprise release notes: Chrome 145 on Windows, 147 on macOS (2026)"
+    url: https://support.google.com/chrome/a/answer/10314655?hl=en
+  - title: "DBSC explainer, on Token Binding as an earlier proposal"
+    url: https://github.com/w3c/webappsec-dbsc/blob/main/README.md

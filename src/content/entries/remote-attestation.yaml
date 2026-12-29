@@ -1,0 +1,34 @@
+name: "Remote attestation"
+name_ja: "Remote Attestation"
+aliases: ["RATS", "Remote ATtestation procedureS", "RFC 9334", "TPM", "Trusted Platform Module", "device attestation", "platform attestation", "confidential computing", "integrity measurement", "リモートアテステーション", "構成証明", "遠隔証明", "TEE"]
+year: 2002
+year_basis: published
+question: 2
+status: concept
+one_line:
+  en: "A computer sends signed evidence of what software it is running, so another one can decide whether to trust it."
+  ja: "コンピューターが、どんなソフトウェアで動いているかを署名付きの証拠で示す。相手はそれを見て、信用するかを決める。"
+why:
+  en: "A key shows which machine is calling, but not whether its software has been tampered with, and a tampered machine can simply lie. A group of computer companies specified a chip that records what the machine starts and reports it when challenged. RFC 9334 later gave the roles common names: the attester shows evidence, a verifier judges it, and the relying party acts on the result."
+  ja: "鍵があれば、どの機械からの呼び出しかは分かる。だが、ソフトウェアが改ざんされていないかは分からず、改ざんされた機械は平気で嘘をつける。コンピューター企業の集まりは、起動したものを記録し、問われたら報告するチップの仕様を作った。のちに RFC 9334 が役割の呼び名をそろえた。証拠を出す Attester、それを判定する Verifier、結果を使う Relying Party。"
+builds_on: [public-key-cryptography]
+still_used:
+  en: "Cloud machines for confidential data, which can be required to show what they run before they receive secrets."
+  ja: "機密データを扱うクラウドのマシン。何が動いているかを示すまで、秘密の情報を渡さないようにできる。"
+also:
+  question: 1
+  note:
+    en: "It describes what a machine is, not only that a claim is true. But the point is evidence that someone else can check, so it sits under proof."
+    ja: "その機械が何者かを述べるものでもある。ただ、要点は、ほかの誰かが確かめられる証拠を出すことなので、証明の列に置いた。"
+unverified:
+  en: "The year is that of the oldest version we opened, 1.1b. Its revision history says a first version was released in August 2000; we have not seen that text. The reason given in the first sentence is our explanation."
+  ja: "年は、確認できた最も古い版 (1.1b) のもの。改訂履歴によると最初の公開版は2000年8月に出ているが、その本文は確認していない。冒頭の理由は当サイトの説明。"
+sources:
+  - title: "Trusted Computing Platform Alliance, Main Specification Version 1.1b (2002)"
+    url: https://trustedcomputinggroup.org/wp-content/uploads/TCPA_Main_TCG_Architecture_v1_1b.pdf
+  - title: "RFC 9334, Remote ATtestation procedureS (RATS) Architecture (2023)"
+    url: https://www.rfc-editor.org/rfc/rfc9334
+  - title: "Google Cloud, Google Cloud Attestation"
+    url: https://docs.cloud.google.com/confidential-computing/docs/attestation
+  - title: "AWS Nitro Enclaves, cryptographic attestation"
+    url: https://docs.aws.amazon.com/enclaves/latest/user/set-up-attestation.html

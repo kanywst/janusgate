@@ -1,0 +1,21 @@
+name: "Resource Indicators for OAuth 2.0"
+aliases: ["resource indicator", "RFC 8707", "resource parameter", "audience restriction", "audience-restricted token"]
+year: 2020
+year_basis: standardized
+question: 4
+status: standard
+one_line:
+  en: "The app says which API it wants the token for, so the token can be made to work only there."
+  ja: "アプリが、どの API で使うトークンが欲しいのかを伝える。そこでしか通らないトークンを作れる。"
+why:
+  en: "One login server often serves many APIs, but an [[oauth-2]] app had no standard way to say which one it was about to call. Some services added their own parameter, and others squeezed the address into the [[oauth-scope|scope]]. A [[bearer-token|bearer token]] that works at several APIs can be reused by any one of them against the others. The \"resource\" parameter names the API, and the server can limit the token to it."
+  ja: "1つのログインサーバーが多くの API を受け持つことは多い。だが [[oauth-2]] のアプリには、これからどれを呼ぶのかを伝える標準の方法がなかった。独自のパラメーターを足すサービスもあれば、[[oauth-scope|スコープ]]に宛先を詰め込むサービスもあった。複数の API で通る [[bearer-token]] は、受け取った API が他の API に使い回せてしまう。「resource」パラメーターで API を名指しすれば、サーバーはトークンをそこだけに絞れる。"
+builds_on: [oauth-2, bearer-token]
+still_used:
+  en: "AI tool connections: the MCP specification requires clients to send it."
+  ja: "AI ツールの接続。MCP の仕様は、クライアントに送信を義務づけている。"
+sources:
+  - title: "RFC 8707, Resource Indicators for OAuth 2.0 (2020)"
+    url: https://www.rfc-editor.org/rfc/rfc8707
+  - title: "MCP specification 2026-07-28, Authorization"
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
