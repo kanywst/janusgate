@@ -15,12 +15,9 @@ updates:
     groups:
       all:
         patterns: ['*']
-    labels:
-      - dependencies
+  # package.json overrides css-what and domutils because svgo (through astro) pulls in
+  # versions npm audit reports. Drop them once svgo uses css-select 7.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
-    labels:
-      - dependencies
-      - ci
