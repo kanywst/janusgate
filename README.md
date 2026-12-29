@@ -114,4 +114,4 @@ A push to `main` runs both and publishes to GitHub Pages. A weekly job checks th
 
 ## License
 
-The code is under the [MIT License](LICENSE). The entries are under [CC BY-SA 4.0](LICENSE-CONTENT). The fonts, Archivo and BIZ UDPGothic, are under the SIL Open Font License 1.1; the site serves both licenses from [`public/licenses`](public/licenses).
+The code is under the [MIT License](LICENSE). The entries are under [CC BY-SA 4.0](LICENSE-CONTENT). Neither covers the logo and the preview images; please ask before reusing them. The fonts, Archivo and BIZ UDPGothic, are under the SIL Open Font License 1.1; the site serves both licenses from [`public/licenses`](public/licenses).
