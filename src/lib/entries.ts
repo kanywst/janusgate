@@ -60,8 +60,19 @@ async function build(lang: Lang): Promise<Entry[]> {
   }
   for (const e of all) for (const id of e.data.builds_on) connect(get(e.id, id), e, false);
 
+  // Within one year, what came first in the chain goes first.
+  const ordered: Entry[] = [];
+  const place = (e: Entry, path: Entry[] = []) => {
+    if (ordered.includes(e)) return;
+    if (path.includes(e)) throw new Error(`These entries each claim to come after the next: ${[...path, e].map((x) => x.id).join(', ')}`);
+    for (const { entry } of e.before) if (entry.data.year === e.data.year) place(entry, [...path, e]);
+    ordered.push(e);
+  };
+  all.forEach((e) => place(e));
+
   for (const e of all) {
     const listed = new Set([e, ...e.before.map((r) => r.entry), ...e.after.map((r) => r.entry)]);
+    e.before.sort((a, b) => a.entry.data.year - b.entry.data.year);
     e.after.sort((a, b) => a.entry.data.year - b.entry.data.year);
     e.beside = all
       .filter((o) => o.data.question === e.data.question && !listed.has(o))
@@ -69,7 +80,7 @@ async function build(lang: Lang): Promise<Entry[]> {
       .slice(0, 5)
       .sort((a, b) => a.data.year - b.data.year);
   }
-  return all;
+  return ordered;
 }
 
 const cache = new Map<Lang, Promise<Entry[]>>();
@@ -80,7 +91,7 @@ export const getEntries = (lang: Lang) => {
 
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const curly = (text: string) =>
-  text.replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’');
+  text.replace(/(^|[\s([|—‘])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s([|—“])'/g, '$1‘').replace(/'/g, '’');
 
 /** Turns [[id]] and [[id|words]] into links, and escapes everything else. */
 export function rich(text: string, lang: Lang, entries: Entry[]) {
