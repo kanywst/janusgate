@@ -5,7 +5,7 @@ import { readdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { serve } from '../scripts/serve.mjs';
 
-const total = readdirSync('src/content/entries').length;
+const total = readdirSync('src/content/entries').filter((f) => f.endsWith('.yaml')).length;
 let failed = 0;
 const check = (name, pass, detail = '') => {
   if (!pass) failed++;
@@ -23,7 +23,7 @@ async function behaviour() {
     await page.fill('#q', text);
     return page.locator('.lookup li:visible a').evaluateAll((all) => all.map((a) => a.pathname.split('/').at(-2)));
   };
-  const first = { OAuth: 'oauth-2', oauth: 'oauth-2', OIDC: 'openid-connect', IdP: 'identity-provider', PDP: 'pdp-pep', PEP: 'pdp-pep', RBAC: 'rbac', ABAC: 'abac', ReBAC: 'rebac', mTLS: 'mtls', SVID: 'svid', TOTP: 'one-time-password', 'rfc 8693': 'token-exchange', BeyondCorp: 'zero-trust', パスキー: 'passkey', ケルベロス: 'kerberos', ロール: 'rbac', 最小権限: 'least-privilege' };
+  const first = { OAuth: 'oauth-2', oauth: 'oauth-2', OIDC: 'openid-connect', IdP: 'identity-provider', PDP: 'pdp-pep', PEP: 'pdp-pep', RBAC: 'rbac', ABAC: 'abac', ReBAC: 'rebac', mTLS: 'mtls', SVID: 'svid', 'rfc 8693': 'token-exchange', パスキー: 'passkey', ケルベロス: 'kerberos', ロール: 'rbac', 最小権限: 'least-privilege' };
 
   await page.goto(base);
   check('the glossary lists everything', (await page.locator('.lookup li:visible').count()) === total);
@@ -32,10 +32,12 @@ async function behaviour() {
     check(`"${word}" finds ${id} first`, got[0] === id, got.slice(0, 4).join());
   }
   // Other entries may match these too, so only the presence is checked.
-  const among = { MFA: 'assurance-levels', SSO: 'saml', 'token-exchange': 'token-exchange', 'refresh-token': 'refresh-token', 'zero trust': 'zero-trust', 'zero-trust': 'zero-trust', 'least-privilege': 'least-privilege', 'single sign on': 'saml', 'OAuth2.0': 'oauth-2', OAuth1: 'oauth-1' };
+  const among = { TOTP: 'one-time-password', BeyondCorp: 'zero-trust', "company's": 'id-jag', '1人ずつではなく': 'id-jag',  MFA: 'assurance-levels', SSO: 'saml', 'token-exchange': 'token-exchange', 'refresh-token': 'refresh-token', 'zero trust': 'zero-trust', 'zero-trust': 'zero-trust', 'least-privilege': 'least-privilege', 'single sign on': 'saml', 'OAuth2.0': 'oauth-2', OAuth1: 'oauth-1', ouath: 'oauth-2', oath: 'oauth-2', kerberous: 'kerberos', passwords: 'password', 'what is oauth': 'oauth-2', OAuthとは: 'oauth-2', 'JWT token': 'jwt', 'sso login': 'saml', 'トークン 交換': 'token-exchange', ぱすきー: 'passkey', 'API key': 'bearer-token', 'ＯＡｕｔｈ': 'oauth-2' };
   for (const [word, id] of Object.entries(among)) check(`"${word}" finds ${id}`, (await found(word)).includes(id));
   check('a short abbreviation does not match inside words', (await found('mac')).length < 4);
   check('a word that matches nothing says so', (await found('zzzz')).length === 0 && (await page.locator('.none').isVisible()));
+
+  check('"entra" does not match "central"', !(await found('entra')).includes('radius'));
 
   await found('oauth');
   await page.keyboard.press('Enter');
@@ -43,13 +45,22 @@ async function behaviour() {
   check('Enter opens the first result', (await page.locator('h1').textContent()) === 'OAuth 2.0');
   check('the page marks its question', (await page.locator('.asks [aria-current]').textContent()).trim() === 'On whose behalf?');
   check('before and after are on the first screen', await page.locator('.before a').first().evaluate((a) => a.getBoundingClientRect().bottom < innerHeight));
-  await page.click('.before a');
+  await page.click('.before a[href*="/oauth-1/"]');
   await page.waitForURL(/entries\/oauth-1\//);
   check('an earlier entry leads back to the later one', (await page.locator('.after a').allTextContents()).some((t) => t.includes('OAuth 2.0')));
   await page.click('.lang');
   await page.waitForURL(/ja\/entries\/oauth-1\//);
   check('the language switch stays on the entry', (await page.locator('html').getAttribute('lang')) === 'ja');
   check('English abbreviations work on the Japanese page', (await found('oidc'))[0] === 'openid-connect');
+
+  await page.goto(base);
+  await found('kerberos');
+  await page.locator('.lookup li:visible a').first().click();
+  await page.waitForURL(/entries\/kerberos\//);
+  await page.goBack();
+  const typed = await page.inputValue('#q');
+  const left = await page.locator('.lookup li:visible').count();
+  check('after the back button the list agrees with the search box', typed ? left < total : left === total, `"${typed}" ${left}`);
 
   await page.goto(base);
   await page.focus('#q');
@@ -65,9 +76,15 @@ async function behaviour() {
   const years = await page.locator('.timeline .year').evaluateAll((all) => all.map((y) => parseInt(y.textContent)));
   check('the timeline runs forward', years.every((y, i) => i === 0 || years[i - 1] <= y));
 
+  await page.goto(`${base}timeline/`);
+  await page.locator('.filter label').nth(5).click();
+  check('the filter hides decades with nothing in them', (await page.locator('.timeline section:visible').count()) === (await page.locator('.timeline section:visible:has(li:visible)').count()) && (await page.locator('.jump a:visible').count()) === (await page.locator('.timeline section:visible').count()));
+
+  await page.goto(`${base}map/#q3`);
+  check('a link to a question marks its column', (await page.locator('.grid h2:target').textContent()) === 'On whose behalf?');
   await page.goto(`${base}map/`);
   await page.hover('#m-oauth-2');
-  check('the map tells what a term means', (await page.locator('.tell').textContent()).includes('limited token'));
+  check('the map tells what a term means', (await page.locator('.tell').textContent()).endsWith(await page.locator('#m-oauth-2').getAttribute('data-line')));
   check('the map marks what it connects to', (await page.locator('#m-oauth-1').getAttribute('class')).includes('near') && (await page.locator('.near').count()) > 3);
 
   await page.hover('h1');

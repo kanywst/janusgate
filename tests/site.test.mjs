@@ -6,15 +6,24 @@ import { parse } from 'yaml';
 const dist = new URL('../dist/', import.meta.url);
 const dir = new URL('../src/content/entries/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, dist), 'utf8');
-const entries = readdirSync(dir).map((f) => ({ id: f.replace('.yaml', ''), ...parse(readFileSync(new URL(f, dir), 'utf8')) }));
+const files = readdirSync(dir).filter((f) => !f.startsWith('.'));
+const entries = files.filter((f) => f.endsWith('.yaml')).map((f) => ({ id: f.replace('.yaml', ''), ...parse(readFileSync(new URL(f, dir), 'utf8')) }));
 const langs = { en: '', ja: 'ja/' };
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const visible = (html) => html.replace(/<[^>]+>/g, '').replace(/&(?:quot|#34|#39);|["'“”‘’\s]/g, '');
+// What a text field looks like on the page: [[id]] shows the entry's name, [[id|words]] the words.
+const shown = (text, lang) =>
+  visible(escape(text.replace(/\[\[([^\]|]*)(?:\|([^\]]+))?\]\]/g, (_, id, words) => words ?? nameOf(entries.find((e) => e.id === id), lang))));
+const nameOf = (e, lang) => (lang === 'ja' && e.name_ja) || e.name;
 // Every declared link as [earlier, later], whichever file it is written in.
 const links = entries.flatMap((e) => [
   ...[...(e.replaced ?? []), ...(e.builds_on ?? [])].map((old) => [old, e.id]),
   ...(e.replaced_by ?? []).map((now) => [e.id, now]),
 ]);
+
+test('every entry file ends in .yaml, because the site loads nothing else', () => {
+  assert.deepEqual(files.filter((f) => !f.endsWith('.yaml')), []);
+});
 
 for (const [lang, at] of Object.entries(langs)) {
   test(`${lang}: every entry is on the glossary, the timeline and the map`, () => {
@@ -35,12 +44,35 @@ for (const [lang, at] of Object.entries(langs)) {
       assert.ok(visible(html).includes(visible(escape(e.one_line[lang]))), `${e.id}: one_line`);
       for (const s of e.sources) assert.ok(html.includes(`href="${s.url.replaceAll('&', '&amp;')}"`), `${e.id}: ${s.url}`);
       for (const part of ['before', 'after', 'beside']) assert.ok(html.includes(`class="${part}"`), `${e.id}: ${part}`);
+      const text = visible(html);
+      for (const field of [e.why, e.still_used, e.also?.note, e.origin, e.unverified]) if (field) assert.ok(text.includes(shown(field[lang], lang)), `${e.id}: ${field[lang].slice(0, 40)}`);
+      const main = html.split('<main')[1];
+      for (const [, to] of main.matchAll(/href="\/janusgate\/((?:ja\/)?entries\/[^"]*)"/g)) assert.equal(to.startsWith('ja/'), lang === 'ja', `${e.id}: ${to} is in the other language`);
     }
     for (const [old, now] of links) {
       const before = read(`${at}entries/${now}/index.html`).split('class="before"')[1].split('class="after"')[0];
       assert.ok(before.includes(`entries/${old}/`), `${now}: ${old} is not under "before"`);
+      // The label is on the item for this link, not only somewhere in the list.
+      const label = before.split('<li').find((li) => li.includes(`entries/${old}/`));
+      const byId = Object.fromEntries(entries.map((e) => [e.id, e]));
+      const took = (byId[now].replaced ?? []).includes(old) || (byId[old].replaced_by ?? []).includes(now);
+      assert.equal(/replaced by this|これに置き換えられた/.test(label), took, `${now}: wrong label on ${old}`);
       const after = read(`${at}entries/${old}/index.html`).split('class="after"')[1].split('class="beside"')[0];
       assert.ok(after.includes(`entries/${now}/`), `${old}: ${now} is not under "after"`);
+    }
+  });
+
+  test(`${lang}: the timeline has the right years and the map the right columns`, () => {
+    const timeline = read(`${at}timeline/index.html`);
+    const map = read(`${at}map/index.html`);
+    const [grid, findings] = map.split('class="findings"');
+    for (const e of entries) {
+      const row = timeline.split('<li').find((li) => /<h3[^>]*>\s*<a href="[^"]*entries\/([^"/]+)\/"/.exec(li)?.[1] === e.id);
+      assert.equal(Number(/class="year"[^>]*>\s*(\d+)/.exec(row)?.[1]), e.year, e.id);
+      assert.ok(row.includes(`data-q="${e.question}"`), e.id);
+      const column = grid.split('<section').findIndex((s) => s.includes(`id="m-${e.id}"`));
+      assert.equal(column, e.question, `${e.id} is in column ${column}`);
+      assert.equal(visible(findings).includes(e.also ? shown(e.also.note[lang], lang) : '\0'), Boolean(e.also), `${e.id}: terms that almost belong to two columns`);
     }
   });
 
@@ -61,7 +93,7 @@ test('every draft page says it is a draft, with its group and version', () => {
   for (const e of drafts) {
     const html = read(`entries/${e.id}/index.html`);
     assert.ok(html.includes('Draft, not final'), e.id);
-    assert.ok(visible(html).includes(visible(escape(`${e.draft.name}, version ${e.draft.version} of ${e.draft.date}. ${e.draft.group}.`))), e.id);
+    assert.ok(visible(html).includes(visible(escape(`${e.draft.name}, version ${e.draft.version} of ${e.draft.date}. ${e.draft.group ?? 'Individual submission, no working group'}.`))), e.id);
     if (e.draft.name.startsWith('draft-')) assert.ok(e.sources.some((s) => s.url.includes(e.draft.name)), `${e.id}: the draft itself is not a source`);
   }
 });
@@ -76,6 +108,11 @@ test('an entry never comes before what it builds on', () => {
 });
 
 test('no two entries share a name or an abbreviation that would send a reader to the wrong one', () => {
+  // Real overlaps: these words are used for both.
+  const both = { 委任: 2, sts: 2, 'workload identity': 2, ワークロードアイデンティティ: 2 };
+  const owned = {};
+  for (const e of entries) for (const k of new Set([e.name, e.name_ja, ...(e.aliases ?? [])].filter(Boolean).map((k) => k.normalize('NFKC').toLowerCase()))) (owned[k] ??= []).push(e.id);
+  for (const [word, ids] of Object.entries(owned)) assert.ok(ids.length <= (both[word] ?? 1), `"${word}" belongs to ${ids.join(' and ')}`);
   const mustFind = { OAuth: 'oauth-2', OIDC: 'openid-connect', IdP: 'identity-provider', PDP: 'pdp-pep', PEP: 'pdp-pep', RBAC: 'rbac', ABAC: 'abac', ReBAC: 'rebac', mTLS: 'mtls', SVID: 'svid' };
   for (const [word, id] of Object.entries(mustFind)) {
     const owners = entries.filter((e) => [e.name, ...(e.aliases ?? [])].some((k) => k.toLowerCase() === word.toLowerCase())).map((e) => e.id);
@@ -97,4 +134,17 @@ test('every internal link, anchor and asset exists', () => {
       assert.ok(existsSync(new URL(image, dist)), `${page}: ${image}`);
     }
   }
+});
+
+test('the sitemap lists every page in both languages', () => {
+  const xml = read('sitemap-0.xml');
+  const site = 'https://kanywst.github.io/janusgate/';
+  const paths = ['', 'timeline/', 'map/', ...entries.map((e) => `entries/${e.id}/`)];
+  const urls = Object.fromEntries(xml.split('<url>').slice(1).map((u) => [/<loc>([^<]+)/.exec(u)[1], u]));
+  assert.deepEqual(Object.keys(urls).sort(), paths.flatMap((p) => [site + p, `${site}ja/${p}`]).sort());
+  for (const p of paths)
+    for (const url of [urls[site + p], urls[`${site}ja/${p}`]]) {
+      assert.ok(url.includes(`hreflang="en" href="${site}${p}"`), p);
+      assert.ok(url.includes(`hreflang="ja" href="${site}ja/${p}"`), p);
+    }
 });
