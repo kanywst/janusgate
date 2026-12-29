@@ -131,17 +131,20 @@ main > h1 { margin-top: clamp(1.25rem, 3.5vw, 3rem); }
 
 /* Timeline */
 .lead { max-width: 44em; margin-top: 0.8rem; text-wrap: pretty; }
-.filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
+.filter { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-top: 1.4rem; }
 .filter legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .filter label { cursor: pointer; }
 .filter input { position: absolute; opacity: 0; }
-.filter span { display: block; padding: 0.3rem 0.8rem; background: var(--c, var(--bg)); border-radius: 0.4rem; box-shadow: inset 0 0 0 1px transparent; color: #000; }
-.filter label:not([class]) span { box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
-.filter input:checked + span { background: var(--ink); color: var(--bg); }
+/* A stroke under each question; choosing one runs the marker over the words. */
+.filter span { display: block; padding: 0.4rem 0.3rem 0; border-bottom: 0.4rem solid var(--c, var(--ink)); }
+.filter label:hover span { text-decoration: underline; }
+.filter input:checked + span { background: var(--c, var(--ink)); color: #000; }
+.filter label:not([class]) input:checked + span { color: var(--bg); }
 .filter input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
 .jump { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; margin-top: 0.9rem; }
-.timeline section > h2 { margin-top: 3rem; padding-bottom: 0.8rem; font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 600; letter-spacing: -0.035em; }
-.timeline section li { display: grid; grid-template-columns: 7rem minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 2.5rem; padding: 1.4rem 0 1.6rem; border-top: 1px solid var(--rule); }
+.timeline section > h2 { margin-top: 3rem; padding-bottom: 0.4rem; font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 600; letter-spacing: -0.035em; }
+.timeline section li, .timeline .cols { display: grid; grid-template-columns: 7rem minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 2.5rem; padding: 1.4rem 0 1.6rem; border-top: 1px solid var(--rule); }
+.timeline .cols { position: sticky; top: 0; z-index: 1; padding: 0.4rem 0; background: var(--bg); color: var(--soft); }
 .year { font-size: 1.35rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .year small { display: block; margin-top: 0.2rem; font-weight: 400; letter-spacing: 0; }
 .problem p { max-width: 36em; }
@@ -162,6 +165,7 @@ main > h1 { margin-top: clamp(1.25rem, 3.5vw, 3rem); }
 .tell { position: sticky; top: 0; z-index: 3; min-height: 2.9rem; margin: 0.4rem calc(var(--pad) * -1) 0; padding: 0.6rem var(--pad); background: var(--bg); font-size: 1.125rem; line-height: 1.4; }
 .tell strong { font-weight: 700; }
 html:has(.tell) { scroll-padding-top: 6rem; }
+html:has(.cols) { scroll-padding-top: 3.5rem; }
 .chart { --side: 9.5rem; position: relative; height: var(--height); margin: 0 calc(var(--pad) * -1); }
 .chart svg, .ticks { position: absolute; left: calc(var(--pad) + var(--side)); right: var(--pad); top: 0; height: 100%; }
 .chart svg { z-index: 1; width: calc(100% - var(--pad) * 2 - var(--side)); overflow: visible; pointer-events: none; }
@@ -219,8 +223,8 @@ html:has(.tell) { scroll-padding-top: 6rem; }
   .timeline section li { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .year small { display: inline; margin-left: 0.5rem; }
   .findings dl > div { grid-template-columns: minmax(0, 1fr); }
-  .hover, .tell, .chart svg, .ticks { display: none; }
-  html:has(.tell) { scroll-padding-top: 1rem; }
+  .hover, .tell, .chart svg, .ticks, .timeline .cols { display: none; }
+  html:has(.tell, .cols) { scroll-padding-top: 1rem; }
   .chart { height: auto; margin-top: 1.5rem; }
   .chart section { position: static; height: auto; padding-block: 1rem; margin-bottom: 4px; }
   .chart h2 { width: auto; padding: 0 0 0.6rem; font-size: 1.375rem; }

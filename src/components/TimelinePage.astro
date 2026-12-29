@@ -24,6 +24,7 @@ const asked = (era: number) => [...new Set(entries.filter((e) => e.era === era).
       t.eras.map((era, i) => (
         <section data-q={asked(i)}>
           <h2 id={`era${i + 1}`}>{era}</h2>
+          <p class="cols" aria-hidden="true">{t.columns.map((name) => <span>{name}</span>)}</p>
           <ol>
             {entries
               .filter((e) => e.era === i)
