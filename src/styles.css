@@ -215,16 +215,10 @@ html:has(.cols) { scroll-padding-top: 3.5rem; }
   .answers > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
   .answers ul { grid-column: 1 / -1; margin-top: 0.4rem; }
 }
-@media (max-width: 58em) {
-  .bar nav { order: 5; margin-left: 0; }
-  .lookup { order: 6; flex: 1 0 100%; }
-  .lang { margin-left: auto; }
-  .home .intro, .body { grid-template-columns: minmax(0, 1fr); }
-  .timeline section li { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
-  .year small { display: inline; margin-left: 0.5rem; }
-  .findings dl > div { grid-template-columns: minmax(0, 1fr); }
-  .hover, .tell, .chart svg, .ticks, .timeline .cols { display: none; }
-  html:has(.tell, .cols) { scroll-padding-top: 1rem; }
+/* Below this the names on the map would run into each other, so it becomes a list. WIDTH in lineage.ts goes with it. */
+@media (max-width: 78em) {
+  .hover, .tell, .chart svg, .ticks { display: none; }
+  html:has(.tell) { scroll-padding-top: 1rem; }
   .chart { height: auto; margin-top: 1.5rem; }
   .chart section { position: static; height: auto; padding-block: 1rem; margin-bottom: 4px; }
   .chart h2 { width: auto; padding: 0 0 0.6rem; font-size: 1.375rem; }
@@ -235,6 +229,21 @@ html:has(.cols) { scroll-padding-top: 3.5rem; }
   .traced li a:not(.near, .on) { color: inherit; }
   .chart li a:is(.near, .on) { font-weight: 400; letter-spacing: 0; }
   .chart li small { display: block; margin-left: auto; padding-left: 1rem; color: inherit; font-variant-numeric: tabular-nums; }
+}
+@media (min-width: 48em) and (max-width: 78em) {
+  .chart ul { columns: 2; column-gap: 4rem; }
+  .chart li { break-inside: avoid; }
+}
+@media (max-width: 58em) {
+  .bar nav { order: 5; margin-left: 0; }
+  .lookup { order: 6; flex: 1 0 100%; }
+  .lang { margin-left: auto; }
+  .home .intro, .body { grid-template-columns: minmax(0, 1fr); }
+  .timeline section li { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .year small { display: inline; margin-left: 0.5rem; }
+  .findings dl > div { grid-template-columns: minmax(0, 1fr); }
+  .timeline .cols { display: none; }
+  html:has(.cols) { scroll-padding-top: 1rem; }
 }
 @media (max-width: 40em) {
   .answers > li { grid-template-columns: minmax(0, 1fr); }

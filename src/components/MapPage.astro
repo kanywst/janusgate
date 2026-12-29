@@ -14,7 +14,7 @@ const { at, bands, lines, ticks, height } = lineage(entries);
 <Base lang={lang} title={`${t.map} | janusgate`} description={t.mapLead} path="map/" here="map">
   <main id="main" class="map">
     <h1>{t.map}</h1>
-    <p class="lead">{t.mapLead} {t.draftKey} <span class="hover">{t.mapHint}</span></p>
+    <p class="lead"><span class="hover">{t.mapLead}</span> {t.draftKey} <span class="hover">{t.mapHint}</span></p>
     <p class="tell" aria-live="polite"></p>
     <div class="chart" style={`--height:${height}px`}>
       <div class="ticks" aria-hidden="true">{ticks.map(({ year, x }) => <span style={`--x:${x}%`}>{year}</span>)}</div>

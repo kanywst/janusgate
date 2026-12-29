@@ -96,7 +96,8 @@ async function behaviour() {
   await page.hover('#m-pkce');
   check('the map tells what a term means', (await page.locator('.tell').textContent()).endsWith(await page.locator('#m-pkce').getAttribute('data-line')));
   check('the map follows the lines back to the first ancestor', (await page.locator('#m-oauth-1').getAttribute('class')).includes('near') && (await page.locator('.chart path.on').count()) > 3);
-  for (const lang of ['', 'ja/']) {
+  for (const [lang, width] of ['', 'ja/'].flatMap((l) => [1249, 1280, 1600].map((w) => [l, w]))) {
+    await page.setViewportSize({ width, height: 800 });
     await page.goto(`${base}${lang}map/`);
     await page.evaluate(() => document.fonts.ready);
     const clash = await page.evaluate(() => {
@@ -107,9 +108,10 @@ async function behaviour() {
         ...boxes.slice(i + 1).filter(([, o]) => r.left < o.right && o.left < r.right && r.top + 2 < o.bottom && o.top + 2 < r.bottom).map(([b]) => `${a} covers ${b}`),
       ]);
     });
-    check(`${lang}map: no two names overlap`, clash.length === 0, clash.slice(0, 4).join(', '));
+    check(`${lang}map: no two names overlap at ${width} px`, clash.length === 0, clash.slice(0, 4).join(', '));
   }
 
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.evaluate(() => [...document.querySelectorAll('.chart li a')].at(-1).focus());
   await page.evaluate(() => new Promise(requestAnimationFrame));
   check('the line about a term does not cover it', await page.evaluate(() => document.activeElement.getBoundingClientRect().top >= document.querySelector('.tell').getBoundingClientRect().bottom));

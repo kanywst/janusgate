@@ -4,8 +4,8 @@ import type { Entry } from './entries';
 export const ROW = 27;
 const HEAD = 34;
 const GAP = 14;
-/** The narrowest width the bands get on a wide screen. Wider screens only add space. */
-const WIDTH = 1040;
+/** The narrowest width the bands get before styles.css turns the map into a list. Wider screens only add space. */
+const WIDTH = 1000;
 
 const labelWidth = (name: string) => [...name].reduce((n, c) => n + (c > '\u2fff' ? 16 : 8.3), 24);
 
