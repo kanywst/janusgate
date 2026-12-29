@@ -92,7 +92,7 @@ async function behaviour() {
   await page.goto(`${base}map/#q3`);
   check('a link to a question marks its band', (await page.locator('.chart h2:target').textContent()) === 'On whose behalf?');
   await page.goto(`${base}map/`);
-  check('the map traces OpenID Connect from the start', (await page.locator('.tell').textContent()).startsWith('OpenID Connect'));
+  check('the map traces a passkey from the start', (await page.locator('.tell').textContent()).startsWith('Passkey'));
   await page.hover('#m-pkce');
   check('the map tells what a term means', (await page.locator('.tell').textContent()).endsWith(await page.locator('#m-pkce').getAttribute('data-line')));
   check('the map follows the lines back to the first ancestor', (await page.locator('#m-oauth-1').getAttribute('class')).includes('near') && (await page.locator('.chart path.on').count()) > 3);

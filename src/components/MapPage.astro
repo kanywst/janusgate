@@ -14,7 +14,7 @@ const { at, bands, lines, ticks, height } = lineage(entries);
 <Base lang={lang} title={`${t.map} | janusgate`} description={t.mapLead} path="map/" here="map">
   <main id="main" class="map">
     <h1>{t.map}</h1>
-    <p class="lead"><span class="hover">{t.mapLead}</span> {t.draftKey} <span class="hover">{t.mapHint}</span></p>
+    <p class="lead"><span class="narrow">{t.mapList}</span> <span class="hover">{t.mapLead}</span> {t.draftKey} <span class="hover">{t.mapHint}</span></p>
     <p class="tell" aria-live="polite"></p>
     <div class="chart" style={`--height:${height}px`}>
       <div class="ticks" aria-hidden="true">{ticks.map(({ year, x }) => <span style={`--x:${x}%`}>{year}</span>)}</div>
@@ -68,7 +68,7 @@ const { at, bands, lines, ticks, height } = lineage(entries);
   const chart = document.querySelector<HTMLElement>('.chart')!;
   const tell = document.querySelector<HTMLElement>('.tell')!;
   const paths = [...chart.querySelectorAll('path')];
-  const start = document.getElementById('m-openid-connect') as HTMLAnchorElement;
+  const start = document.getElementById('m-passkey') as HTMLAnchorElement;
 
   // Follows the lines back to the very first ancestor, and one step forward.
   function show(a: HTMLAnchorElement) {
@@ -86,7 +86,9 @@ const { at, bands, lines, ticks, height } = lineage(entries);
     a.classList.add('on');
     const name = document.createElement('strong');
     name.textContent = a.textContent!.replace(/\s+/g, ' ').trim();
-    tell.replaceChildren(name, ` ${a.dataset.year} `, a.dataset.line!);
+    const year = document.createElement('small');
+    year.textContent = a.dataset.year!;
+    tell.replaceChildren(name, ' ', year, ' ', a.dataset.line!);
   }
   const at = (e: Event) => (e.target as HTMLElement).closest<HTMLAnchorElement>('.chart li')?.querySelector('a');
   for (const type of ['pointerover', 'focusin'])
