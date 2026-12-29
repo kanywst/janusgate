@@ -11,7 +11,7 @@ one_line:
 why:
   en: "An internet provider ran modem pools in many cities, and each box had its own list of customers. A new customer had to be typed into all of them. RADIUS kept one list and let every box ask it."
   ja: "インターネットプロバイダーは各地にダイヤルアップ用のモデム設備を置き、機器ごとに顧客の一覧を持っていた。新しい顧客は、そのすべてに打ち込む必要がある。RADIUS は一覧を1つにまとめ、どの機器からも尋ねられるようにした。"
-builds_on: [password]
+builds_on: [password, chap]
 still_used:
   en: "Office Wi-Fi, VPNs, internet providers."
   ja: "職場の Wi-Fi、VPN、インターネットプロバイダー。"

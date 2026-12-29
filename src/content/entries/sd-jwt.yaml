@@ -13,8 +13,8 @@ why:
   ja: "[[jwt]] は全部見せるか、まったく見せないかしかない。1行でも抜くと署名が合わなくなる。ログインサーバーがサイトごとに作り直すならそれで済んだが、1つを手元に置いてあちこちで見せる使い方には合わない。SD-JWT では、発行者は隠せる項目を、元の値が分からない文字列 (ソルト付きハッシュ) に置き換えて署名する。持ち主は見せたい項目だけ本当の値を渡し、受け取った側は両者が合うかを確かめる。"
 builds_on: [jwt, openid-connect]
 still_used:
-  en: "Digital wallets, including the European Union's wallet framework, through a format called SD-JWT VC."
-  ja: "EU のウォレットの枠組みなどのデジタルウォレット。SD-JWT VC という形式で使われる。"
+  en: "Digital wallets, including the European Union's [[eidas|wallet framework]], through a format called SD-JWT VC."
+  ja: "EU の[[eidas|ウォレットの枠組み]]などのデジタルウォレット。SD-JWT VC という形式で使われる。"
 also:
   question: 1
   note:

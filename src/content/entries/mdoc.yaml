@@ -12,8 +12,8 @@ why:
   ja: "プラスチックの免許証は、印刷された内容が見た人に全部伝わる。スマートフォンに入れた写真では、何の証明にもならない。この ISO 規格は、スマートフォンと読み取り機のやり取り、発行元の確認、改ざんされていないことの確認を定めた。読み取る側は発行した役所と無関係でもよく、何を見せるかは持ち主が決める。"
 builds_on: [x509]
 still_used:
-  en: "Mobile driving licences in parts of North America, and the European Union's wallet framework."
-  ja: "北米の一部のモバイル運転免許証と、EU のウォレットの枠組み。"
+  en: "Mobile driving licences in parts of North America, and the European Union's [[eidas|wallet framework]]."
+  ja: "北米の一部のモバイル運転免許証と、EU の[[eidas|ウォレットの枠組み]]。"
 also:
   question: 2
   note:

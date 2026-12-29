@@ -13,8 +13,8 @@ why:
   ja: "[[verifiable-credentials]] の形式が決めるのは身分証の中身で、スマートフォンに入れる方法ではない。共通の方法がなければ、発行元はウォレットごとに別の取り決めが要る。この仕様は [[oauth-2]] を使い回す。発行元でログインするか、QR コードを読み取ると、ウォレットが身分証を取りに行く許可を得る。発行元は、ウォレットが持つ鍵に身分証を結び付けることもできる。"
 builds_on: [oauth-2, verifiable-credentials, mdoc]
 still_used:
-  en: "The European Union's wallet framework, for adding a card to a wallet."
-  ja: "EU のウォレットの枠組み。ウォレットに身分証を追加するときに使う。"
+  en: "The European Union's [[eidas|wallet framework]], for adding a card to a wallet."
+  ja: "EU の[[eidas|ウォレットの枠組み]]。ウォレットに身分証を追加するときに使う。"
 also:
   question: 3
   note:

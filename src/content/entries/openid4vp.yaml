@@ -13,8 +13,8 @@ why:
   ja: "ウォレットに [[verifiable-credentials]] があっても、求め方がサイトごとに違えば使いにくい。この仕様は [[oauth-2]] のメッセージを別の役割で使う。サイトが欲しい項目を示し、ウォレットが直接答える。ウォレットが別の端末にあれば、QR コードを読み取る。[[mdoc]] や [[sd-jwt]] など、複数の形式に同じ方法で使える。"
 builds_on: [oauth-2, verifiable-credentials, mdoc]
 still_used:
-  en: "Chrome's way for websites to ask a phone wallet for an ID, and the European Union's wallet framework."
-  ja: "ウェブサイトがスマートフォンのウォレットに身分証を求める Chrome の機能と、EU のウォレットの枠組み。"
+  en: "The [[digital-credentials-api]], which lets websites ask a phone wallet for an ID, and the European Union's [[eidas|wallet framework]]."
+  ja: "ウェブサイトがスマートフォンのウォレットに身分証を求める [[digital-credentials-api]] と、EU の[[eidas|ウォレットの枠組み]]。"
 also:
   question: 1
   note:
