@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Lookup from './Lookup.astro';
 import { getEntries, rich, type Entry } from '../lib/entries';
 import { link, repo, ui, type Lang } from '../lib/i18n';
 
@@ -10,114 +9,101 @@ const entries = await getEntries(lang);
 const d = entry.data;
 const html = (text: string) => rich(text, lang, entries);
 const width = [...entry.name].reduce((n, c) => n + (c > '\u2fff' ? 1.7 : 1), 0);
-const size = width < 14 ? 'xl' : width < 26 ? 'l' : 'm';
+const size = width < 18 ? 'xl' : width < 30 ? 'l' : 'm';
 const draft = d.draft && Object.entries({ ...d.draft, group: d.draft.group ?? t.noGroup }).reduce((s, [k, v]) => s.replace(`{${k}}`, v), t.draftLine);
 ---
 
 <Base lang={lang} title={`${entry.name} | janusgate`} description={d.one_line[lang]} path={`entries/${entry.id}/`} here="lookup">
-  <div class="split">
-    <Lookup lang={lang} current={entry.id} />
-    <main id="main" class={`entry q${d.question}`}>
-      <ol class="asks">
-        {
-          t.questions.map((q, i) => (
-            <li>
-              <a href={`${link(lang, 'map/')}#q${i + 1}`} aria-current={i + 1 === d.question ? 'true' : undefined}>
-                {q}
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-      <h1 class={size}>{entry.name}</h1>
-      <p class="one" set:html={html(d.one_line[lang])} />
-      <p class="facts">
-        <span>{t.inYear.replace('{year}', String(d.year)).replace('{basis}', t.basis[d.year_basis])}</span>
-        <span class:list={{ warn: d.status === 'draft' }}>{t.status[d.status]}</span>
-      </p>
-      {draft && <p class="draftline">{draft}</p>}
+  <main id="main" class={`entry q${d.question}`}>
+    <p class="asks"><a class="mark" href={`${link(lang, 'map/')}#q${d.question}`}>{t.questions[d.question - 1]}</a></p>
+    <h1 class={size}>{entry.name}</h1>
+    {entry.full && <p class="full" lang="en">{entry.full}</p>}
+    <p class="one" set:html={html(d.one_line[lang])} />
+    <p class="facts">
+      <span>{t.inYear.replace('{year}', String(d.year)).replace('{basis}', t.basis[d.year_basis])}</span>
+      <span class:list={{ warn: d.status === 'draft' }}>{t.status[d.status]}</span>
+    </p>
+    {draft && <p class="draftline">{draft}</p>}
 
-      <div class="body">
-        <div>
-          <section>
-            <h2>{t.why}</h2>
-            <p set:html={html(d.why[lang])} />
-          </section>
-          <section>
-            <h2>{t.still}</h2>
-            <p set:html={html(d.still_used[lang])} />
-            <p class="small">{t.stillNote}</p>
-          </section>
-          {
-            d.also && (
-              <section>
-                <h2>{t.also.replace('{q}', t.questions[d.also.question - 1])}</h2>
-                <p set:html={html(d.also.note[lang])} />
-              </section>
-            )
-          }
-          {
-            d.origin && (
-              <section>
-                <h2>{t.origin}</h2>
-                <p set:html={html(d.origin[lang])} />
-              </section>
-            )
-          }
-        </div>
-        <div class="around">
-          {
-            ([['before', entry.before, t.firstOfKind], ['after', entry.after, t.lastOfKind]] as const).map(([key, list, empty]) => (
-              <section class={key}>
-                <h2>{t[key]}</h2>
-                {list.length === 0 && <p class="small">{empty}</p>}
-                <ul>
-                  {list.map(({ entry: e, relation }) => (
-                    <li>
-                      <a href={link(lang, `entries/${e.id}/`)}>{e.name}</a>{' '}
-                      <small>
-                        {e.data.year}
-                        {t.relation[relation] && `${lang === 'ja' ? '、' : ', '}${t.relation[relation]}`}
-                      </small>
-                      {e.data.question !== d.question && <small class={`other q${e.data.question}`}>{t.questions[e.data.question - 1]}</small>}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))
-          }
-          <section class="beside">
-            <h2>{t.beside}</h2>
-            <ul>
-              {
-                entry.beside.map((e) => (
-                  <li>
-                    <a href={link(lang, `entries/${e.id}/`)}>{e.name}</a>{' '}
-                    <small>{e.data.year}</small>
-                  </li>
-                ))
-              }
-            </ul>
-          </section>
-        </div>
-      </div>
-
-      <section class="proof">
+    <div class="body">
+      <div>
+        <section>
+          <h2>{t.why}</h2>
+          <p set:html={html(d.why[lang])} />
+        </section>
+        <section>
+          <h2>{t.still}</h2>
+          <p set:html={html(d.still_used[lang])} />
+          <p class="small">{t.stillNote}</p>
+        </section>
         {
-          d.unverified && (
-            <div class="unverified">
-              <h2>{t.unverified}</h2>
-              <p set:html={html(d.unverified[lang])} />
-            </div>
+          d.also && (
+            <section>
+              <h2>{t.also.replace('{q}', t.questions[d.also.question - 1])}</h2>
+              <p set:html={html(d.also.note[lang])} />
+            </section>
           )
         }
-        <h2>{t.sources}</h2>
-        <ul class="sources">
-          {d.sources.map((s) => <li><a href={s.url} lang="en">{s.title}</a></li>)}
-        </ul>
-        {entry.aliases.length > 0 && <p class="small">{t.aliases}{lang === 'ja' ? '：' : ': '}{entry.aliases.join(lang === 'ja' ? '、' : ', ')}</p>}
-        <p class="small"><a href={`${repo}/blob/main/src/content/entries/${entry.id}.yaml`}>{t.fix}</a></p>
-      </section>
-    </main>
-  </div>
+        {
+          d.origin && (
+            <section>
+              <h2>{t.origin}</h2>
+              <p set:html={html(d.origin[lang])} />
+            </section>
+          )
+        }
+        {
+          d.unverified && (
+            <section class="unverified">
+              <h2>{t.unverified}</h2>
+              <p set:html={html(d.unverified[lang])} />
+            </section>
+          )
+        }
+        <section class="beside">
+          <h2>{t.beside}</h2>
+          <ul>
+            {
+              entry.beside.map((e) => (
+                <li>
+                  <a href={link(lang, `entries/${e.id}/`)}>{e.name}</a>{' '}
+                  <small>{e.data.year}</small>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section class="proof">
+          <h2>{t.sources}</h2>
+          <ul class="sources">
+            {d.sources.map((s) => <li><a href={s.url} lang="en">{s.title}</a></li>)}
+          </ul>
+          {entry.aliases.length > 0 && <p class="small">{t.aliases}{lang === 'ja' ? '：' : ': '}{entry.aliases.join(lang === 'ja' ? '、' : ', ')}</p>}
+          <p class="small"><a href={`${repo}/blob/main/src/content/entries/${entry.id}.yaml`}>{t.fix}</a></p>
+        </section>
+      </div>
+      <div class="lineage">
+        {
+          ([['before', entry.before, t.firstOfKind], ['after', entry.after, t.lastOfKind]] as const).map(([key, list, empty]) => (
+            <section class={key}>
+              <h2>{t[key]}</h2>
+              {list.length === 0 && <p class="small">{empty}</p>}
+              <ul>
+                {list.map(({ entry: e, relation }) => (
+                  <li class={`q${e.data.question}`}>
+                    <a href={link(lang, `entries/${e.id}/`)}>{e.name}</a>{' '}
+                    <small>
+                      {e.data.year}
+                      {t.relation[relation] && `${lang === 'ja' ? '、' : ', '}${t.relation[relation]}`}
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+        <p class="self" aria-hidden="true"><span class="mark">{entry.name}</span> <small>{d.year}</small></p>
+      </div>
+    </div>
+  </main>
 </Base>

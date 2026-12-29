@@ -1,7 +1,8 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
-import latin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import latin from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import '../styles.css';
+import Lookup from '../components/Lookup.astro';
 import { link, repo, ui, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -69,6 +70,7 @@ const nav = [
     <a class="skip" href="#main">{t.skip}</a>
     <header class="bar">
       <a class="logo" href={link(lang)}><img src={link('en', 'favicon.svg')} alt="" width="40" height="40" />janusgate</a>
+      <Lookup lang={lang} />
       <nav aria-label={t.nav}>
         {nav.map(([key, to]) => <a href={link(lang, to)} aria-current={here === key ? 'page' : undefined}>{t[key]}</a>)}
       </nav>

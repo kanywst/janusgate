@@ -6,11 +6,11 @@ Look up identity and authorization: what a term means, what forced it into exist
 
 The site is in English and Japanese, and has three views of the same data:
 
-- **Glossary**: search by name or abbreviation (OIDC, IdP, PDP, mTLS) and read one page per term.
+- **Terms**: search by name or abbreviation (OIDC, IdP, PDP, mTLS) and read one page per term.
 - **Timeline**: problems and answers in order of year.
-- **Map**: every term in one of five columns.
+- **Map**: every term in one of five bands, with lines to what it came from.
 
-The five columns are the questions a system has to answer when someone asks for something:
+The five bands are the questions a system has to answer when someone asks for something:
 
 | Number | Question |
 | --- | --- |
@@ -26,8 +26,8 @@ Each entry is one file in `src/content/entries`. The file name is its id and its
 
 ```yaml
 name: "PKCE"
-name_ja: "PKCE" # optional, when the Japanese name differs
-aliases: ["Proof Key for Code Exchange", "RFC 7636"]
+full: "Proof Key for Code Exchange" # optional, for an abbreviation
+aliases: ["code_verifier", "RFC 7636"]
 year: 2015
 year_basis: standardized
 question: 2
@@ -59,8 +59,8 @@ draft:
 also:
   question: 4
   note:
-    en: "Why it is not in that column."
-    ja: "その列に入れなかった理由。"
+    en: "Why it is not under that question."
+    ja: "その問いに入れなかった理由。"
 origin:
   en: "Which vendor coined the term."
   ja: "どの企業が作った言葉か。"
@@ -71,10 +71,12 @@ unverified:
 
 | Field | Rule |
 | --- | --- |
+| `name_ja` | Optional, when the Japanese name differs. Use what engineers in Japan say, often the English abbreviation (`ReBAC`), and put translations in `aliases` |
+| `full` | Optional: the words behind an abbreviation, shown under the title |
 | `year` | From 1960 to 2029, because the pages have one section per decade |
 | `year_basis` | What happened in that year: `standardized`, `shipped`, `published` or `first-draft` |
 | `question` | One number from 1 to 5, never two |
-| `also` | For a term that could have gone in a second column: that column's number and a note saying why it did not |
+| `also` | For a term that could have gone under a second question: that number and a note saying why it did not |
 | `status` | `standard`, `draft`, `product`, `concept` or `historical` |
 | `draft` | Required for a draft: `name`, `version` and `date`, and `group` when a working group has adopted it. An Internet-Draft must also be one of the `sources` |
 | `replaced`, `replaced_by` | Ids of entries it took over from, or that took over from it |
@@ -114,4 +116,4 @@ A push to `main` runs both and publishes to GitHub Pages. A weekly job checks th
 
 ## License
 
-The code is under the [MIT License](LICENSE). The entries are under [CC BY-SA 4.0](LICENSE-CONTENT). Neither covers the logo and the preview images; please ask before reusing them. The fonts, Archivo and BIZ UDPGothic, are under the SIL Open Font License 1.1; the site serves both licenses from [`public/licenses`](public/licenses).
+The code is under the [MIT License](LICENSE). The entries are under [CC BY-SA 4.0](LICENSE-CONTENT). Neither covers the logo and the preview images; please ask before reusing them. The fonts, Schibsted Grotesk, LINE Seed JP and Commit Mono, are under the SIL Open Font License 1.1; the site serves their licenses from [`public/licenses`](public/licenses).

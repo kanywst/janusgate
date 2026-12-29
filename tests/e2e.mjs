@@ -26,15 +26,20 @@ async function behaviour() {
   const first = { OAuth: 'oauth-2', oauth: 'oauth-2', OIDC: 'openid-connect', IdP: 'identity-provider', PDP: 'pdp-pep', PEP: 'pdp-pep', RBAC: 'rbac', ABAC: 'abac', ReBAC: 'rebac', mTLS: 'mtls', SVID: 'svid', 'rfc 8693': 'token-exchange', パスキー: 'passkey', ケルベロス: 'kerberos', ロール: 'rbac', 最小権限: 'least-privilege' };
 
   await page.goto(base);
-  check('the glossary lists everything', (await page.locator('.lookup li:visible').count()) === total);
+  check('the home page lists everything', (await page.locator('.answers ul li:visible').count()) === total);
+  check('the search list stays closed until something is typed', !(await page.locator('.results').isVisible()));
+  await page.hover('.token .q4');
+  check('pointing at a piece of the token marks its answer', (await page.locator('.home').getAttribute('data-on')) === '4');
+  await page.keyboard.press('/');
+  check('the slash key goes to the search', await page.evaluate(() => document.activeElement.id === 'q'));
   for (const [word, id] of Object.entries(first)) {
     const got = await found(word);
     check(`"${word}" finds ${id} first`, got[0] === id, got.slice(0, 4).join());
   }
   // Other entries may match these too, so only the presence is checked.
-  const among = { TOTP: 'one-time-password', BeyondCorp: 'zero-trust', "company's": 'id-jag', '1人ずつではなく': 'id-jag',  MFA: 'assurance-levels', SSO: 'saml', 'token-exchange': 'token-exchange', 'refresh-token': 'refresh-token', 'zero trust': 'zero-trust', 'zero-trust': 'zero-trust', 'least-privilege': 'least-privilege', 'single sign on': 'saml', 'OAuth2.0': 'oauth-2', OAuth1: 'oauth-1', ouath: 'oauth-2', oath: 'oauth-2', kerberous: 'kerberos', passwords: 'password', 'what is oauth': 'oauth-2', OAuthとは: 'oauth-2', 'JWT token': 'jwt', 'sso login': 'saml', 'トークン 交換': 'token-exchange', ぱすきー: 'passkey', 'API key': 'bearer-token', 'ＯＡｕｔｈ': 'oauth-2' };
+  const among = { TOTP: 'one-time-password', BeyondCorp: 'zero-trust', "company's": 'id-jag', '1人ずつではなく': 'id-jag',  MFA: 'multi-factor-authentication', SSO: 'single-sign-on', 'token-exchange': 'token-exchange', 'refresh-token': 'refresh-token', 'zero trust': 'zero-trust', 'zero-trust': 'zero-trust', 'least-privilege': 'least-privilege', 'single sign on': 'single-sign-on', 'OAuth2.0': 'oauth-2', OAuth1: 'oauth-1', ouath: 'oauth-2', oath: 'oauth-2', kerberous: 'kerberos', passwords: 'password', 'what is oauth': 'oauth-2', OAuthとは: 'oauth-2', 'JWT token': 'jwt', 'sso login': 'single-sign-on', 'トークン 交換': 'token-exchange', ぱすきー: 'passkey', 'API key': 'api-key', 'ＯＡｕｔｈ': 'oauth-2' };
   for (const [word, id] of Object.entries(among)) check(`"${word}" finds ${id}`, (await found(word)).includes(id));
-  check('a short abbreviation does not match inside words', (await found('mac')).length < 4);
+  check('a short abbreviation does not match inside words', (await found('mac')).every((id) => ['mandatory-access-control', 'macaroons', 'ngac', 'oauth-2', 'service-account'].includes(id)));
   check('a word that matches nothing says so', (await found('zzzz')).length === 0 && (await page.locator('.none').isVisible()));
 
   check('"entra" does not match "central"', !(await found('entra')).includes('radius'));
@@ -43,7 +48,7 @@ async function behaviour() {
   await page.keyboard.press('Enter');
   await page.waitForURL(/entries\/oauth-2\//);
   check('Enter opens the first result', (await page.locator('h1').textContent()) === 'OAuth 2.0');
-  check('the page marks its question', (await page.locator('.asks [aria-current]').textContent()).trim() === 'On whose behalf?');
+  check('the page marks its question', (await page.locator('.asks').textContent()).trim() === 'On whose behalf?');
   check('before and after are on the first screen', await page.locator('.before a').first().evaluate((a) => a.getBoundingClientRect().bottom < innerHeight));
   await page.click('.before a[href*="/oauth-1/"]');
   await page.waitForURL(/entries\/oauth-1\//);
@@ -59,14 +64,18 @@ async function behaviour() {
   await page.waitForURL(/entries\/kerberos\//);
   await page.goBack();
   const typed = await page.inputValue('#q');
+  if (typed) await page.focus('#q');
   const left = await page.locator('.lookup li:visible').count();
-  check('after the back button the list agrees with the search box', typed ? left < total : left === total, `"${typed}" ${left}`);
+  check('after the back button the list agrees with the search box', typed ? left > 0 && left < total : left === 0, `"${typed}" ${left}`);
 
   await page.goto(base);
-  await page.focus('#q');
+  await page.fill('#q', 'oauth');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
-  check('arrow keys move through the list', await page.evaluate(() => document.activeElement === document.querySelectorAll('.lookup li a')[1]));
+  await page.keyboard.press('ArrowDown');
+  check('arrow keys move through the list', await page.evaluate(() => document.activeElement === document.querySelectorAll('.lookup li:not([hidden]) a')[2]));
+  await page.keyboard.press('Escape');
+  check('Escape closes the search list', !(await page.locator('.results').isVisible()) && (await page.evaluate(() => document.activeElement.id === 'q')));
 
   await page.goto(`${base}timeline/`);
   check('the timeline shows everything', (await page.locator('.timeline section li:visible').count()) === total);
@@ -81,19 +90,29 @@ async function behaviour() {
   check('the filter hides decades with nothing in them', (await page.locator('.timeline section:visible').count()) === (await page.locator('.timeline section:visible:has(li:visible)').count()) && (await page.locator('.jump a:visible').count()) === (await page.locator('.timeline section:visible').count()));
 
   await page.goto(`${base}map/#q3`);
-  check('a link to a question marks its column', (await page.locator('.grid h2:target').textContent()) === 'On whose behalf?');
+  check('a link to a question marks its band', (await page.locator('.chart h2:target').textContent()) === 'On whose behalf?');
   await page.goto(`${base}map/`);
-  await page.hover('#m-oauth-2');
-  check('the map tells what a term means', (await page.locator('.tell').textContent()).endsWith(await page.locator('#m-oauth-2').getAttribute('data-line')));
-  check('the map marks what it connects to', (await page.locator('#m-oauth-1').getAttribute('class')).includes('near') && (await page.locator('.near').count()) > 3);
+  check('the map traces OpenID Connect from the start', (await page.locator('.tell').textContent()).startsWith('OpenID Connect'));
+  await page.hover('#m-pkce');
+  check('the map tells what a term means', (await page.locator('.tell').textContent()).endsWith(await page.locator('#m-pkce').getAttribute('data-line')));
+  check('the map follows the lines back to the first ancestor', (await page.locator('#m-oauth-1').getAttribute('class')).includes('near') && (await page.locator('.chart path.on').count()) > 3);
+  for (const lang of ['', 'ja/']) {
+    await page.goto(`${base}${lang}map/`);
+    await page.evaluate(() => document.fonts.ready);
+    const clash = await page.evaluate(() => {
+      const boxes = [...document.querySelectorAll('.chart li')].map((li) => [li.querySelector('a').id, li.getBoundingClientRect()]);
+      const edge = document.documentElement.clientWidth;
+      return boxes.flatMap(([a, r], i) => [
+        ...(r.left < 150 || r.right > edge ? [`${a} leaves the chart`] : []),
+        ...boxes.slice(i + 1).filter(([, o]) => r.left < o.right && o.left < r.right && r.top + 2 < o.bottom && o.top + 2 < r.bottom).map(([b]) => `${a} covers ${b}`),
+      ]);
+    });
+    check(`${lang}map: no two names overlap`, clash.length === 0, clash.slice(0, 4).join(', '));
+  }
 
-  await page.hover('h1');
-  const strip = await page.evaluate(() => {
-    const low = [...document.querySelectorAll('.cell a')].at(-1);
-    low.focus();
-    return low.getBoundingClientRect().bottom <= document.querySelector('.tell').getBoundingClientRect().top;
-  });
-  check('the map bar does not cover the focused term', strip);
+  await page.evaluate(() => [...document.querySelectorAll('.chart li a')].at(-1).focus());
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  check('the line about a term does not cover it', await page.evaluate(() => document.activeElement.getBoundingClientRect().top >= document.querySelector('.tell').getBoundingClientRect().bottom));
 
   await page.click('#theme');
   await page.reload();
@@ -158,7 +177,7 @@ try {
     for (const lang of ['en', 'ja']) {
       const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' });
       await page.goto(base + (lang === 'ja' ? 'ja/' : ''));
-      await page.addStyleTag({ content: '.lookup,.bar,.foot,.janus p,.five p{display:none!important}.split{display:block!important}.stage{min-height:0!important;height:630px}.intro{padding-top:1.1rem}.five li{min-height:0!important;padding-block:0!important}.intro h1{font-size:3.4rem;font-weight:800;font-stretch:114%}.intro p{font-size:1.45rem}.janus{position:absolute;right:70px;bottom:28px;padding:0}.janus img{width:auto;height:574px}' });
+      await page.addStyleTag({ content: '.bar,.foot,.answers,.janus p{display:none!important}body{overflow:hidden}.home .intro{display:block;padding:44px 0 26px}.intro h1{font-size:92px;font-weight:700}.intro p{max-width:none;margin-top:10px;font-size:33px}main{padding:0 56px}.token{font-size:31px;line-height:1.5}.token .mark{animation:none!important}.janus{position:absolute;right:56px;top:36px;padding:0;border:0}.janus img{width:auto;height:190px}' });
       await page.evaluate(() => {
         // The page title is "janusgate: what the site is for".
         const [name, line] = document.title.split(': ');

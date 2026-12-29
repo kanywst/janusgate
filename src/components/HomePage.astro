@@ -1,44 +1,57 @@
 ---
+import '@fontsource/commit-mono/400.css';
 import Base from '../layouts/Base.astro';
-import Lookup from './Lookup.astro';
 import { getEntries } from '../lib/entries';
 import { link, ui, type Lang } from '../lib/i18n';
+import { claims, token } from '../lib/token';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const entries = await getEntries(lang);
-const answers = t.questions.map((q, i) => {
-  const [text, id] = t.answers[i];
-  const entry = entries.find((e) => e.id === id);
-  if (!entry || entry.data.question !== i + 1) throw new Error(`The home page example uses "${id}" for question ${i + 1}.`);
-  return { q, text, entry };
-});
+const entries = [...(await getEntries(lang))].sort((a, b) => a.name.localeCompare(b.name, lang));
 ---
 
 <Base lang={lang} title={`janusgate: ${t.tagline}`} description={t.description} path="" here="lookup">
-  <main class="split home">
-    <Lookup lang={lang} />
-    <div class="stage" id="main" tabindex="-1">
-      <div class="intro">
-        <h1>{t.storyTitle}</h1>
+  <main id="main" class="home">
+    <div class="intro">
+      <h1>{t.storyTitle}</h1>
+      <div>
         <p>{t.story}</p>
+        <ul class="asks">{t.questions.map((q, i) => <li><a class={`mark q${i + 1}`} href={`#q${i + 1}`} data-q={i + 1}>{q}</a></li>)}</ul>
       </div>
-      <ol class="five">
-        {
-          answers.map(({ q, text, entry }, i) => (
-            <li class={`q${i + 1}`}>
-              <h2><a href={`${link(lang, 'map/')}#q${i + 1}`}>{q}</a></h2>
-              <p>
-                {text} <a href={link(lang, `entries/${entry.id}/`)}>{entry.name}</a>
-              </p>
-            </li>
-          ))
-        }
-      </ol>
-      <div class="janus">
-        <img src={link('en', 'logo.svg')} alt="" width="131" height="160" />
-        <p>{t.janus}</p>
-      </div>
+    </div>
+    <p class="token" aria-hidden="true">{token.map(([q, text]) => (q ? <a class={`mark q${q}`} href={`#q${q}`} data-q={q} tabindex="-1">{text}</a> : text))}</p>
+    <ol class="answers">
+      {
+        t.questions.map((q, i) => (
+          <li id={`q${i + 1}`} class={`q${i + 1}`} data-q={i + 1}>
+            <p class="claims" aria-hidden="true">{claims[i].map((c) => <code class="mark">{c}</code>)}</p>
+            <div>
+              <h2>{q}</h2>
+              <p>{t.answers[i]}</p>
+            </div>
+            <ul>
+              {entries.filter((e) => e.data.question === i + 1).map((e) => <li><a href={link(lang, `entries/${e.id}/`)}>{e.name}</a></li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="janus">
+      <img src={link('en', 'logo.svg')} alt="" width="98" height="120" />
+      <p>{t.janus}</p>
     </div>
   </main>
 </Base>
+
+<script>
+  // Pointing at a piece of the token marks its answer, and the other way round.
+  const home = document.querySelector<HTMLElement>('.home')!;
+  const show = (e: Event) => {
+    const q = (e.target as HTMLElement).closest<HTMLElement>('[data-q]')?.dataset.q;
+    if (q) home.dataset.on = q;
+    else delete home.dataset.on;
+  };
+  home.addEventListener('pointerover', show);
+  home.addEventListener('focusin', show);
+  home.addEventListener('pointerleave', () => delete home.dataset.on);
+</script>

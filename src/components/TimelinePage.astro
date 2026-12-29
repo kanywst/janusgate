@@ -38,7 +38,7 @@ const asked = (era: number) => [...new Set(entries.filter((e) => e.era === era).
                   </div>
                   <div class="answer">
                     <h3>
-                      <a href={link(lang, `entries/${e.id}/`)}>{e.name}</a>
+                      <a class="mark" href={link(lang, `entries/${e.id}/`)}>{e.name}</a>
                     </h3>
                     <p>{e.data.one_line[lang]}</p>
                     <p class="tags">

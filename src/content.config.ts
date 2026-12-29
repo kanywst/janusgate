@@ -23,6 +23,8 @@ const entries = defineCollection({
     .strictObject({
       name: text,
       name_ja: text.optional(),
+      // The words behind an abbreviation. Shown under the title.
+      full: text.optional(),
       aliases: z.array(text).default([]),
       // The pages have a section per decade. Add one to eras in src/lib/i18n.ts before widening this.
       year: z.number().int().min(1960).max(2029),
@@ -40,7 +42,7 @@ const entries = defineCollection({
       replaced_by: z.array(id).default([]),
       builds_on: z.array(id).default([]),
       still_used: both,
-      // Set when the entry could have gone in a second column. The note says why it did not.
+      // Set when the entry could have gone under a second question. The note says why it did not.
       also: z.strictObject({ question, note: both }).optional(),
       // Who coined or publishes it, when that is not obvious.
       origin: both.optional(),

@@ -2,52 +2,47 @@
 import Base from '../layouts/Base.astro';
 import { getEntries, rich } from '../lib/entries';
 import { link, ui, type Lang } from '../lib/i18n';
+import { lineage } from '../lib/lineage';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const entries = await getEntries(lang);
 const findings = entries.filter((e) => e.data.also);
+const { at, bands, lines, ticks, height } = lineage(entries);
 ---
 
 <Base lang={lang} title={`${t.map} | janusgate`} description={t.mapLead} path="map/" here="map">
   <main id="main" class="map">
     <h1>{t.map}</h1>
     <p class="lead">{t.mapLead} {t.draftKey} <span class="hover">{t.mapHint}</span></p>
-    <div class="grid">
+    <p class="tell" aria-live="polite"></p>
+    <div class="chart" style={`--height:${height}px`}>
+      <div class="ticks" aria-hidden="true">{ticks.map(({ year, x }) => <span style={`--x:${x}%`}>{year}</span>)}</div>
+      <svg viewBox={`0 0 1000 ${height}`} preserveAspectRatio="none" aria-hidden="true">
+        {lines.map(({ old, now, d }) => <path d={d} data-old={old.id} data-now={now.id} vector-effect="non-scaling-stroke" />)}
+      </svg>
       {
-        t.questions.map((q, i) => (
-          <section class={`q${i + 1}`} style={`--col:${i + 2}`}>
-            <h2 id={`q${i + 1}`}>{q}</h2>
-            {t.eras.map((era, j) => {
-              const here = entries.filter((e) => e.data.question === i + 1 && e.era === j);
-              return (
-                <div class:list={['cell', { empty: here.length === 0 }]} style={`--row:${j + 2}`}>
-                  <h3>{era}</h3>
-                  <ul>
-                    {here.map((e) => (
-                      <li>
-                        <a
-                          href={link(lang, `entries/${e.id}/`)}
-                          id={`m-${e.id}`}
-                          class:list={{ draft: e.data.status === 'draft' }}
-                          data-near={[...e.before, ...e.after].map((r) => r.entry.id).join(' ')}
-                          data-line={e.data.one_line[lang]}
-                        >
-                          {e.name}
-                          {e.data.status === 'draft' && <span class="hidden">{t.draftMark}</span>}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+        bands.map(({ question, top, height, entries }) => (
+          <section class={`q${question}`} style={`--top:${top}px;--band:${height}px`}>
+            <h2 id={`q${question}`}>{t.questions[question - 1]}</h2>
+            <ul>
+              {entries.map((e) => {
+                const { x, row, left } = at.get(e)!;
+                return (
+                  <li class:list={{ left }} style={`--x:${x}%;--row:${row}`}>
+                    <a href={link(lang, `entries/${e.id}/`)} id={`m-${e.id}`} class:list={{ draft: e.data.status === 'draft' }} data-year={e.data.year} data-line={e.data.one_line[lang]}>
+                      {e.name}
+                      {e.data.status === 'draft' && <span class="hidden">{t.draftMark}</span>}
+                    </a>
+                    <small>{e.data.year}</small>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         ))
       }
-      {t.eras.map((era, j) => <p class="era" style={`--row:${j + 2}`} aria-hidden="true">{era}</p>)}
     </div>
-    <p class="tell" aria-live="polite" />
 
     <section class="findings">
       <h2>{t.findings}</h2>
@@ -57,7 +52,7 @@ const findings = entries.filter((e) => e.data.also);
           findings.map((e) => (
             <div class={`q${e.data.question}`}>
               <dt>
-                <a href={link(lang, `entries/${e.id}/`)}>{e.name}</a>
+                <a class="mark" href={link(lang, `entries/${e.id}/`)}>{e.name}</a>
                 <small>{t.placed.replace('{a}', t.questions[e.data.question - 1]).replace('{b}', t.questions[e.data.also!.question - 1])}</small>
               </dt>
               <dd set:html={rich(e.data.also!.note[lang], lang, entries)} />
@@ -70,22 +65,36 @@ const findings = entries.filter((e) => e.data.also);
 </Base>
 
 <script>
-  const grid = document.querySelector<HTMLElement>('.grid')!;
+  const chart = document.querySelector<HTMLElement>('.chart')!;
   const tell = document.querySelector<HTMLElement>('.tell')!;
-  const show = (a: HTMLAnchorElement | null) => {
-    for (const on of grid.querySelectorAll('.on, .near')) on.classList.remove('on', 'near');
-    grid.classList.toggle('pointing', Boolean(a));
-    tell.replaceChildren();
-    if (!a) return;
+  const paths = [...chart.querySelectorAll('path')];
+  const start = document.getElementById('m-openid-connect') as HTMLAnchorElement;
+
+  // Follows the lines back to the very first ancestor, and one step forward.
+  function show(a: HTMLAnchorElement) {
+    for (const on of chart.querySelectorAll('.on, .near')) on.classList.remove('on', 'near');
+    const id = a.id.slice(2);
+    const back = new Set([id]);
+    for (const known of back) for (const p of paths) if (p.dataset.now === known) back.add(p.dataset.old!);
+    for (const p of paths) {
+      const led = p.dataset.old === id;
+      const on = led || (back.has(p.dataset.now!) && back.has(p.dataset.old!));
+      p.classList.toggle('on', on);
+      p.classList.toggle('led', led);
+      if (on) for (const end of [p.dataset.old, p.dataset.now]) document.getElementById(`m-${end}`)!.classList.add('near');
+    }
     a.classList.add('on');
-    for (const id of a.dataset.near!.split(' ').filter(Boolean)) document.getElementById(`m-${id}`)!.classList.add('near');
     const name = document.createElement('strong');
     name.textContent = a.textContent!.replace(/\s+/g, ' ').trim();
-    tell.append(name, ` ${a.dataset.line}`);
-  };
-  const at = (e: Event) => (e.target as HTMLElement).closest<HTMLAnchorElement>('.cell a');
-  grid.addEventListener('pointerover', (e) => at(e) && show(at(e)));
-  grid.addEventListener('focusin', (e) => show(at(e)));
-  grid.addEventListener('pointerleave', () => show(null));
-  grid.addEventListener('focusout', () => show(null));
+    tell.replaceChildren(name, ` ${a.dataset.year} `, a.dataset.line!);
+  }
+  const at = (e: Event) => (e.target as HTMLElement).closest<HTMLAnchorElement>('.chart li')?.querySelector('a');
+  for (const type of ['pointerover', 'focusin'])
+    chart.addEventListener(type, (e) => {
+      const a = at(e);
+      if (a) show(a);
+    });
+  // One term is traced from the start, so that the lines explain themselves.
+  chart.classList.add('traced');
+  show(start);
 </script>

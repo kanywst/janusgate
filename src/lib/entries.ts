@@ -8,6 +8,8 @@ type Relation = 'replaced' | 'replacedBy' | 'base' | 'next';
 export interface Entry {
   id: string;
   name: string;
+  /** What the abbreviation stands for, unless the name already says it. */
+  full?: string;
   data: Data;
   /** Names and abbreviations in both languages, folded and separated by "|". */
   keys: string;
@@ -24,20 +26,24 @@ const eraOf = (year: number) => (year < 1990 ? 0 : year < 2000 ? 1 : year < 2010
 const japanese = /[\u3040-\u30ff\u3400-\u9fff]/;
 
 async function build(lang: Lang): Promise<Entry[]> {
-  const all = (await getCollection('entries')).map(
-    ({ id, data }): Entry => ({
+  const all = (await getCollection('entries')).map(({ id, data }): Entry => {
+    const name = (lang === 'ja' && data.name_ja) || data.name;
+    const full = data.full && !fold(name).includes(fold(data.full)) ? data.full : undefined;
+    const shown = [name, full ?? ''].map(fold);
+    return {
       id,
-      name: (lang === 'ja' && data.name_ja) || data.name,
+      name,
+      full,
       data,
-      keys: [data.name, data.name_ja ?? '', id.replaceAll('-', ' '), ...data.aliases].filter(Boolean).map(fold).join('|'),
+      keys: [data.name, data.name_ja ?? '', data.full ?? '', id.replaceAll('-', ' '), ...data.aliases].filter(Boolean).map(fold).join('|'),
       text: fold(`${data.one_line.en} ${data.one_line.ja}`),
-      aliases: data.aliases.filter((a) => lang === 'ja' || !japanese.test(a)),
+      aliases: [data.name, ...data.aliases].filter((a) => !shown.includes(fold(a)) && (lang === 'ja' || !japanese.test(a))),
       before: [],
       after: [],
       beside: [],
       era: eraOf(data.year),
-    }),
-  );
+    };
+  });
   all.sort((a, b) => a.data.year - b.data.year || a.data.name.localeCompare(b.data.name, 'en'));
   const byId = new Map(all.map((e) => [e.id, e]));
   const get = (from: string, id: string) => {

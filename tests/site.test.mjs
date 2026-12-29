@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createPublicKey, verify } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parse } from 'yaml';
@@ -33,8 +34,11 @@ for (const [lang, at] of Object.entries(langs)) {
     }
     const count = (page, pattern) => [...read(at + page).matchAll(pattern)].map((m) => m[1]).sort();
     const ids = entries.map((e) => e.id).sort();
-    assert.deepEqual(count('index.html', /<li data-keys="[^"]*" data-text="[^"]*"[^>]*>\s*<a href="[^"]*entries\/([^"/]+)\/"/g), ids);
-    assert.deepEqual(count('timeline/index.html', /<h3[^>]*>\s*<a href="[^"]*entries\/([^"/]+)\/"/g), ids);
+    for (const page of ['index.html', 'timeline/index.html', 'map/index.html', 'entries/oauth-2/index.html'])
+      assert.deepEqual(count(page, /<li data-keys="[^"]*" data-text="[^"]*"[^>]*>\s*<a href="[^"]*entries\/([^"/]+)\/"/g), ids, `search on ${page}`);
+    const home = read(`${at}index.html`).split('class="answers"')[1].split(/<li id="q/).slice(1);
+    for (const e of entries) assert.deepEqual(home.flatMap((part, i) => (part.includes(`entries/${e.id}/"`) ? [i + 1] : [])), [e.question], `${e.id} on the home page`);
+    assert.deepEqual(count('timeline/index.html', /<h3[^>]*>\s*<a [^>]*href="[^"]*entries\/([^"/]+)\/"/g), ids);
     assert.deepEqual(count('map/index.html', /id="m-([^"]+)"/g), ids);
   });
 
@@ -43,7 +47,7 @@ for (const [lang, at] of Object.entries(langs)) {
       const html = read(`${at}entries/${e.id}/index.html`);
       assert.ok(visible(html).includes(visible(escape(e.one_line[lang]))), `${e.id}: one_line`);
       for (const s of e.sources) assert.ok(html.includes(`href="${s.url.replaceAll('&', '&amp;')}"`), `${e.id}: ${s.url}`);
-      for (const part of ['before', 'after', 'beside']) assert.ok(html.includes(`class="${part}"`), `${e.id}: ${part}`);
+      for (const part of ['before', 'after', 'self', 'beside']) assert.ok(html.includes(`class="${part}"`), `${e.id}: ${part}`);
       const text = visible(html);
       for (const field of [e.why, e.still_used, e.also?.note, e.origin, e.unverified]) if (field) assert.ok(text.includes(shown(field[lang], lang)), `${e.id}: ${field[lang].slice(0, 40)}`);
       const main = html.split('<main')[1];
@@ -57,22 +61,22 @@ for (const [lang, at] of Object.entries(langs)) {
       const byId = Object.fromEntries(entries.map((e) => [e.id, e]));
       const took = (byId[now].replaced ?? []).includes(old) || (byId[old].replaced_by ?? []).includes(now);
       assert.equal(/replaced by this|これに置き換えられた/.test(label), took, `${now}: wrong label on ${old}`);
-      const after = read(`${at}entries/${old}/index.html`).split('class="after"')[1].split('class="beside"')[0];
+      const after = read(`${at}entries/${old}/index.html`).split('class="after"')[1].split('class="self"')[0];
       assert.ok(after.includes(`entries/${now}/`), `${old}: ${now} is not under "after"`);
     }
   });
 
-  test(`${lang}: the timeline has the right years and the map the right columns`, () => {
+  test(`${lang}: the timeline has the right years and the map the right bands`, () => {
     const timeline = read(`${at}timeline/index.html`);
     const map = read(`${at}map/index.html`);
     const [grid, findings] = map.split('class="findings"');
     for (const e of entries) {
-      const row = timeline.split('<li').find((li) => /<h3[^>]*>\s*<a href="[^"]*entries\/([^"/]+)\/"/.exec(li)?.[1] === e.id);
+      const row = timeline.split('<li').find((li) => /<h3[^>]*>\s*<a [^>]*href="[^"]*entries\/([^"/]+)\/"/.exec(li)?.[1] === e.id);
       assert.equal(Number(/class="year"[^>]*>\s*(\d+)/.exec(row)?.[1]), e.year, e.id);
       assert.ok(row.includes(`data-q="${e.question}"`), e.id);
       const column = grid.split('<section').findIndex((s) => s.includes(`id="m-${e.id}"`));
-      assert.equal(column, e.question, `${e.id} is in column ${column}`);
-      assert.equal(visible(findings).includes(e.also ? shown(e.also.note[lang], lang) : '\0'), Boolean(e.also), `${e.id}: terms that almost belong to two columns`);
+      assert.equal(column, e.question, `${e.id} is in band ${column}`);
+      assert.equal(visible(findings).includes(e.also ? shown(e.also.note[lang], lang) : '\0'), Boolean(e.also), `${e.id}: terms that almost belong to two questions`);
     }
   });
 
@@ -111,7 +115,7 @@ test('no two entries share a name or an abbreviation that would send a reader to
   // Real overlaps: these words are used for both.
   const both = { 委任: 2, sts: 2, 'workload identity': 2, ワークロードアイデンティティ: 2 };
   const owned = {};
-  for (const e of entries) for (const k of new Set([e.name, e.name_ja, ...(e.aliases ?? [])].filter(Boolean).map((k) => k.normalize('NFKC').toLowerCase()))) (owned[k] ??= []).push(e.id);
+  for (const e of entries) for (const k of new Set([e.name, e.name_ja, e.full, ...(e.aliases ?? [])].filter(Boolean).map((k) => k.normalize('NFKC').toLowerCase()))) (owned[k] ??= []).push(e.id);
   for (const [word, ids] of Object.entries(owned)) assert.ok(ids.length <= (both[word] ?? 1), `"${word}" belongs to ${ids.join(' and ')}`);
   const mustFind = { OAuth: 'oauth-2', OIDC: 'openid-connect', IdP: 'identity-provider', PDP: 'pdp-pep', PEP: 'pdp-pep', RBAC: 'rbac', ABAC: 'abac', ReBAC: 'rebac', mTLS: 'mtls', SVID: 'svid' };
   for (const [word, id] of Object.entries(mustFind)) {
@@ -147,4 +151,30 @@ test('the sitemap lists every page in both languages', () => {
       assert.ok(url.includes(`hreflang="en" href="${site}${p}"`), p);
       assert.ok(url.includes(`hreflang="ja" href="${site}ja/${p}"`), p);
     }
+});
+
+test('the token on the home page is real, and its pieces are the claims they stand for', () => {
+  const html = read('index.html').split('class="token"')[1].split('</p>')[0].replace(/^[^>]*>/, '');
+  const [head, payload, signature] = html.replace(/<[^>]+>/g, '').split('.');
+  const key = createPublicKey({ format: 'jwk', key: { kty: 'EC', crv: 'P-256', x: 'Ld1UAXjUKwSoQblFN0T7QNt5atPMp9uLbvcWdcjclOA', y: 'fb4KxWlLmh6S7LF7w23ST7Cil2VQfChhujxk7Gr-uXA' } });
+  assert.ok(verify('sha256', Buffer.from(`${head}.${payload}`), { key, dsaEncoding: 'ieee-p1363' }, Buffer.from(signature, 'base64url')));
+  const claims = JSON.parse(Buffer.from(payload, 'base64url'));
+  const shown = visible(read('index.html').split('class="answers"')[1]);
+  for (const word of [claims.iss, claims.sub, claims.cnf.jkt.slice(0, 8), claims.act.sub, claims.aud, claims.scope, String(claims.exp), claims.jti, signature.slice(0, 8)]) assert.ok(shown.includes(word), word);
+  // Where each piece starts and ends in the decoded text, give or take the character that two pieces share.
+  const names = { 1: ['iss', 'sub'], 2: ['cnf'], 3: ['act'], 4: ['aud', 'scope'], 5: ['exp', 'jti'] };
+  const json = Buffer.from(payload, 'base64url').toString();
+  let at = 0;
+  for (const [, q, piece] of html.split('.')[1].matchAll(/data-q="(\d)"[^>]*>([^<]+)</g)) {
+    const text = json.slice(Math.floor((at * 3) / 4), Math.ceil(((at + piece.length) * 3) / 4));
+    for (const name of names[q]) assert.ok(text.includes(`"${name}":`) || text.includes(`${name}":`), `${name} is not in the piece for question ${q}: ${text}`);
+    at += piece.length;
+  }
+  assert.equal(at, payload.length);
+});
+
+test('every font the site serves comes with its license', () => {
+  const { dependencies } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  for (const name of Object.keys(dependencies).filter((d) => d.startsWith('@fontsource')))
+    assert.equal(read(`licenses/${name.split('/')[1]}.txt`), readFileSync(new URL(`../node_modules/${name}/LICENSE`, import.meta.url), 'utf8'), name);
 });

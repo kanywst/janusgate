@@ -2,34 +2,32 @@
 import { getEntries } from '../lib/entries';
 import { link, ui, type Lang } from '../lib/i18n';
 
-interface Props {
-  lang: Lang;
-  current?: string;
-}
-const { lang, current } = Astro.props;
+const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const entries = [...(await getEntries(lang))].sort((a, b) => a.name.localeCompare(b.name, lang));
+const total = String(entries.length);
 ---
 
 <search class="lookup">
-  <label for="q">{t.search}</label>
+  <label class="hidden" for="q">{t.search}</label>
+  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M13 13l5 5M14.5 8.25a6.25 6.25 0 1 1-12.5 0 6.25 6.25 0 0 1 12.5 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
   <input id="q" type="search" placeholder={t.placeholder} autocomplete="off" spellcheck="false" />
-  <p class="count" role="status" data-total={t.total.replace('{total}', String(entries.length))} data-found={t.found.replace('{total}', String(entries.length))}>
-    {t.total.replace('{total}', String(entries.length))}
-  </p>
-  <p class="none" hidden>{t.none}</p>
-  <ul>
-    {
-      entries.map((e) => (
-        <li data-keys={e.keys} data-text={e.text}>
-          <a href={link(lang, `entries/${e.id}/`)} class={`q${e.data.question}`} aria-current={e.id === current ? 'page' : undefined}>
-            <i aria-hidden="true" />
-            {e.name}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="results" hidden>
+    <p class="count" role="status" data-found={t.found.replace('{total}', total)}></p>
+    <p class="none" hidden>{t.none}</p>
+    <ul>
+      {
+        entries.map((e) => (
+          <li data-keys={e.keys} data-text={e.text}>
+            <a href={link(lang, `entries/${e.id}/`)}>
+              <span class={`mark q${e.data.question}`}>{e.name}</span>
+              <small>{t.questions[e.data.question - 1]}</small>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </search>
 
 <script>
@@ -37,6 +35,7 @@ const entries = [...(await getEntries(lang))].sort((a, b) => a.name.localeCompar
 
   const box = document.querySelector<HTMLElement>('.lookup')!;
   const input = box.querySelector('input')!;
+  const results = box.querySelector<HTMLElement>('.results')!;
   const list = box.querySelector('ul')!;
   const count = box.querySelector<HTMLElement>('.count')!;
   const none = box.querySelector<HTMLElement>('.none')!;
@@ -84,14 +83,15 @@ const entries = [...(await getEntries(lang))].sort((a, b) => a.name.localeCompar
   // The whole query first, then word by word, then allowing for a typing mistake.
   function rank(q: string) {
     const by = (f: (li: HTMLElement) => number) => items.map((li, i) => ({ li, i, s: f(li) }));
-    const whole = by((li) => score(li, q));
-    if (whole.some((r) => r.s >= 0)) return whole;
-    const words = q.replace(/(?:トハ|ッテ何|\?|？)+$/, '').split(/\s+/).filter((w) => w && !filler.test(w));
-    // "passwords" also looks for "password", but only when it finds nothing itself.
+    // "passwords" also looks for "password", a little lower.
     const best = (li: HTMLElement, w: string) => {
       const own = score(li, w);
-      return own < 0 && w.length > 3 && w.endsWith('s') ? score(li, w.slice(0, -1)) : own;
+      const one = w.length > 3 && w.endsWith('s') ? score(li, w.slice(0, -1)) : -1;
+      return own < 0 || (one >= 0 && one < own) ? (one < 0 ? -1 : one + 0.5) : own;
     };
+    const whole = by((li) => best(li, q));
+    if (whole.some((r) => r.s >= 0)) return whole;
+    const words = q.replace(/(?:トハ|ッテ何|\?|？)+$/, '').split(/\s+/).filter((w) => w && !filler.test(w));
     const hits = by((li) => words.filter((w) => best(li, w) >= 0).length);
     const most = Math.max(...hits.map((h) => h.s));
     if (most > 0) return by((li) => (words.filter((w) => best(li, w) >= 0).length === most ? words.reduce((n, w) => n + Math.max(best(li, w), 0), 0) : -1));
@@ -109,10 +109,10 @@ const entries = [...(await getEntries(lang))].sort((a, b) => a.name.localeCompar
     ranked.sort((a, b) => a.s - b.s || a.i - b.i);
     list.append(...ranked.map((r) => r.li));
     const n = ranked.filter((r) => r.s >= 0).length;
-    count.textContent = q ? count.dataset.found!.replace('{n}', String(n)) : count.dataset.total!;
+    count.textContent = count.dataset.found!.replace('{n}', String(n));
     none.hidden = n > 0;
     list.scrollTop = 0;
-    box.classList.toggle('open', q !== '');
+    results.hidden = q === '';
   }
 
   const visible = () => items.filter((li) => !li.hidden).length;
@@ -135,8 +135,23 @@ const entries = [...(await getEntries(lang))].sort((a, b) => a.name.localeCompar
     if (next < 0) input.focus();
     else all[next]?.focus();
   });
-  // Coming back with the browser's back button keeps the typed word.
-  if (input.value) run();
-  const here = list.querySelector<HTMLElement>('[aria-current]');
-  if (here && !input.value) list.scrollTop = here.offsetTop - list.offsetTop - list.clientHeight / 3;
+  // The list closes on Escape and when the reader goes elsewhere. The typed word stays.
+  box.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || results.hidden) return;
+    e.preventDefault();
+    input.focus();
+    results.hidden = true;
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!box.contains(e.target as Node)) results.hidden = true;
+  });
+  box.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !box.contains(e.relatedTarget as Node)) results.hidden = true;
+  });
+  input.addEventListener('focus', () => input.value && run());
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement).closest('input, textarea')) return;
+    e.preventDefault();
+    input.focus();
+  });
 </script>
