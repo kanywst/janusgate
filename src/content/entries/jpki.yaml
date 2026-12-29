@@ -1,0 +1,43 @@
+name: "JPKI"
+name_ja: "公的個人認証 (JPKI)"
+full: "Japanese Public Key Infrastructure"
+aliases: ["My Number Card", "Individual Number Card", "Japan's public certification service for individuals", "公的個人認証サービス", "公的個人認証法", "マイナンバーカード", "個人番号カード", "マイナカード", "署名用電子証明書", "利用者証明用電子証明書", "スマホ用電子証明書", "J-LIS"]
+year: 2004
+year_basis: shipped
+question: 2
+status: product
+one_line:
+  en: "Japan's public service that lets residents sign forms and log in online with the chip in their ID card."
+  ja: "マイナンバーカードの IC チップを使い、オンラインで申請書に署名したり、ログインしたりできる公的なサービス。"
+why:
+  en: "The government wanted people to file forms online, but a form that arrives over the internet could come from someone else or be changed on the way. A law passed in 2002, and the service opened on 29 January 2004 with certificates for signing, issued to residents through their town hall. In January 2016 My Number Cards began to be handed out, a second certificate for logging in was added, and private companies could check the certificates too. The secret key stays in the chip, and the holder types a PIN or password to use it."
+  ja: "国は行政の申請をオンラインでできるようにしたかったが、ネットで届いた申請書は、他人のなりすましかもしれず、途中で書き換えられているかもしれない。2002年に法律ができ、2004年1月29日に、市区町村の窓口を通して住民に署名用の電子証明書を発行するサービスが始まった。2016年1月にはマイナンバーカードの交付が始まり、ログインに使う利用者証明用電子証明書が加わり、民間企業も証明書を確かめられるようになった。秘密鍵は IC チップの中にあり、使うときは暗証番号やパスワードを入力する。"
+builds_on: [public-key-cryptography, x509]
+still_used:
+  en: "Tax returns (e-Tax), the Mynaportal site, certificates from convenience store machines, and opening bank accounts. Android phones could hold the certificates from May 2023. The My Number Card itself came to iPhones in June 2025 and to Android phones in October 2026."
+  ja: "e-Tax での確定申告、マイナポータル、コンビニでの証明書の交付、銀行口座の開設。スマートフォンでは、2023年5月に Android に電子証明書を入れられるようになった。マイナンバーカードそのものも、2025年6月に iPhone、2026年10月に Android で使えるようになった。"
+also:
+  question: 1
+  note:
+    en: "The signing certificate carries name, address, date of birth and sex, so it also says who you are. The login certificate leaves them out and proves only that the same person is back. Both work by proving that you hold the card, so it is here."
+    ja: "署名用電子証明書には氏名、住所、生年月日、性別が入っていて、「誰か」も伝える。利用者証明用電子証明書にはそれがなく、同じ本人であることだけを示す。どちらもカードを持っていることを証明して働くので、ここに置く。"
+unverified:
+  en: "The link to X.509 is our reading: the official guideline points to RFC 5280, the X.509 profile, for technical detail."
+  ja: "X.509 とのつながりは当サイトの読み取り。公式のガイドラインは、技術の詳細として X.509 の仕様である RFC 5280 を挙げている。"
+sources:
+  - title: "e-Gov, Act on the certification business of J-LIS for electronic signatures (Act No. 153 of 2002, in Japanese)"
+    url: https://laws.e-gov.go.jp/law/414AC0000000153
+  - title: "Ministry of Internal Affairs and Communications, recent developments in JPKI (September 2006, in Japanese)"
+    url: https://www.soumu.go.jp/main_sosiki/jichi_gyousei/c-gyousei/daityo/old/pdf/060908_1_s10.pdf
+  - title: "Ministry of Internal Affairs and Communications, first private companies approved to use JPKI (12 February 2016, in Japanese)"
+    url: https://www.soumu.go.jp/main_content/000399529.pdf
+  - title: "Ministry of Internal Affairs and Communications, certificates of the public certification service (in Japanese)"
+    url: https://www.soumu.go.jp/kojinbango_card/kojinninshou-01.html
+  - title: "Ministry of Internal Affairs and Communications, My Number Card (in Japanese)"
+    url: https://www.soumu.go.jp/kojinbango_card/03.html
+  - title: "Digital Agency and Ministry of Internal Affairs and Communications, JPKI guideline for private businesses, version 1.8 (April 2026, in Japanese)"
+    url: https://www.soumu.go.jp/main_content/001068174.pdf
+  - title: "Digital Agency, JPKI (in Japanese)"
+    url: https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction
+  - title: "Digital Agency, My Number Card functions on smartphones (in Japanese)"
+    url: https://www.digital.go.jp/policies/mynumber/smartphone-certification

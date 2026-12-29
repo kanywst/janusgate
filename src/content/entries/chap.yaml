@@ -1,0 +1,30 @@
+name: "PAP and CHAP"
+name_ja: "PAP / CHAP"
+full: "Password Authentication Protocol and Challenge Handshake Authentication Protocol"
+aliases: ["CHAP", "Password Authentication Protocol", "Challenge Handshake Authentication Protocol", "PPP authentication", "PPP 認証", "MS-CHAP", "MS-CHAPv2", "RFC 1334", "RFC 1994", "RFC 2759"]
+year: 1992
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "Two ways to check a password on a dial-up line: send it as it is (PAP), or prove you know it without sending it (CHAP)."
+  ja: "ダイヤルアップ回線でパスワードを確かめる2つの方法。PAP はそのまま送り、CHAP は送らずに、知っていることだけを示す。"
+why:
+  en: "Computers and routers dialed in to a network over a phone line, and the network had to know who was calling. PAP sends the name and [[password]] as they are, so anyone listening on the line can record them and use them again. In CHAP the network sends a fresh value, the caller mixes it with the shared secret and returns only the result, and a recorded answer does not work next time. The network can ask again at any moment during the call. The price is that it must keep the secret in readable form, so [[password-hashing|a hashed password list]] cannot be used."
+  ja: "コンピューターやルーターが電話回線でネットワークにつなぐとき、ネットワークの側は、かけてきた相手が誰かを知る必要があった。PAP は名前と[[password]]をそのまま送るので、回線を盗み聞きした人が記録して使い回せる。CHAP では、ネットワークが毎回新しい値を送り、相手はそれを共有シークレットと混ぜ、計算結果だけを返す。記録した答えは次には通らない。接続中にいつでも確かめ直すこともできる。その代わり、秘密を読める形で持っておく必要があり、[[password-hashing|ハッシュ化したパスワードの一覧]]は使えない。"
+builds_on: [password]
+still_used:
+  en: "Network storage over iSCSI, whose standard requires every product to support CHAP."
+  ja: "iSCSI のネットワークストレージ。標準仕様が、すべての製品に CHAP への対応を求めている。"
+unverified:
+  en: "RFC 1994 replaced RFC 1334 in 1996 but describes only CHAP, so PAP is still defined by the older document. That someone would record a password by listening on the line is our wording of the RFC's warning that PAP sends it \"in the clear\" with no protection from playback."
+  ja: "1996年の RFC 1994 は RFC 1334 を置き換えたが、書かれているのは CHAP だけで、PAP の定義は古い文書に残ったまま。回線を盗み聞きして記録するという説明は、PAP はパスワードを平文で送り、再送攻撃を防げないという RFC の注意を言い換えたもの。"
+sources:
+  - title: "RFC 1334, PPP Authentication Protocols (1992)"
+    url: https://www.rfc-editor.org/rfc/rfc1334
+  - title: "RFC 1994, PPP Challenge Handshake Authentication Protocol (CHAP) (1996)"
+    url: https://www.rfc-editor.org/rfc/rfc1994
+  - title: "RFC 2759, Microsoft PPP CHAP Extensions, Version 2 (2000)"
+    url: https://www.rfc-editor.org/rfc/rfc2759
+  - title: "RFC 7143, iSCSI Protocol (Consolidated), section 9.2.1, CHAP Considerations (2014)"
+    url: https://www.rfc-editor.org/rfc/rfc7143#section-9.2.1

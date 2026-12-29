@@ -1,0 +1,25 @@
+name: "Chinese Wall model"
+name_ja: "Chinese Wall"
+aliases: ["Brewer-Nash", "Brewer–Nash", "Brewer and Nash model", "Brewer-Nash model", "Chinese Wall policy", "information barrier", "ethical wall", "conflict of interest", "チャイニーズウォール", "利益相反"]
+year: 1989
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "Once you have seen one company's secrets, you can no longer open those of its competitors."
+  ja: "ある会社の秘密を一度見たら、その競合の秘密は見られなくなる。"
+why:
+  en: "An analyst at a financial firm must not advise one oil company while knowing the secrets of its competitor. The [[mandatory-access-control|military rules]] of the time compared a fixed label on the file with a fixed clearance of the person, and could not express this. David Brewer and Michael Nash wrote a rule that looks at what a person has already opened. At first you may choose any company, and that choice closes the others in the same line of business."
+  ja: "金融機関のアナリストは、ある石油会社の競合の秘密を知りながら、その会社に助言してはならない。当時の[[mandatory-access-control|軍の規則]]は、ファイルに付けた固定のラベルと人に与えた固定の資格を比べるもので、これを表せなかった。David Brewer と Michael Nash は、その人がすでに何を開いたかを見る規則を書いた。最初はどの会社を選んでもよいが、選ぶと同じ業種のほかの会社は見られなくなる。"
+builds_on: [mandatory-access-control, separation-of-duties]
+still_used:
+  en: "Banks and law firms that keep teams for competing clients apart."
+  ja: "競合する顧客の担当チームを分けておく銀行や法律事務所。"
+unverified:
+  en: "The paper took the policy from existing practice: the UK Stock Exchange already required it. Who first called it a Chinese Wall is not in the paper. Banks and law firms are our examples of today's use, based on the cases Microsoft lists for its information barriers; those are set by an administrator and do not follow what each person has opened."
+  ja: "論文は、すでにあった慣行を規則にしたもの。英国の証券取引所はそれ以前から求めていた。誰が最初に Chinese Wall と呼んだかは、論文にはない。銀行と法律事務所は、Microsoft が Information Barriers の用途として挙げる例をもとに、当サイトが選んだ。この製品の壁は管理者が決めるもので、各人が何を開いたかには連動しない。"
+sources:
+  - title: "Brewer and Nash, The Chinese Wall Security Policy (1989)"
+    url: http://www.gammassl.co.uk/research/chwall.pdf
+  - title: "Microsoft Purview, Learn about Information Barriers"
+    url: https://learn.microsoft.com/en-us/purview/information-barriers

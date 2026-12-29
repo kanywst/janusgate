@@ -1,0 +1,41 @@
+name: "PGP and the web of trust"
+name_ja: "PGP"
+full: "Pretty Good Privacy"
+aliases: ["PGP", "OpenPGP", "GPG", "GnuPG", "web of trust", "key signing", "信用の輪", "信頼の輪", "RFC 1991", "RFC 4880", "RFC 9580"]
+year: 1991
+year_basis: shipped
+question: 2
+status: standard
+one_line:
+  en: "You believe a key belongs to someone because people you trust have signed it."
+  ja: "ある鍵が本人のものだと信じる根拠を、自分が信頼する人たちの署名に置く。"
+why:
+  en: "Philip Zimmermann gave PGP away in 1991 so that ordinary people could keep their email private. [[public-key-cryptography]] had one weak point: a key downloaded under Alice's name might really be Charlie's. One answer is [[x509|a central authority]] that vouches for everyone. PGP instead lets a friend who knows Alice's key sign it, and each user decides whose signatures to believe."
+  ja: "Philip Zimmermann は1991年、普通の人が電子メールの秘密を守れるように、PGP を無料で配った。[[public-key-cryptography]]には弱点があった。Alice の名前でダウンロードした鍵が、実は Charlie のものかもしれない。[[x509|中央の認証局]]が全員を保証するやり方もある。PGP では代わりに、Alice の鍵を知っている友人がその鍵に署名し、誰の署名を信じるかは利用者がそれぞれ決める。"
+builds_on: [public-key-cryptography, x509]
+still_used:
+  en: "Signed releases of the Linux kernel, and Debian developers, who sign each other's keys."
+  ja: "Linux カーネルの署名付きリリースと、互いの鍵に署名し合う Debian の開発者。"
+also:
+  question: 1
+  note:
+    en: "A PGP key carries a name, so it also says who someone is. The signatures from friends are there to prove that the name and the key belong together, so it stays here."
+    ja: "PGP の鍵には名前が付くので、「誰か」も示している。ただし、友人の署名は、その名前と鍵の組み合わせが正しいことを証明するためにある。そのため、ここに置く。"
+unverified:
+  en: "1991 is the year of PGP 1.0. The oldest guide we opened is for version 2.6.2 (1994), so we did not confirm that the first release already had signatures from friends. That guide says \"web of confidence\"; we did not find who first said \"web of trust\"."
+  ja: "1991年は PGP 1.0 の年。確認できた最も古い手引きはバージョン 2.6.2 (1994年) のもので、最初の版に友人の署名の仕組みがあったかは確かめていない。手引きの言葉は「web of confidence」で、「web of trust」と最初に呼んだのが誰かは分からなかった。"
+sources:
+  - title: "Philip Zimmermann, Why I Wrote PGP (1991, updated 1999)"
+    url: https://www.philzimmermann.com/EN/essays/WhyIWrotePGP.html
+  - title: "PGP User's Guide, Volume I, version 2.6.2 (1994, archived copy)"
+    url: https://web.archive.org/web/20130520161312/http://ftp.pgpi.org/pub/pgp/2.x/doc/pgpdoc1.txt
+  - title: "RFC 1991, PGP Message Exchange Formats (1996)"
+    url: https://www.rfc-editor.org/rfc/rfc1991
+  - title: "RFC 9580, OpenPGP (2024)"
+    url: https://www.rfc-editor.org/rfc/rfc9580
+  - title: "RFC 1422, Privacy Enhancement for Internet Electronic Mail, Part II: Certificate-Based Key Management (1993)"
+    url: https://www.rfc-editor.org/rfc/rfc1422
+  - title: "The Linux Kernel Archives, signatures"
+    url: https://www.kernel.org/signature.html
+  - title: "Debian, Keysigning"
+    url: https://www.debian.org/events/keysigning

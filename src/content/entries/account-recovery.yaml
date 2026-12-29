@@ -1,0 +1,32 @@
+name: "Account recovery"
+name_ja: "アカウントリカバリー"
+aliases: ["password reset", "forgot password", "recovery code", "backup codes", "secret question", "security question", "SP 800-63B", "NIST SP 800-63B", "アカウント復旧", "アカウント回復", "パスワードリセット", "パスワード再設定", "リカバリーコード", "秘密の質問"]
+year: 2017
+year_basis: published
+question: 2
+status: concept
+one_line:
+  en: "Getting back into your account after you lose the password, phone or key you log in with."
+  ja: "ログインに使うパスワード、スマートフォン、鍵をなくした後に、アカウントを取り戻すこと。"
+why:
+  en: "People forget a [[password|password]] all the time, so every service needs a second way in, and an attacker can use it too. Many sites asked a secret question such as your favourite food. In 2015 Google reported that one guess would be right for 19.7% of its English-speaking users on that question, while 40% of its English-speaking users in the US could not recall their own answers. NIST's 2017 guideline covered the case where every authenticator of one kind is lost: if the account was opened with a strong identity check, repeat that check. The 2025 revision treats account recovery as a process of its own, with saved codes, codes sent to you, codes sent to someone you trust, or a repeated identity check, sometimes two of them together. The account holder, or someone they chose, must always be told."
+  ja: "[[password]]を忘れる人は多いので、どのサービスにも別の入り口が要る。そこは攻撃者にも使える。多くのサイトは「好きな食べ物は?」のような秘密の質問を使っていた。Google は2015年に、この質問なら英語の利用者の19.7%の答えを1回で当てられ、米国の英語の利用者の40%は自分の答えを思い出せなかったと報告した。NIST の2017年のガイドラインは、ある種類の認証手段をすべてなくした場合について、厳しい身元の確認を経て作ったアカウントなら、その確認をやり直すと決めた。2025年の改訂版は、アカウントリカバリーを独立した手続きとして扱う。保存しておいたコード、送られてくるコード、信頼できる人に届くコード、身元の再確認といった方法があり、組み合わせが必要な場合もある。本人、または本人が選んだ人への通知は必ず行う。"
+builds_on: [password, multi-factor-authentication, identity-proofing]
+still_used:
+  en: "\"Forgot your password?\" links, printed backup codes, and the help desk at work."
+  ja: "「パスワードをお忘れですか」のリンク、印刷しておくバックアップコード、会社のヘルプデスク。"
+also:
+  question: 1
+  note:
+    en: "One way to recover is to check again who you are, which is [[identity-proofing]]. The aim, though, is to show that you are the same person who held the account, so it is here."
+    ja: "取り戻す方法の1つは、誰なのかを確かめ直すことで、それは [[identity-proofing]] にあたる。ただ、目的はアカウントの持ち主と同じ人だと示すことなので、ここに置く。"
+unverified:
+  en: "2017 is the year of the NIST guideline used here. Resetting passwords is much older, and we did not trace who did it first. That many sites used secret questions, that attackers use the second way in, and the examples of where you meet recovery today are general knowledge."
+  ja: "2017年は、ここで使った NIST のガイドラインの年。パスワードの再設定はずっと古くからあり、誰が始めたかは調べきれていない。多くのサイトが秘密の質問を使っていたこと、別の入り口を攻撃者も使えること、今どこで出会うかの例は、一般に知られている話。"
+sources:
+  - title: "NIST SP 800-63B, section 6.1.2.3: Replacement of a Lost Authentication Factor (June 2017)"
+    url: https://pages.nist.gov/800-63-3/sp800-63b.html
+  - title: "NIST SP 800-63B-4, section 4.2: Account Recovery (2025)"
+    url: https://pages.nist.gov/800-63-4/sp800-63b.html
+  - title: "Bonneau et al., Secrets, Lies, and Account Recovery: Lessons from the Use of Personal Knowledge Questions at Google (2015)"
+    url: https://research.google.com/pubs/archive/43783.pdf

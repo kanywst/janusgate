@@ -1,0 +1,33 @@
+name: "SASL"
+full: "Simple Authentication and Security Layer"
+aliases: ["SCRAM", "Salted Challenge Response Authentication Mechanism", "SCRAM-SHA-256", "SASL PLAIN", "CRAM-MD5", "DIGEST-MD5", "OAUTHBEARER", "RFC 2222", "RFC 4422", "RFC 5802", "RFC 7677"]
+year: 1997
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A common slot for logging in, so that mail, directory and chat programs can share the same login methods."
+  ja: "ログインのための共通の差し込み口。メール、ディレクトリ、チャットなどのプログラムが、同じ認証方式を使い回せる。"
+why:
+  en: "Mail, directories and other network programs each have their own language, and each needed a way to log people in. Without a common slot, every new login method had to be fitted into every one of them. SASL separates the two: the program names a method, such as [[kerberos]] through [[gssapi]], and then only carries the messages back and forth. One of those methods, SCRAM (2010), checks a [[password]] without sending it, and a stolen copy of the server's list is not enough by itself to log in."
+  ja: "メールやディレクトリなどのネットワークのプログラムは、それぞれ独自のプロトコルで話し、それぞれにログインの方法が要る。共通の差し込み口がなければ、新しい認証方式が出るたびに、すべてのプロトコルへ組み込むことになる。SASL は両者を切り離した。プログラムは [[gssapi]] 経由の [[kerberos]] のように方式の名前を選び、あとはメッセージを運ぶだけでよい。方式の1つである SCRAM (2010年) は、[[password]]を送らずに確かめる。サーバーの一覧が盗まれても、それだけではログインできない。"
+builds_on: [password, kerberos, gssapi]
+still_used:
+  en: "Mail (SMTP), LDAP directories, XMPP chat, and password logins to PostgreSQL."
+  ja: "メール (SMTP)、LDAP のディレクトリ、XMPP のチャット、PostgreSQL のパスワード認証。"
+unverified:
+  en: "That each method had to be fitted into each program is our description. RFC 4422 says only that protocols can reuse existing methods, and take up new ones, without being redesigned."
+  ja: "方式ごとにすべてのプロトコルへ組み込むという背景は、説明のために書いたもの。RFC 4422 にあるのは、作り直さずに既存の方式を使い回し、新しい方式も取り込めるようにするという目的だけ。"
+sources:
+  - title: "RFC 2222, Simple Authentication and Security Layer (SASL) (1997)"
+    url: https://www.rfc-editor.org/rfc/rfc2222
+  - title: "RFC 4422, Simple Authentication and Security Layer (SASL) (2006)"
+    url: https://www.rfc-editor.org/rfc/rfc4422
+  - title: "RFC 5802, Salted Challenge Response Authentication Mechanism (SCRAM) (2010)"
+    url: https://www.rfc-editor.org/rfc/rfc5802
+  - title: "RFC 7677, SCRAM-SHA-256 and SCRAM-SHA-256-PLUS (2015)"
+    url: https://www.rfc-editor.org/rfc/rfc7677
+  - title: "IANA, SASL Mechanisms"
+    url: https://www.iana.org/assignments/sasl-mechanisms/sasl-mechanisms.xhtml
+  - title: "PostgreSQL documentation, SASL Authentication"
+    url: https://www.postgresql.org/docs/current/sasl-authentication.html

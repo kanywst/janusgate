@@ -1,0 +1,41 @@
+name: "Conditional access"
+name_ja: "Conditional Access"
+aliases: ["conditional access policy", "context-aware access", "risk-based authentication", "RBA", "adaptive authentication", "device trust", "device posture", "device compliance", "sign-in risk", "リスクベース認証", "アダプティブ認証", "デバイストラスト", "デバイスポスチャ", "条件付きアクセス", "条件付きアクセスポリシー"]
+year: 2013
+year_basis: shipped
+question: 4
+status: concept
+one_line:
+  en: "Whether you get in depends on the situation too: which device, from where, and how risky the login looks."
+  ja: "誰かだけでなく、どの端末で、どこから、どれだけ怪しいログインかも見て、入れるかを決める。"
+why:
+  en: "A company login could check the [[password|password]] and the user's group, and then gave the same answer on a managed laptop in the office as on an unknown computer in a café. Asking everyone for a [[multi-factor-authentication|second proof]] every time was the blunt fix. With conditional access an administrator writes rules of the form \"if this, then that\": let the login through, ask for more proof, require a managed device, or block it. When a score for how unusual the login looks is one of the conditions, it is called risk-based or adaptive authentication."
+  ja: "会社のログインでは、[[password]]と所属グループを確かめたら、社内の管理された PC でも、カフェの見知らぬ PC でも、答えは同じだった。全員に毎回 [[multi-factor-authentication]] を求めるのは、大ざっぱな解決だった。条件付きアクセスでは、管理者が「こうなら、こうする」という規則を書く。そのまま通す、追加の証明を求める、管理された端末に限る、止める、のどれかになる。ログインがどれだけ普段と違うかの点数を条件に使うものは、リスクベース認証やアダプティブ認証と呼ばれる。"
+builds_on: [active-directory, multi-factor-authentication]
+still_used:
+  en: "Company logins through Microsoft Entra ID, and Google's Context-Aware Access. Consumer sites use the risk-based form when a login looks unusual."
+  ja: "Microsoft Entra ID を使う会社のログインや、Google の Context-Aware Access。一般向けのサイトも、普段と違うログインにリスクベース認証を使う。"
+also:
+  question: 2
+  note:
+    en: "The answer is often a request for more proof, and risk-based authentication is usually described as part of login. But the rule itself decides whether this person may open this application under these conditions, so it is here."
+    ja: "答えが「もっと証明を」になることは多く、リスクベース認証はログインの一部として説明されるのが普通。ただ、規則そのものは、この条件でこの人にこのアプリを開かせてよいかを決めるので、ここに置く。"
+origin:
+  en: "Conditional Access is the name of a Microsoft feature. The words were in its documentation for AD FS in Windows Server 2012 R2 (2013), and the cloud version was announced as a preview in January 2015. Other vendors use other names, such as Google's Context-Aware Access."
+  ja: "Conditional Access は Microsoft の機能名。Windows Server 2012 R2 (2013年) の AD FS の文書にこの言葉があり、クラウド版は2015年1月にプレビューとして発表された。Google の Context-Aware Access のように、別の名前を使うベンダーもある。"
+unverified:
+  en: "2013 is the release year of that Windows Server version, not of the idea. We did not trace who first used the words, or who first scored the risk of a login. The office and café example, and what company logins did before, are our description."
+  ja: "2013年はその Windows Server の発売年で、考え方が生まれた年ではない。この言葉を最初に使った人や、ログインの危険度を最初に点数にした人は調べきれていない。社内とカフェの例と、以前の会社のログインの様子は、当サイトの説明。"
+sources:
+  - title: "Microsoft, Manage Risk with Conditional Access Control (AD FS in Windows Server 2012 R2)"
+    url: https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/manage-risk-with-conditional-access-control
+  - title: "Microsoft Lifecycle, Windows Server 2012 R2 (start date November 2013)"
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2
+  - title: "Microsoft, Azure AD Conditional Access now in preview (29 January 2015)"
+    url: https://techcommunity.microsoft.com/blog/microsoft-entra-blog/azure-ad-conditional-access-and-azure-ad-connect-health---now-in-preview/243896
+  - title: "Microsoft Entra, What is Conditional Access?"
+    url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+  - title: "Google Workspace, Protect your business with Context-Aware Access"
+    url: https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access
+  - title: "Wiefling, Lo Iacono and Dürmuth, Is This Really You? An Empirical Study on Risk-Based Authentication Applied in the Wild (2019)"
+    url: https://arxiv.org/abs/2003.07622

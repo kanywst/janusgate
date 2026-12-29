@@ -1,0 +1,38 @@
+name: "Broken access control"
+name_ja: "Broken Access Control"
+aliases: ["IDOR", "Insecure Direct Object Reference", "BOLA", "Broken Object Level Authorization", "BFLA", "Broken Function Level Authorization", "horizontal privilege escalation", "CWE-639", "OWASP Top 10", "OWASP API Security Top 10", "認可制御の不備", "認可の不備", "水平権限昇格", "アクセス制御の不備"]
+year: 2003
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "A site lets you in correctly, then forgets to check whether the thing you asked for is yours."
+  ja: "ログインは正しく確かめたのに、開こうとしているものが本人のものかを確かめ忘れること。"
+why:
+  en: "In 2000 a user of an Australian tax office site changed the company number in the web address and collected the details of about 17,000 companies. The site knew who he was, but it did not check whether each record was his to see. OWASP, a web security community, put broken access control on its first list of the ten worst web flaws. It later named this kind twice: IDOR in 2007 for web pages, and BOLA in 2019 for APIs. A number that is hard to guess does not fix it; the server has to check [[authorization]] on every request."
+  ja: "2000年、オーストラリアの税務当局のサイトで、ある利用者が URL の中の企業番号を書き換え、約17,000社の情報を集めた。サイトは相手が誰かを知っていたが、その記録を見せてよい相手かは確かめていなかった。ウェブの安全を扱うコミュニティーの OWASP は、最初に出した「ウェブの重大な欠陥10種」に broken access control を入れた。この種の欠陥には、その後2回名前を付けている。2007年にウェブページ向けの IDOR、2019年に API 向けの BOLA。番号を推測しにくくしても直らない。サーバーがリクエストのたびに[[authorization|認可]]を確かめる必要がある。"
+builds_on: [authorization]
+still_used:
+  en: "Websites and APIs that take a record number from the request. It is first on OWASP's 2025 list."
+  ja: "リクエストに入った番号で記録を開くウェブサイトや API。OWASP の2025年版の一覧でも1位。"
+also:
+  question: 2
+  note:
+    en: "OWASP also counts pages that open with no login at all. In the usual case the login worked and the check after it is missing, so it stays here."
+    ja: "OWASP は、ログインなしで開けてしまうページも含めている。ただし、よくあるのはログインは正しく、その後の確認が抜けている場合なので、ここに置く。"
+unverified:
+  en: "2003 is the year of the oldest copy of the first list we could open, an archived page that names version 1.0; we did not open the original PDF. The names IDOR and BOLA are dated by the OWASP lists that used them, and may be older. That the site knew who the user was is our reading of OWASP's phrase \"legitimate but hostile user\"."
+  ja: "2003年は、確認できた最も古い一覧の年。バージョン 1.0 を載せた保存ページで、元の PDF は開けていない。IDOR と BOLA の年は、その名前を使った OWASP の一覧の年で、言葉はもっと古いかもしれない。サイトが相手を知っていたという点は、OWASP の「legitimate but hostile user」という表現からの解釈。"
+sources:
+  - title: "OWASP Top Ten, version 1.0 (2003, archived copy)"
+    url: https://web.archive.org/web/20031205011736/http://www.owasp.org/documentation/topten
+  - title: "OWASP Top 10 2007, Insecure Direct Object Reference (archived copy)"
+    url: https://web.archive.org/web/20081222051007/http://www.owasp.org/index.php/Top_10_2007-A4
+  - title: "OWASP API Security Top 10 2019, API1 Broken Object Level Authorization"
+    url: https://api-security.owasp.org/editions/2019/en/0xa1-broken-object-level-authorization/
+  - title: "OWASP Top 10:2025, A01 Broken Access Control"
+    url: https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/
+  - title: "OWASP Cheat Sheet Series, Insecure Direct Object Reference Prevention"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html
+  - title: "CWE-639, Authorization Bypass Through User-Controlled Key"
+    url: https://cwe.mitre.org/data/definitions/639.html

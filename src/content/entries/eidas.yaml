@@ -1,0 +1,36 @@
+name: "eIDAS"
+full: "Electronic Identification, Authentication and Trust Services"
+aliases: ["eIDAS 2.0", "eIDAS 2", "eIDAS regulation", "Regulation (EU) No 910/2014", "910/2014", "Regulation (EU) 2024/1183", "2024/1183", "European Digital Identity Framework", "EUDI", "qualified electronic signature", "QES", "trust services", "eIDAS 規則", "欧州デジタルID", "トラストサービス", "EUDI wallet", "EU Digital Identity Wallet"]
+year: 2014
+year_basis: published
+question: 1
+status: standard
+one_line:
+  en: "The European Union law that makes one member country's public services accept another's electronic ID."
+  ja: "EU のある加盟国の電子 ID を、別の加盟国の行政サービスでも使えるようにする EU の法律。"
+why:
+  en: "Countries in the European Union had their own electronic IDs, and in most cases a citizen could not use one to log in to a public service in another country. The 2014 regulation set three levels: low, substantial and high. Once a country has reported its scheme, public bodies in the other countries must accept it if it is substantial or high and meets the level their service needs. Accepting a low one is optional. It also gave a qualified electronic signature the same legal effect as one by hand. Each country could still choose whether to report a scheme. The 2024 amendment goes further: every member state must offer at least one digital wallet, which people can use with public and private services."
+  ja: "EU の国々にはそれぞれの電子 ID があり、たいていの場合、よその国の行政サービスには使えなかった。2014年の規則は、low・substantial・high の3つのレベルを定めた。国が自国の制度を届け出ると、substantial か high で、サービスが求めるレベルを満たすものは、ほかの国の公的機関も受け入れなければならない。low を受け入れるかどうかは任意。適格電子署名 (qualified electronic signature) には、手書きの署名と同じ法的効力を与えた。ただ、届け出るかどうかは国の自由だった。2024年の改正はさらに進み、すべての加盟国に、行政でも民間でも使えるデジタルウォレットを少なくとも1つ提供するよう義務付けた。"
+builds_on: [assurance-levels, identity-proofing, public-key-cryptography]
+still_used:
+  en: "Logging in to another EU country's public services, electronic signatures on contracts, and the EU Digital Identity Wallets that the Commission says member states will offer by the end of 2026."
+  ja: "EU の別の国の行政サービスへのログイン、契約書の電子署名、欧州委員会が2026年末までに各国が提供するとしている EU Digital Identity Wallet。"
+also:
+  question: 2
+  note:
+    en: "The levels are about how strongly a login is proved. The law's main effect is that an identity given by one country counts in another, so it is under \"who?\"."
+    ja: "レベルは、ログインをどれだけ強く証明するかの話でもある。ただ、法律の主な効果は、ある国が与えた ID が別の国でも通用することなので、「誰なのか」に置く。"
+unverified:
+  en: "The law is technology-neutral. That it builds on the NIST levels and on public-key signatures is our reading; the text itself names the STORK pilot and ISO 29115 for the levels. On 30 December 2026 the Commission's own list of certified wallets was still empty."
+  ja: "この法律は特定の技術を指定していない。NIST の段階表や公開鍵の署名の上にあるというのは当サイトの見方で、条文がレベルの参考に挙げるのは STORK という実証事業と ISO 29115。2026年12月30日の時点で、認証済みウォレットを載せる欧州委員会の一覧は、まだ空だった。"
+sources:
+  - title: "Regulation (EU) No 910/2014 (23 July 2014)"
+    url: https://eur-lex.europa.eu/eli/reg/2014/910/oj/eng
+  - title: "Regulation (EU) 2024/1183, establishing the European Digital Identity Framework (11 April 2024)"
+    url: https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng
+  - title: "European Commission, eIDAS Regulation"
+    url: https://digital-strategy.ec.europa.eu/en/policies/eidas-regulation
+  - title: "European Commission, European Digital Identity"
+    url: https://commission.europa.eu/topics/digital-economy-and-society/european-digital-identity_en
+  - title: "European Commission, eIDAS Dashboard, EUDI Wallets"
+    url: https://eidas.ec.europa.eu/efda/wallet
