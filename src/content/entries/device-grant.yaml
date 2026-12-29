@@ -1,0 +1,22 @@
+name: "Device authorization grant"
+name_ja: "デバイス認可グラント"
+aliases: ["device flow", "device code", "RFC 8628", "user code", "TV login", "デバイスフロー"]
+year: 2019
+year_basis: standardized
+question: 3
+status: standard
+one_line:
+  en: "A TV shows a short code, and you approve it on your phone."
+  ja: "テレビに短い番号を出し、手元のスマートフォンで承認する。"
+why:
+  en: "Typing a long [[password|password]] with a TV remote is miserable, and many devices have no browser to send you to. The device shows a code and waits while you log in on something with a keyboard."
+  ja: "テレビのリモコンで長い[[password|パスワード]]を打つのはつらい。ブラウザーのない機器も多い。機器は番号を出して待ち、本人はキーボードのある別の機器でログインする。"
+builds_on: [oauth-2]
+still_used:
+  en: "TV apps, command-line tools, printers. Attackers also send people real codes and ask them to approve."
+  ja: "テレビのアプリ、コマンドラインのツール、プリンター。本物の番号を送りつけて承認させる攻撃もある。"
+sources:
+  - title: "RFC 8628, OAuth 2.0 Device Authorization Grant (2019)"
+    url: https://www.rfc-editor.org/rfc/rfc8628
+  - title: "RFC 10027, Best Current Practice for Security of Cross-Device Flows (2026)"
+    url: https://www.rfc-editor.org/rfc/rfc10027

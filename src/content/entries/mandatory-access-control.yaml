@@ -1,0 +1,23 @@
+name: "Mandatory access control"
+name_ja: "強制アクセス制御"
+aliases: ["MAC", "Bell-LaPadula", "BLP", "multilevel security", "MLS", "SELinux"]
+year: 1976
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "Rules set for the whole system, which even the owner of a file cannot relax."
+  ja: "システム全体で決めた規則。ファイルの所有者でも緩められない。"
+why:
+  en: "With an [[acl|access control list]], whoever may read a secret file can copy it into a public one. The US Air Force needed one machine to hold several levels of secrecy. David Bell and Leonard LaPadula wrote rules that stop information from flowing down to a lower level."
+  ja: "[[acl|アクセス制御リスト]]だけだと、機密ファイルを読める人は、その中身を公開ファイルに写せてしまう。米空軍は、1台の計算機で複数の機密レベルを扱う必要があった。David Bell と Leonard LaPadula は、情報が低いレベルへ流れるのを止める規則を書いた。"
+builds_on: [access-matrix]
+still_used:
+  en: "Military and government systems, SELinux on Linux servers and Android."
+  ja: "軍や政府のシステム、Linux サーバーや Android の SELinux。"
+unverified:
+  en: "1976 is the date of the report linked here. It describes earlier work from the same project."
+  ja: "1976年はリンク先の報告書の日付。同じ計画のもっと早い成果もまとめている。"
+sources:
+  - title: "Bell and LaPadula, Secure Computer System: Unified Exposition and Multics Interpretation (1976)"
+    url: https://csrc.nist.gov/files/pubs/conference/1998/10/08/proceedings-of-the-21st-nissc-1998/final/docs/early-cs-papers/bell76.pdf

@@ -1,0 +1,35 @@
+name: "MCP authorization"
+name_ja: "MCP の認可"
+aliases: ["Model Context Protocol", "MCP", "MCP server", "tool access", "Protected Resource Metadata", "RFC 9728", "Enterprise-Managed Authorization", "エージェント", "AI ツール"]
+year: 2025
+year_basis: published
+question: 3
+status: product
+one_line:
+  en: "How an AI application gets your permission to use a tool server for you."
+  ja: "AI アプリが、あなたの代わりにツールのサーバーを使う許可をもらう手順。"
+why:
+  en: "People connected AI assistants to their mail and code by pasting an [[bearer-token|API token]] into a settings file, often one that could do everything. The Model Context Protocol added an [[oauth-2]] login for remote servers in March 2025, so the user can approve a connection instead of pasting a key. Servers that run on your own machine still take their keys from local settings."
+  ja: "AI アシスタントをメールやコードにつなぐには、設定ファイルに[[bearer-token|API トークン]]を貼っていた。何でもできるトークンのことも多い。Model Context Protocol は2025年3月に、遠隔のサーバー向けに [[oauth-2]] のログインを加えた。鍵を貼る代わりに、利用者が接続を承認できる。手元の機械で動くサーバーは、今も手元の設定から鍵を受け取る。"
+builds_on: [oauth-2, oauth-2-1]
+still_used:
+  en: "AI assistants and coding tools that connect to remote MCP servers. It is optional in the protocol."
+  ja: "遠隔の MCP サーバーにつながる AI アシスタントや開発ツール。プロトコル上は任意の機能。"
+also:
+  question: 1
+  note:
+    en: "Much of the recent work is about recognizing clients nobody registered, which is \"who?\". The feature itself exists so that an app can act for a user."
+    ja: "最近の作業の多くは、誰も登録していないクライアントの見分け方で、これは「誰なのか」の話。ただし機能そのものは、アプリが利用者の代わりに動くためにある。"
+origin:
+  en: "Published by the MCP project, not by a standards body. Current version 2026-07-28. It relies on two IETF drafts, OAuth 2.1 and client ID metadata documents, that are not finished."
+  ja: "標準化団体ではなく MCP プロジェクトが公開している。現行版は 2026-07-28。未完成の IETF 草案2本 (OAuth 2.1 とクライアント ID メタデータ文書) に依存している。"
+unverified:
+  en: "That people pasted tokens before is from general knowledge, not from the specification."
+  ja: "以前はトークンを貼っていたという背景は一般に知られている話で、仕様に書かれたものではない。"
+sources:
+  - title: "MCP specification 2026-07-28, Authorization"
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+  - title: "MCP changelog 2025-03-26 (authorization added)"
+    url: https://modelcontextprotocol.io/specification/2025-03-26/changelog
+  - title: "MCP blog, The 2026-07-28 Specification"
+    url: https://blog.modelcontextprotocol.io/posts/2026-07-28/

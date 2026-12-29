@@ -1,0 +1,24 @@
+name: "Mutual TLS"
+name_ja: "相互 TLS"
+aliases: ["mTLS", "TLS client certificate", "client certificate", "two-way TLS", "SSL client authentication", "クライアント証明書", "相互認証"]
+year: 1995
+year_basis: first-draft
+question: 2
+status: standard
+one_line:
+  en: "Both ends of an encrypted connection show a certificate and prove that they hold its key."
+  ja: "暗号化した接続の両端が、それぞれ証明書を見せ、その鍵を持っていることを示す。"
+why:
+  en: "A browser could check a shop's [[x509|X.509 certificate]], but the shop knew nothing about the browser and still had to ask for a [[password|password]]. SSL let the server ask the other side for a certificate too, first in the 1995 draft of version 2."
+  ja: "ブラウザーは店の[[x509|X.509 証明書]]を確かめられるが、店からはブラウザーの相手が誰か分からず、結局[[password|パスワード]]を聞いていた。SSL では、サーバーも相手に証明書を求められる。1995年の第2版の草案にすでにあった。"
+builds_on: [x509]
+still_used:
+  en: "Rare for people, common between services: service meshes, banking APIs, company devices."
+  ja: "人のログインではまれ。サービス同士ではよく使う。サービスメッシュ、銀行の API、会社支給の端末など。"
+sources:
+  - title: "The SSL Protocol, version 2 draft (1995)"
+    url: https://datatracker.ietf.org/doc/html/draft-hickman-netscape-ssl-00
+  - title: "RFC 6101, The SSL Protocol Version 3.0 (the 1996 protocol, published 2011)"
+    url: https://www.rfc-editor.org/rfc/rfc6101
+  - title: "RFC 9846, TLS 1.3 (2026)"
+    url: https://www.rfc-editor.org/rfc/rfc9846

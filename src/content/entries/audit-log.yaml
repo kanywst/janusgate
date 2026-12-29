@@ -1,0 +1,22 @@
+name: "Audit log"
+name_ja: "監査ログ"
+aliases: ["audit trail", "security log", "accountability", "証跡"]
+year: 1983
+year_basis: published
+question: 5
+status: concept
+one_line:
+  en: "A protected record of who did what and when, kept so that it can be checked later."
+  ja: "誰が、いつ、何をしたかの記録。後で調べられるように、改変から守って残す。"
+why:
+  en: "When a secret leaked, investigators had to ask around about who had been using the machine. The US Department of Defense made the record a requirement: a trusted system must log security events and protect the log from the people it describes."
+  ja: "秘密が漏れたとき、誰が使っていたかは聞いて回るしかなかった。米国防総省は記録を要件にした。信頼できるシステムは、セキュリティに関わる出来事を記録し、その記録を改変から守らなければならない。"
+still_used:
+  en: "Every regulated industry, cloud activity logs, incident response."
+  ja: "規制のある業界すべて、クラウドの操作ログ、事故対応。"
+unverified:
+  en: "The year is that of the first edition, CSC-STD-001-83. We read the 1985 edition, which replaced it. The search by word of mouth is our illustration."
+  ja: "年は初版 CSC-STD-001-83 のもの。読んだのは、それを置き換えた1985年版。聞いて回る場面は説明のために置いた。"
+sources:
+  - title: "DoD 5200.28-STD, Trusted Computer System Evaluation Criteria, the \"Orange Book\" (1985)"
+    url: https://csrc.nist.gov/files/pubs/conference/1998/10/08/proceedings-of-the-21st-nissc-1998/final/docs/early-cs-papers/dod85.pdf

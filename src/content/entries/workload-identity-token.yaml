@@ -1,0 +1,27 @@
+name: "Workload Identity Token and proof"
+name_ja: "ワークロード ID トークンと所持証明"
+aliases: ["WIT", "WPT", "WIC", "Workload Proof Token", "Workload Identity Certificate", "draft-ietf-wimse-workload-creds", "draft-ietf-wimse-wpt"]
+year: 2024
+year_basis: first-draft
+question: 2
+status: draft
+draft:
+  group: "IETF WIMSE Working Group"
+  name: draft-ietf-wimse-workload-creds
+  version: "03"
+  date: "2026-10-30"
+one_line:
+  en: "A program's signed name tag, plus a fresh signature on each request to show the tag is its own."
+  ja: "プログラムの署名付きの名札。要求ごとに新しい署名を添えて、自分の名札だと示す。"
+why:
+  en: "Between services, [[mtls|mutual TLS]] proves identity only as far as the next proxy that opens the connection, and a plain token works for anyone who copies it. This pair keeps the proof inside the request, so it survives the proxies. It is tied to one request and expires within minutes, which makes a copy much harder to reuse."
+  ja: "サービス間の [[mtls]] が証明になるのは、接続を開く次のプロキシまで。ただのトークンは、写した者が誰でも使える。この組み合わせは証明を要求の中に入れるので、プロキシを越えても残る。証明は1つの要求に結び付き、数分で切れるので、写しても使い回しにくい。"
+builds_on: [svid, dpop]
+still_used:
+  en: "Not final."
+  ja: "未確定。"
+sources:
+  - title: "draft-ietf-wimse-workload-creds"
+    url: https://datatracker.ietf.org/doc/draft-ietf-wimse-workload-creds/
+  - title: "draft-ietf-wimse-wpt"
+    url: https://datatracker.ietf.org/doc/draft-ietf-wimse-wpt/

@@ -1,0 +1,27 @@
+name: "X.509 certificate"
+name_ja: "X.509 証明書"
+aliases: ["X.509", "public key certificate", "digital certificate", "TLS certificate", "PKI", "CA", "certificate authority", "証明書", "認証局"]
+year: 1988
+year_basis: standardized
+question: 1
+status: standard
+one_line:
+  en: "A signed statement that a certain key belongs to a certain name."
+  ja: "「この鍵はこの名前のもの」と書かれ、署名された証明書。"
+why:
+  en: "Two strangers could encrypt messages with each other's public keys, but neither could tell whose key they had been handed. The [[x500]] designers had an issuer sign the name and the key together, so checking one signature replaced a phone call."
+  ja: "公開鍵があれば知らない相手とも暗号で話せるが、渡された鍵が誰のものかは分からない。[[x500]] の設計者は、名前と鍵をまとめて発行者に署名させた。電話で確かめる代わりに、署名を1つ検証すれば済む。"
+builds_on: [x500]
+still_used:
+  en: "Every HTTPS website, smart cards, code signing, service-to-service connections."
+  ja: "すべての HTTPS サイト、IC カード、コード署名、サービス間の接続。"
+also:
+  question: 2
+  note:
+    en: "People say \"log in with a certificate\", but the certificate is public and proves nothing by itself. It says who a key belongs to; using the key is the proof, and that is [[mtls|mutual TLS]]."
+    ja: "「証明書でログインする」と言うが、証明書は公開情報で、それだけでは何の証明にもならない。鍵が誰のものかを述べるだけで、証明になるのは鍵を使うこと。そちらは [[mtls]] が受け持つ。"
+sources:
+  - title: "ITU-T X.509 (11/88)"
+    url: https://www.itu.int/rec/T-REC-X.509-198811-S/en
+  - title: "RFC 5280, Internet X.509 PKI Certificate and CRL Profile (2008)"
+    url: https://www.rfc-editor.org/rfc/rfc5280

@@ -1,0 +1,26 @@
+name: "Open Policy Agent"
+aliases: ["OPA", "Rego", "policy as code", "Gatekeeper"]
+year: 2016
+year_basis: shipped
+question: 4
+status: product
+one_line:
+  en: "An open-source program that answers \"is this allowed?\" from rules kept in text files."
+  ja: "テキストファイルに書いた規則から「これはしてよいか」に答える、オープンソースのプログラム。"
+why:
+  en: "Access rules were scattered through the code of many services in several languages, so changing one meant a release of each. OPA moves the rules into files that can be reviewed and tested, and the services ask it."
+  ja: "アクセスの規則は、いくつもの言語で書かれた多数のサービスのコードに散らばり、1つ変えるにも全部を出し直していた。OPA は、規則をレビューもテストもできるファイルに移し、サービスはそこに尋ねる。"
+builds_on: [pdp-pep]
+still_used:
+  en: "Kubernetes admission checks, API gateways, infrastructure reviews."
+  ja: "Kubernetes の受け入れ検査、API ゲートウェイ、インフラ設定の検査。"
+origin:
+  en: "A graduated project of the Cloud Native Computing Foundation since 2021."
+  ja: "2021年から Cloud Native Computing Foundation の卒業プロジェクト。"
+sources:
+  - title: "OPA release v0.1.0 (2016)"
+    url: https://github.com/open-policy-agent/opa/releases/tag/v0.1.0
+  - title: "Open Policy Agent documentation"
+    url: https://www.openpolicyagent.org/docs
+  - title: "CNCF project page: OPA"
+    url: https://www.cncf.io/projects/open-policy-agent-opa/

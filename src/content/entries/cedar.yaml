@@ -1,0 +1,28 @@
+name: "Cedar"
+aliases: ["Cedar policy language", "Amazon Verified Permissions", "AWS Cedar"]
+year: 2022
+year_basis: shipped
+question: 4
+status: product
+one_line:
+  en: "A small language for writing who may do what, made so that a tool can check the rules themselves."
+  ja: "誰が何をしてよいかを書く小さな言語。規則そのものを道具で検査できるように作られている。"
+why:
+  en: "Application teams wrote permission checks as ordinary code, mixed with everything else, and nobody could say for certain what the whole set allowed. Cedar keeps the rules apart and small enough to analyse."
+  ja: "アプリの開発チームは、権限の確認を普通のコードに混ぜて書いていて、全体で何が許されるのかを誰も言い切れなかった。Cedar は規則を切り離し、解析できる大きさに保つ。"
+builds_on: [rbac, abac]
+still_used:
+  en: "AWS services and applications that embed the open-source library."
+  ja: "AWS のサービスと、オープンソースのライブラリを組み込んだアプリ。"
+origin:
+  en: "Created by Amazon Web Services. It first appeared in a preview of Amazon Verified Permissions in November 2022, became open source in May 2023, and was accepted into the Cloud Native Computing Foundation as a sandbox project in October 2025."
+  ja: "Amazon Web Services が作った。2022年11月に Amazon Verified Permissions のプレビューで登場し、2023年5月にオープンソースになり、2025年10月に Cloud Native Computing Foundation のサンドボックスプロジェクトになった。"
+sources:
+  - title: "AWS, Amazon Verified Permissions preview (2022)"
+    url: https://aws.amazon.com/about-aws/whats-new/2022/11/amazon-verified-permissions-preview/
+  - title: "AWS, Introducing Cedar, an open-source language for access control (2023)"
+    url: https://aws.amazon.com/about-aws/whats-new/2023/05/cedar-open-source-language-access-control/
+  - title: "Cedar documentation"
+    url: https://docs.cedarpolicy.com/
+  - title: "CNCF project page: Cedar"
+    url: https://www.cncf.io/projects/cedar/

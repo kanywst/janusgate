@@ -1,0 +1,30 @@
+name: "Web Bot Auth"
+aliases: ["HTTP Message Signatures", "RFC 9421", "bot authentication", "crawler", "signed agents", "ボット", "クローラー"]
+year: 2025
+year_basis: first-draft
+question: 2
+status: draft
+draft:
+  group: "IETF Web Bot Auth Working Group"
+  name: draft-ietf-webbotauth-httpsig-protocol
+  version: "01"
+  date: "2026-10-29"
+one_line:
+  en: "Automated visitors sign their web requests, so a site can tell whose they are."
+  ja: "自動の訪問者がウェブの要求に署名し、サイトが誰のものかを見分けられるようにする。"
+why:
+  en: "Sites recognized a crawler by a line of text it sent about itself, which anyone can copy, or by lists of network addresses that do not prove who is behind them. As AI agents began to browse for people, guessing stopped being good enough."
+  ja: "サイトは、クローラーが自分で名乗る1行か、本当の持ち主までは示せないアドレスの一覧で相手を見分けていた。名乗りは誰でも真似できる。AI エージェントが人の代わりにウェブを見て回るようになり、推測では足りなくなった。"
+still_used:
+  en: "Not final. Some crawlers, agents and website protection services."
+  ja: "未確定。一部のクローラー、エージェント、サイト保護サービス。"
+also:
+  question: 1
+  note:
+    en: "Its aim is to learn who is visiting. What it adds is the signature that makes the claim checkable, so we file it under proof."
+    ja: "目的は誰が来たかを知ることだが、加えたのは名乗りを確かめるための署名なので、証明に置いた。"
+sources:
+  - title: "draft-ietf-webbotauth-httpsig-protocol"
+    url: https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/
+  - title: "RFC 9421, HTTP Message Signatures (2024)"
+    url: https://www.rfc-editor.org/rfc/rfc9421

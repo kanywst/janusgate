@@ -1,0 +1,27 @@
+name: "OAuth 2.0"
+aliases: ["OAuth", "OAuth2", "RFC 6749", "authorization server", "access token", "scope", "client credentials", "アクセストークン", "認可サーバー", "スコープ"]
+year: 2012
+year_basis: standardized
+question: 3
+status: standard
+one_line:
+  en: "You allow an app to do certain things for you, and it gets a limited token instead of your password."
+  ja: "アプリに特定のことだけを任せる。アプリが受け取るのは、パスワードではなく、できることを絞ったトークン。"
+why:
+  en: "People still gave apps their [[password|password]], and the only way to stop one app was to change it for all of them. [[oauth-1]] fixed that but made every developer compute signatures by hand, and it fitted phones badly. OAuth 2.0 leaned on HTTPS and described separate paths for websites, phones and servers."
+  ja: "まだ多くの人が[[password|パスワード]]をアプリに渡していて、1つのアプリを止めるには、パスワードを変えて全部のアプリを止めるしかなかった。[[oauth-1]] はそれを解決したが、開発者に署名の計算を強い、スマートフォンにも合わなかった。OAuth 2.0 は HTTPS に頼り、ウェブ、スマートフォン、サーバーの手順を分けた。"
+replaced: [oauth-1]
+still_used:
+  en: "\"Connect your calendar\", app permissions, most public APIs."
+  ja: "「カレンダーと連携」、アプリの権限の確認画面、公開 API の大半。"
+also:
+  question: 4
+  note:
+    en: "It is called an authorization framework, and its scopes limit what the app may do. But the API still decides each request. What OAuth adds is that the user agreed to let this app act for them."
+    ja: "名前は「認可」の枠組みで、スコープはアプリにできることを絞る。それでも、個々の要求を通すかは API が決める。OAuth が加えたのは、「利用者がこのアプリに代理を任せた」という事実。"
+unverified:
+  en: "That signatures and phones were the trouble with OAuth 1.0 is general knowledge; the RFC does not say it."
+  ja: "OAuth 1.0 の難点が署名とスマートフォンだったことは一般に知られている話で、RFC には書かれていない。"
+sources:
+  - title: "RFC 6749, The OAuth 2.0 Authorization Framework (2012)"
+    url: https://www.rfc-editor.org/rfc/rfc6749

@@ -1,0 +1,23 @@
+name: "Relationship-based access control"
+name_ja: "関係ベースアクセス制御"
+aliases: ["ReBAC", "relationship tuples", "Gates", "social network access control", "関係"]
+year: 2007
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "You may see something because of how you are connected to it, such as being a friend of its owner."
+  ja: "対象とのつながりで見られるかが決まる。たとえば、持ち主の友人だから見られる。"
+why:
+  en: "On social networks people shared photos with \"friends of friends\". No administrator could keep that as a [[rbac|role]] or an [[acl|access control list]], because it changed whenever anyone made a friend. Carrie Gates named the idea of deciding by the relationship itself."
+  ja: "SNS では「友達の友達まで」に写真を見せる。誰かが友達を増やすたびに変わるので、管理者が[[rbac|役割]]や[[acl|アクセス制御リスト]]で保つのは無理がある。つながりそのもので決める考え方に、Carrie Gates が名前を付けた。"
+builds_on: [acl, rbac]
+still_used:
+  en: "Social networks, shared documents and folders, software with teams inside organizations."
+  ja: "SNS、共有文書やフォルダー、組織の中にチームがあるソフトウェア。"
+unverified:
+  en: "Gates's 2007 workshop paper is cited through Fong (2011), which credits her with the term; we did not open the original."
+  ja: "Gates の2007年の論文は、命名者として彼女を挙げる Fong (2011年) を通して引いた。原文は開けていない。"
+sources:
+  - title: "Fong, Relationship-Based Access Control: Protection Model and Policy Language (2011)"
+    url: https://pages.cpsc.ucalgary.ca/~pwlfong/Pub/codaspy2011.pdf

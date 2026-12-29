@@ -1,0 +1,26 @@
+name: "Shared Signals and CAEP"
+name_ja: "Shared Signals と CAEP"
+aliases: ["SSF", "Shared Signals Framework", "CAEP", "Continuous Access Evaluation Profile", "RISC", "continuous access evaluation", "CAE", "SET", "Security Event Token", "継続的アクセス評価"]
+year: 2025
+year_basis: standardized
+question: 5
+status: standard
+one_line:
+  en: "Services tell each other at once when something about a user or device changes, such as a stolen laptop."
+  ja: "ノート PC が盗まれたなど、利用者や端末の状況が変わったら、サービス同士がすぐ知らせ合う。"
+why:
+  en: "Access was checked once, at login. If the laptop was stolen an hour later, the login service knew and the ten open applications did not. A Google engineer proposed in 2019 that each side publish such events and the others subscribe."
+  ja: "アクセスの確認は、ログインのときの1回だけだった。1時間後にノート PC が盗まれても、知っているのはログインサービスだけで、開いている10個のアプリは知らない。2019年、Google の技術者が、出来事を互いに発行し、購読し合う方式を提案した。"
+builds_on: [backchannel-logout, jwt]
+still_used:
+  en: "Large identity and device-management products."
+  ja: "大手の認証製品や端末管理製品。"
+sources:
+  - title: "OpenID Foundation, Three Shared Signals Final Specifications Approved (2025)"
+    url: https://openid.net/three-shared-signals-final-specifications-approved/
+  - title: "OpenID CAEP 1.0"
+    url: https://openid.net/specs/openid-caep-1_0-final.html
+  - title: "Google Cloud, Re-thinking federated identity with CAEP (2019)"
+    url: https://cloud.google.com/blog/products/identity-security/re-thinking-federated-identity-with-the-continuous-access-evaluation-protocol
+  - title: "RFC 8417, Security Event Token (2018)"
+    url: https://www.rfc-editor.org/rfc/rfc8417

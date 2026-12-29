@@ -1,0 +1,20 @@
+name: "OAuth 1.0"
+aliases: ["OAuth 1.0a", "RFC 5849", "three-legged OAuth"]
+year: 2007
+year_basis: published
+question: 3
+status: historical
+one_line:
+  en: "Let one website use your account on another without giving it your password."
+  ja: "あるサイトに、別のサイトの自分のアカウントを使わせる。パスワードは渡さない。"
+why:
+  en: "To print photos kept on another site, you typed that site's [[password|password]] into the printing site, which could then do anything as you. Several sites had built their own fixes, and a small community of web developers merged them into one."
+  ja: "別のサイトに置いた写真を印刷するには、そのサイトの[[password|パスワード]]を印刷サイトに打ち込んでいた。渡せば、印刷サイトは何でもできてしまう。いくつものサイトが自前の対策を作っていて、ウェブ開発者の小さな集まりがそれを1つにまとめた。"
+still_used:
+  en: "Mostly historical."
+  ja: "ほぼ歴史上のもの。"
+sources:
+  - title: "OAuth Core 1.0 (2007)"
+    url: https://oauth.net/core/1.0/
+  - title: "RFC 5849, The OAuth 1.0 Protocol (2010)"
+    url: https://www.rfc-editor.org/rfc/rfc5849

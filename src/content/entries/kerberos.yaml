@@ -1,0 +1,28 @@
+name: "Kerberos"
+aliases: ["KDC", "ticket granting ticket", "TGT", "krb5", "ケルベロス"]
+year: 1988
+year_basis: published
+question: 2
+status: standard
+one_line:
+  en: "You prove yourself once to a central server and get short-lived tickets that other services accept."
+  ja: "中央のサーバーに一度だけ本人だと示すと、ほかのサービスで使える短命のチケットがもらえる。"
+why:
+  en: "MIT put workstations all over campus, each fully controlled by whoever sat at it, so a server could not believe what one claimed about its user. Sending a [[password|password]] to every service would have exposed it on the network. Project Athena used a trusted third party instead."
+  ja: "MIT は学内のあちこちにワークステーションを置いた。座った人が何でもできる機械なので、「使っているのは誰々です」という申告は信用できない。各サービスに[[password|パスワード]]を送れば、ネットワークで漏れる。Athena 計画は、信頼できる第三者を立てることにした。"
+builds_on: [needham-schroeder]
+still_used:
+  en: "Windows domains (Active Directory), university and big-data clusters."
+  ja: "Windows ドメイン (Active Directory)、大学、ビッグデータ基盤。"
+also:
+  question: 5
+  note:
+    en: "A ticket simply runs out, which limits a stolen one without any revocation. The expiry is a side effect of the proof, so it stays here."
+    ja: "チケットは放っておいても切れるので、盗まれても被害が限られる。ただし期限は証明の仕組みの一部なので、ここに置く。"
+sources:
+  - title: "Kerberos Authentication and Authorization System, Project Athena Technical Plan (1988)"
+    url: https://web.mit.edu/saltzer/www/publications/athenaplan/e.2.1.pdf
+  - title: "Designing an Authentication System: a Dialogue in Four Scenes (1988)"
+    url: https://web.mit.edu/kerberos/dialogue.html
+  - title: "RFC 4120, Kerberos V5 (2005)"
+    url: https://www.rfc-editor.org/rfc/rfc4120

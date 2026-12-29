@@ -1,0 +1,26 @@
+name: "Identity Assertion JWT Authorization Grant"
+aliases: ["ID-JAG", "Cross-App Access", "XAA", "identity assertion authorization grant"]
+year: 2024
+year_basis: first-draft
+question: 3
+status: draft
+draft:
+  group: "IETF OAuth Working Group"
+  name: draft-ietf-oauth-identity-assertion-authz-grant
+  version: "06"
+  date: "2026-10-31"
+one_line:
+  en: "A company's login service, not each employee, approves one work app using another."
+  ja: "仕事のアプリが別のアプリを使うことを、社員1人ずつではなく、会社のログインサービスが承認する。"
+why:
+  en: "Every employee clicked \"allow\" for each pair of work apps, and the company's login service could not see those links. Both apps already trust the same [[identity-provider|identity provider]], so this draft lets it hand one app a note that the other accepts."
+  ja: "社員は、仕事のアプリの組み合わせごとに「許可」を押していた。会社のログインサービスからは、その接続が見えなかった。どちらのアプリも同じ[[identity-provider|IdP]] を信頼している。この草案では、IdP が片方のアプリに、もう片方が受け入れる書面を渡せる。"
+builds_on: [identity-chaining, token-exchange, openid-connect]
+still_used:
+  en: "Not final. The MCP project has an extension for company-managed access."
+  ja: "未確定。MCP プロジェクトには、会社が管理するアクセスのための拡張がある。"
+sources:
+  - title: "draft-ietf-oauth-identity-assertion-authz-grant"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/
+  - title: "MCP extension, Enterprise-Managed Authorization (applies ID-JAG)"
+    url: https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/stable/enterprise-managed-authorization/2026-07-28/enterprise-managed-authorization.mdx

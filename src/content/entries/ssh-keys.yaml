@@ -1,0 +1,25 @@
+name: "SSH public key login"
+name_ja: "SSH 公開鍵ログイン"
+aliases: ["SSH", "public key authentication", "authorized_keys", "ssh-keygen", "公開鍵認証"]
+year: 1996
+year_basis: published
+question: 2
+status: standard
+one_line:
+  en: "Log in to a remote computer by using a private key that never leaves your own."
+  ja: "手元から出ない秘密鍵を使って、離れたコンピューターにログインする。"
+why:
+  en: "Administrators logged in with telnet and rlogin, which sent the [[password|password]] in the clear or simply trusted the calling machine's name. Tatu Ylönen wrote SSH to replace them over networks nobody could trust."
+  ja: "管理者は telnet や rlogin でログインしていた。[[password|パスワード]]は平文で流れ、相手の名前だけで信用することもあった。Tatu Ylönen は、信用できないネットワークの上でそれらを置き換えるために SSH を書いた。"
+builds_on: [password]
+still_used:
+  en: "Server administration, Git hosting, automation scripts."
+  ja: "サーバー管理、Git のホスティング、自動化スクリプト。"
+unverified:
+  en: "We read the abstract of the 1996 paper. How telnet and rlogin exposed passwords is general knowledge, not a quote."
+  ja: "読んだのは1996年の論文の要旨。telnet と rlogin の弱点は一般に知られている話で、引用ではない。"
+sources:
+  - title: "Ylönen, SSH: Secure Login Connections over the Internet (1996)"
+    url: https://www.usenix.org/legacy/publications/library/proceedings/sec96/ylonen.html
+  - title: "RFC 4252, The SSH Authentication Protocol (2006)"
+    url: https://www.rfc-editor.org/rfc/rfc4252

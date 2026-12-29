@@ -1,0 +1,27 @@
+name: "Client ID metadata document"
+name_ja: "クライアント ID メタデータ文書"
+aliases: ["CIMD", "client_id URL", "OAuth Client ID Metadata Document"]
+year: 2024
+year_basis: first-draft
+question: 1
+status: draft
+draft:
+  group: "IETF OAuth Working Group"
+  name: draft-ietf-oauth-client-id-metadata-document
+  version: "03"
+  date: "2026-11-02"
+one_line:
+  en: "An app's identifier is a web address, and the page there describes the app."
+  ja: "アプリの識別子をウェブのアドレスにし、そのページにアプリの説明を置く。"
+why:
+  en: "With [[dynamic-client-registration|dynamic client registration]], every copy of an app registered itself with every server, and servers filled up with entries nobody cleaned. If the identifier is an address the author controls, the server can read the description there and store nothing in advance."
+  ja: "[[dynamic-client-registration|動的クライアント登録]]では、アプリの1つ1つが各サーバーに登録し、誰も片付けない記録がたまった。識別子が作者の管理するアドレスなら、サーバーはそこで説明を読めばよく、事前に何も保存しなくて済む。"
+builds_on: [dynamic-client-registration]
+still_used:
+  en: "Not final. The MCP specification recommends it."
+  ja: "未確定。MCP の仕様が推奨している。"
+sources:
+  - title: "draft-ietf-oauth-client-id-metadata-document"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/
+  - title: "MCP specification 2026-07-28, Authorization"
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization

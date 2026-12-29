@@ -1,0 +1,26 @@
+name: "OAuth 2.1"
+aliases: ["OAuth 2.1 draft", "draft-ietf-oauth-v2-1"]
+year: 2020
+year_basis: first-draft
+question: 3
+status: draft
+draft:
+  group: "IETF OAuth Working Group"
+  name: draft-ietf-oauth-v2-1
+  version: "18"
+  date: "2026-12-11"
+one_line:
+  en: "OAuth 2.0 with its later fixes folded in and its unsafe parts removed."
+  ja: "OAuth 2.0 に、その後の修正を取り込み、危ない部分を取り除いたもの。"
+why:
+  en: "To use [[oauth-2]] safely, a developer had to read the 2012 text, then [[pkce]], then several later documents that said which parts of the first to avoid. The draft puts it in one place."
+  ja: "[[oauth-2]] を安全に使うには、2012年の文書を読み、[[pkce]] を読み、さらに「最初の文書のどこを避けるか」を書いた後の文書をいくつも読む必要があった。この草案は、それを1つにまとめる。"
+builds_on: [oauth-2, pkce]
+still_used:
+  en: "Already named as a requirement by the MCP specification, although it is unfinished."
+  ja: "未完成だが、MCP の仕様がすでに必須として挙げている。"
+sources:
+  - title: "draft-ietf-oauth-v2-1"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/
+  - title: "MCP specification 2026-07-28, Authorization (requires OAuth 2.1, draft 13)"
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization

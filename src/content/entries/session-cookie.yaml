@@ -1,0 +1,24 @@
+name: "Session cookie"
+name_ja: "セッション Cookie"
+aliases: ["cookie", "Set-Cookie", "session ID", "web session", "クッキー", "セッション"]
+year: 1997
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A small value the website gives your browser after login, which the browser sends back so you need not log in again."
+  ja: "ログイン後にサイトがブラウザーへ渡す小さな値。次からはこれを送り返すので、ログインし直さなくて済む。"
+why:
+  en: "The web forgets you between two clicks, so a site had to make you send the [[password|password]] with every page or ask again. Netscape let a site leave a note in the browser and read it on the next visit."
+  ja: "ウェブはクリックのたびに相手を忘れる。サイトは毎回[[password|パスワード]]を送らせるか、聞き直すしかなかった。Netscape は、サイトがブラウザーにメモを残し、次に来たとき読めるようにした。"
+builds_on: [http-basic]
+still_used:
+  en: "Almost every website with a login."
+  ja: "ログインのあるウェブサイトのほぼすべて。"
+sources:
+  - title: "Netscape, Client Side State: HTTP Cookies (archived copy)"
+    url: https://curl.se/rfc/cookie_spec.html
+  - title: "RFC 2109, HTTP State Management Mechanism (1997)"
+    url: https://www.rfc-editor.org/rfc/rfc2109
+  - title: "RFC 6265, HTTP State Management Mechanism (2011)"
+    url: https://www.rfc-editor.org/rfc/rfc6265

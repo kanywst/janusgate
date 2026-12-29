@@ -1,0 +1,24 @@
+name: "Zanzibar"
+aliases: ["Google Zanzibar", "OpenFGA", "SpiceDB", "relationship tuples", "FGA", "fine-grained authorization"]
+year: 2019
+year_basis: published
+question: 4
+status: product
+one_line:
+  en: "Google's one shared service that answers \"may this person see this?\" for its products."
+  ja: "「この人はこれを見てよいか」に、Google の各製品のために答える共通のサービス。"
+why:
+  en: "Each Google product checked sharing in its own way, and a file shared in one had to be respected when it appeared in another. Google built one store of who-relates-to-what and described it in a paper, which others then rebuilt as open source."
+  ja: "Google の製品は、共有の確認をそれぞれ別の方法でしていた。ある製品で共有したものは、別の製品に現れたときも同じ扱いでなければならない。Google は「誰が何とどうつながるか」の保管庫を1つ作り、論文で説明した。それを見て、オープンソースの実装がいくつも作られた。"
+builds_on: [rebac, acl]
+still_used:
+  en: "Inside Google, and in products modelled on the paper such as OpenFGA."
+  ja: "Google の社内と、OpenFGA など論文を手本にした製品。"
+unverified:
+  en: "We read the abstract. The state of affairs before Zanzibar is our reading of it."
+  ja: "読んだのは要旨。Zanzibar より前の状況は、そこからの読み取り。"
+sources:
+  - title: "Zanzibar: Google's Consistent, Global Authorization System (2019)"
+    url: https://www.usenix.org/conference/atc19/presentation/pang
+  - title: "OpenFGA concepts"
+    url: https://openfga.dev/docs/concepts

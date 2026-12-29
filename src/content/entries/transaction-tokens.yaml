@@ -1,0 +1,25 @@
+name: "Transaction tokens"
+name_ja: "トランザクショントークン"
+aliases: ["Txn-Token", "TraT", "draft-ietf-oauth-transaction-tokens", "call chain"]
+year: 2023
+year_basis: first-draft
+question: 3
+status: draft
+draft:
+  group: "IETF OAuth Working Group"
+  name: draft-ietf-oauth-transaction-tokens
+  version: "11"
+  date: "2026-07-30"
+one_line:
+  en: "A short-lived signed note that follows one request through all of a company's internal services."
+  ja: "1件の要求に付いて、社内の全サービスを回る、短命の署名付きの書面。"
+why:
+  en: "Behind one click, a dozen services call each other. The first checked the user's token; the rest saw only a colleague and believed it. An intruder in any of them could invent requests. The note says who asked and for what, and cannot be altered on the way."
+  ja: "1回のクリックの裏で、十数個のサービスが呼び合う。利用者のトークンを確かめるのは最初の1つで、残りは仲間の言うことを信じていた。どこか1つに入られれば、要求を捏造できる。この書面には誰が何を頼んだかが書かれ、途中で書き換えられない。"
+builds_on: [token-exchange, jwt]
+still_used:
+  en: "Not final. We found no public record of who uses it."
+  ja: "未確定。どこで使われているかの公開情報は見つかっていない。"
+sources:
+  - title: "draft-ietf-oauth-transaction-tokens"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/

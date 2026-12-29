@@ -1,0 +1,25 @@
+name: "Role-based access control"
+name_ja: "ロールベースアクセス制御"
+aliases: ["RBAC", "roles", "INCITS 359", "ロール", "役割"]
+year: 1992
+year_basis: published
+question: 4
+status: standard
+one_line:
+  en: "Give permissions to a job role, then give people the role."
+  ja: "権限を役割に付け、人には役割を割り当てる。"
+why:
+  en: "When a nurse changed wards, an administrator edited every [[acl|list]] she was on, by hand, and usually missed some. David Ferraiolo and Rick Kuhn at NIST observed that companies decide by job, not by person, and put the job in the middle."
+  ja: "看護師が病棟を移ると、管理者は名前が載っている[[acl|一覧]]を1つずつ手で直し、たいてい漏れが出た。NIST の David Ferraiolo と Rick Kuhn は、会社の判断は人ではなく職務で決まると見て、間に役割を挟んだ。"
+builds_on: [acl, mandatory-access-control]
+still_used:
+  en: "Most business software, databases, Kubernetes, cloud consoles."
+  ja: "ほとんどの業務ソフト、データベース、Kubernetes、クラウドの管理画面。"
+unverified:
+  en: "The nurse is our illustration, not an example taken from the source."
+  ja: "看護師の例は説明のために置いたもので、出典にある事例ではない。"
+sources:
+  - title: "Ferraiolo and Kuhn, Role-Based Access Controls (1992)"
+    url: https://csrc.nist.gov/pubs/conference/1992/10/13/rolebased-access-controls/final
+  - title: "NIST, Role Based Access Control project"
+    url: https://csrc.nist.gov/projects/role-based-access-control

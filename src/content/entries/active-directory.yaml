@@ -1,0 +1,25 @@
+name: "Active Directory"
+aliases: ["AD", "AD DS", "domain controller", "Windows domain", "ドメインコントローラー"]
+year: 2000
+year_basis: shipped
+question: 1
+status: product
+one_line:
+  en: "Microsoft's directory of a company's people and computers, with the login service built in."
+  ja: "会社の人とコンピューターを載せた Microsoft の名簿。ログインの仕組みも入っている。"
+why:
+  en: "Files, mail and printers each wanted to know the staff, and administrators kept the same names in several places. Windows 2000 put one directory behind all of them, read with [[ldap]] and logged in to with [[kerberos]]."
+  ja: "ファイル、メール、プリンターがそれぞれ社員を知る必要があり、管理者は同じ名前を何か所にも登録していた。Windows 2000 は、その裏に名簿を1つ置いた。引くには [[ldap]]、ログインには [[kerberos]] を使う。"
+builds_on: [ldap, kerberos]
+still_used:
+  en: "Most companies that run Windows PCs."
+  ja: "Windows PC を使う会社の多く。"
+sources:
+  - title: "Microsoft, Windows 2000 launch announcement (2000)"
+    url: https://news.microsoft.com/source/2000/02/17/gates-ushers-in-next-generation-of-pc-computing-with-launch-of-windows-2000/
+  - title: "Microsoft, Introducing Windows 2000 Server, chapter 11: Active Directory"
+    url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-2000-server/bb742424(v=technet.10)
+  - title: "Microsoft, Active Directory Domain Services overview"
+    url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview
+  - title: "Microsoft, [MS-ADTS] Active Directory Technical Specification"
+    url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/d2435927-0999-4c62-8c6d-13ba31a52e1a

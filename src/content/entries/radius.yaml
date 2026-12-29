@@ -1,0 +1,28 @@
+name: "RADIUS"
+aliases: ["Remote Authentication Dial In User Service", "AAA"]
+year: 1997
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "Network equipment asks one central server whether a name and password are good."
+  ja: "名前とパスワードが正しいかを、ネットワーク機器が中央のサーバーに尋ねる。"
+why:
+  en: "An internet provider ran modem pools in many cities, and each box had its own list of customers. A new customer had to be typed into all of them. RADIUS kept one list and let every box ask it."
+  ja: "プロバイダーは各地にモデムの束を置き、機器ごとに顧客の一覧を持っていた。新しい顧客は、そのすべてに打ち込む必要がある。RADIUS は一覧を1つにまとめ、どの機器からも尋ねられるようにした。"
+builds_on: [password]
+still_used:
+  en: "Office Wi-Fi, VPNs, internet providers."
+  ja: "職場の Wi-Fi、VPN、プロバイダー。"
+also:
+  question: 4
+  note:
+    en: "The reply also says what service the caller gets, and a companion document adds messages for usage records. Three questions share one protocol; what it was reached for was the login check."
+    ja: "応答には、使えるサービスの内容も入る。利用記録は、別の文書が定めるメッセージで送る。3つの問いが1つの仕組みに同居しているが、必要とされたきっかけはログインの確認だった。"
+sources:
+  - title: "RFC 2058, RADIUS (1997)"
+    url: https://www.rfc-editor.org/rfc/rfc2058
+  - title: "RFC 2865, RADIUS (2000)"
+    url: https://www.rfc-editor.org/rfc/rfc2865
+  - title: "RFC 2059, RADIUS Accounting (1997)"
+    url: https://www.rfc-editor.org/rfc/rfc2059

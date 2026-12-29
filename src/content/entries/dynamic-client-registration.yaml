@@ -1,0 +1,22 @@
+name: "Dynamic client registration"
+name_ja: "動的クライアント登録"
+aliases: ["DCR", "RFC 7591", "client registration", "client_id"]
+year: 2015
+year_basis: standardized
+question: 1
+status: standard
+one_line:
+  en: "An app introduces itself to a login server by machine and gets an identifier back."
+  ja: "アプリがログインサーバーに自動で名乗り、識別子を受け取る。"
+why:
+  en: "A developer filled in a web form at each service to get an identifier for an app. That works for ten services, not for an app that must talk to servers its author has never heard of. DCR turned the form into a request."
+  ja: "開発者は、アプリの識別子をもらうために、サービスごとに登録フォームを埋めていた。10か所ならできるが、作者も知らないサーバーと話すアプリでは無理だ。DCR は、フォームを1つの要求に置き換えた。"
+builds_on: [oauth-2]
+still_used:
+  en: "Open banking, some AI tool connections. The MCP specification now marks it as deprecated."
+  ja: "オープンバンキング、AI ツールの一部の接続。MCP の仕様では非推奨になった。"
+sources:
+  - title: "RFC 7591, OAuth 2.0 Dynamic Client Registration Protocol (2015)"
+    url: https://www.rfc-editor.org/rfc/rfc7591
+  - title: "MCP specification 2026-07-28, Authorization"
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization

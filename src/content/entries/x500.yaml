@@ -1,0 +1,22 @@
+name: "X.500 directory"
+name_ja: "X.500 ディレクトリ"
+aliases: ["X.500", "DAP", "Directory Access Protocol", "distinguished name", "DN", "directory service", "ディレクトリサービス"]
+year: 1988
+year_basis: standardized
+question: 1
+status: standard
+one_line:
+  en: "A design for one worldwide address book of people, organizations and machines."
+  ja: "人、組織、機械を載せる、世界で1つの住所録の設計。"
+why:
+  en: "Every mail system and company kept its own list of people, and finding someone elsewhere meant asking a human. The telephone standards bodies designed a shared directory in which every entry has one unique name, from country down to person."
+  ja: "メールシステムも会社も自前の名簿を持ち、よその誰かを探すには人に尋ねるしかなかった。電話の標準化団体は、国から個人まで、どの項目にも一意の名前が付く共有の名簿を設計した。"
+still_used:
+  en: "The worldwide directory never arrived, but its naming style (CN=, O=, C=) is in every certificate."
+  ja: "世界で1つの名簿は実現しなかったが、名前の書き方 (CN=、O=、C=) は今もすべての証明書にある。"
+unverified:
+  en: "Only the date and title are confirmed from the ITU page. The background and the fate of the worldwide directory are from general knowledge."
+  ja: "ITU のページで確認できたのは日付と題名だけ。背景と、世界規模の名簿がどうなったかは、一般に知られている話として書いた。"
+sources:
+  - title: "ITU-T Recommendation X.500"
+    url: https://www.itu.int/rec/T-REC-X.500

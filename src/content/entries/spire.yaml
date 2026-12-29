@@ -1,0 +1,23 @@
+name: "SPIRE"
+aliases: ["SPIFFE Runtime Environment", "attestation", "node attestation", "workload attestation", "アテステーション"]
+year: 2017
+year_basis: shipped
+question: 2
+status: product
+one_line:
+  en: "The software that checks what a program really is, then hands it its SVID."
+  ja: "プログラムの正体を確かめてから、SVID を渡すソフトウェア。"
+why:
+  en: "To fetch a secret safely, a program first needed another secret, and that one had to be stored somewhere too. SPIRE looks at facts the program cannot choose, such as which machine and which account it runs under, and gives the [[svid]] only to a match."
+  ja: "秘密を安全に受け取るには、プログラムは先に別の秘密を持っていなければならず、それもどこかに置く必要があった。SPIRE は、どの機械のどのアカウントで動いているかなど、プログラム自身では選べない事実を見て、合うものにだけ [[svid]] を渡す。"
+builds_on: [spiffe, svid]
+still_used:
+  en: "Companies running their own SPIFFE setup."
+  ja: "SPIFFE を自前で動かす企業。"
+sources:
+  - title: "SPIRE concepts"
+    url: https://spiffe.io/docs/latest/spire-about/spire-concepts/
+  - title: "SPIRE releases (oldest listed: 0.2, November 2017)"
+    url: https://github.com/spiffe/spire/releases
+  - title: "CNCF project page: SPIRE"
+    url: https://www.cncf.io/projects/spire/

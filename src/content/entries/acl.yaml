@@ -1,0 +1,21 @@
+name: "Access control list"
+name_ja: "アクセス制御リスト"
+aliases: ["ACL", "access list"]
+year: 1965
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "A list attached to a file that says which people may do what with it."
+  ja: "ファイルごとに付ける、誰が何をしてよいかの一覧。"
+why:
+  en: "Once many people kept files on the same machine, some files had to be private, some shared with a few people, some open to all. The Multics designers hung a list of names and permitted actions on each file, so its owner could share it with two colleagues and nobody else."
+  ja: "同じ計算機に大勢がファイルを置くようになると、自分だけのもの、数人と共有するもの、全員に見せるものを分ける必要が出た。Multics の設計者は、名前と許可する操作の一覧をファイルごとに付けた。これで同僚2人にだけ見せられる。"
+still_used:
+  en: "File systems, cloud storage buckets, network equipment."
+  ja: "ファイルシステム、クラウドのストレージ、ネットワーク機器。"
+sources:
+  - title: "Daley and Neumann, A General-Purpose File System for Secondary Storage (1965)"
+    url: https://www.multicians.org/fjcc4.html
+  - title: "Multics glossary: Access Control List"
+    url: https://www.multicians.org/mga.html

@@ -1,0 +1,23 @@
+name: "Kerberos constrained delegation"
+name_ja: "Kerberos の制約付き委任"
+aliases: ["KCD", "S4U", "S4U2proxy", "S4U2self", "MS-SFU", "Kerberos delegation", "constrained delegation"]
+year: 2007
+year_basis: published
+question: 3
+status: product
+one_line:
+  en: "A Windows service may fetch a ticket in a user's name, but only for the services on its list."
+  ja: "Windows のサービスが、利用者の名義でチケットを取れる。ただし、一覧にあるサービスの分だけ。"
+why:
+  en: "A web server had to open the user's files on another machine. With plain [[kerberos]] forwarding, the user handed over a ticket good for everything, so breaking into that one web server was enough to become every visitor. Microsoft's extension narrows what can be done in the user's name."
+  ja: "ウェブサーバーが、別の機械にある利用者のファイルを開く必要があった。普通の [[kerberos]] の転送では、何にでも使えるチケットを渡すことになる。そのサーバーに侵入すれば、訪れた全員になりすませる。Microsoft の拡張は、利用者の名義でできることを狭めた。"
+builds_on: [kerberos]
+still_used:
+  en: "Windows web applications in front of file and database servers."
+  ja: "ファイルサーバーやデータベースの手前に置く Windows のウェブアプリ。"
+unverified:
+  en: "2007 is the date of the oldest published specification; the feature shipped in Windows earlier. The listed page confirms tickets on behalf of a user. The details of the list are from general knowledge, and in a newer variant the target service keeps it."
+  ja: "2007年は、公開された仕様で最も古い版の日付。機能自体はそれより前に Windows に載っていた。利用者の代わりにチケットを取ることは出典で確認できる。一覧の細部は一般に知られている話で、新しい方式では呼ばれる側のサービスが一覧を持つ。"
+sources:
+  - title: "Microsoft, [MS-SFU] Service for User and Constrained Delegation Protocol"
+    url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-sfu/3bff5864-8135-400e-bdd9-33b552051d94

@@ -1,0 +1,22 @@
+name: "HTTP Basic authentication"
+name_ja: "HTTP Basic 認証"
+aliases: ["Basic auth", "Authorization header", "WWW-Authenticate", "ベーシック認証"]
+year: 1996
+year_basis: published
+question: 2
+status: standard
+one_line:
+  en: "The browser sends your name and password with every request to a page."
+  ja: "ページを開くたびに、ブラウザーが名前とパスワードを送る。"
+why:
+  en: "A website that wants only some readers needs a way to turn the others away. HTTP/1.0 let a server refuse a page and ask for a [[password|password]]. The document itself warned that this is not a secure method on an open network."
+  ja: "一部の人だけに見せたいページでは、ほかの人を断る手段が要る。HTTP/1.0 では、サーバーがページを断り、[[password|パスワード]]を求められるようになった。文書自身が、開かれたネットワークでは安全な方法ではないと断っている。"
+builds_on: [password]
+still_used:
+  en: "Internal tools, test sites, API keys sent as a user name. Only safe over HTTPS."
+  ja: "社内ツール、検証用サイト、API キーをユーザー名として送る使い方。HTTPS の上でだけ使える。"
+sources:
+  - title: "RFC 1945, HTTP/1.0 (1996), section 11.1"
+    url: https://www.rfc-editor.org/rfc/rfc1945
+  - title: "RFC 7617, The 'Basic' HTTP Authentication Scheme (2015)"
+    url: https://www.rfc-editor.org/rfc/rfc7617

@@ -1,0 +1,27 @@
+name: "Refresh token and rotation"
+name_ja: "リフレッシュトークンとローテーション"
+aliases: ["refresh token rotation", "token rotation", "RFC 9700", "OAuth Security BCP", "offline access"]
+year: 2012
+year_basis: standardized
+question: 5
+status: standard
+one_line:
+  en: "A second, longer-lived token used only to fetch new short-lived ones, so access can be ended at the next refresh."
+  ja: "短命のトークンを取り直すためだけに使う、長めのトークン。次の更新のときに打ち切れる。"
+why:
+  en: "A token that lasts for months cannot be taken back once it leaks, and one that lasts minutes asks the user to log in all day. Splitting it in two lets the server say no at the next refresh. Rotation goes further: every refresh token works once, so a second use shows that a copy is loose, and the server cancels it."
+  ja: "何か月も使えるトークンは漏れたら取り返せず、数分で切れるトークンでは一日中ログインさせられる。2つに分ければ、サーバーは次の更新のときに断れる。ローテーションでは、更新用のトークンも1回きりにする。2度目に使われたら、写しが出回っていると分かり、サーバーは無効にする。"
+builds_on: [oauth-2]
+still_used:
+  en: "Phone apps and websites that keep you logged in."
+  ja: "ログインしたままにできるスマートフォンのアプリやウェブサイト。"
+also:
+  question: 3
+  note:
+    en: "It also keeps the user's permission alive while they are away. We place it by what the split was for: a regular moment at which access can be refused."
+    ja: "本人がいない間も許可を生かしておく道具でもある。ここでは、2つに分けた目的、つまり定期的に断れる機会を作ることで分類した。"
+sources:
+  - title: "RFC 6749, section 1.5 (2012)"
+    url: https://www.rfc-editor.org/rfc/rfc6749#section-1.5
+  - title: "RFC 9700, Best Current Practice for OAuth 2.0 Security (2025)"
+    url: https://www.rfc-editor.org/rfc/rfc9700

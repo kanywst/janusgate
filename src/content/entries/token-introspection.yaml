@@ -1,0 +1,20 @@
+name: "OAuth token introspection"
+name_ja: "OAuth トークンイントロスペクション"
+aliases: ["RFC 7662", "introspection endpoint", "opaque token", "トークン検証"]
+year: 2015
+year_basis: standardized
+question: 5
+status: standard
+one_line:
+  en: "An API asks the issuer whether a token is still good and what it stands for."
+  ja: "API が発行元に、このトークンはまだ有効か、何を表すかを尋ねる。"
+why:
+  en: "An API that received a random token could not read anything from it, so teams shared a database or invented a private call. A signed token avoids the call, but also hides that it was cancelled a minute ago. Introspection standardized the question."
+  ja: "乱数のトークンを受け取った API は、中身を読めない。チームごとにデータベースを共有したり、独自の問い合わせを作ったりしていた。署名付きのトークンなら問い合わせは要らないが、1分前に取り消されたことにも気付けない。この仕様は、尋ね方を1つにした。"
+builds_on: [token-revocation]
+still_used:
+  en: "APIs that must notice a cancelled token quickly."
+  ja: "取り消しにすぐ気付く必要がある API。"
+sources:
+  - title: "RFC 7662, OAuth 2.0 Token Introspection (2015)"
+    url: https://www.rfc-editor.org/rfc/rfc7662

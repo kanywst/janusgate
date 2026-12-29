@@ -1,0 +1,35 @@
+name: "AI agent identity"
+name_ja: "AI エージェントの身元"
+aliases: ["AIMS", "AI Identity Management System", "draft-ietf-wimse-aims", "draft-klrc-aiagent-auth", "agent authentication", "agentic identity", "non-human identity", "NHI", "エージェント認証"]
+year: 2026
+year_basis: first-draft
+question: 1
+status: draft
+draft:
+  group: "IETF WIMSE Working Group"
+  name: draft-ietf-wimse-aims
+  version: "01"
+  date: "2026-11-02"
+one_line:
+  en: "Treat an AI agent as a program with its own name, not as the person it works for."
+  ja: "AI エージェントを、使っている人本人としてではなく、独自の名前を持つプログラムとして扱う。"
+why:
+  en: "Agents were started with a person's own login or a shared key, so the records could not show whether the person or the agent had acted. The draft invents no new protocol. It shows how [[wimse]], [[spiffe]] and [[oauth-2]] already cover most of the need, and where they do not."
+  ja: "エージェントは、人のログインや共有の鍵で動かされていた。記録を見ても、やったのが人なのかエージェントなのか分からない。この草案は新しい方式を作らない。[[wimse]]、[[spiffe]]、[[oauth-2]] で必要の大半を満たせること、足りないのはどこかを示す。"
+builds_on: [wimse, spiffe]
+still_used:
+  en: "Not final. The IETF working group adopted it in 2026, and NIST published a concept paper on the same problem."
+  ja: "未確定。2026年に IETF の作業部会が採択した。NIST も同じ問題の構想文書を出している。"
+also:
+  question: 3
+  note:
+    en: "The person behind the agent matters just as much, which is \"on whose behalf?\". We split the two: naming the agent is here, and carrying the person's permission is under agent delegation."
+    ja: "エージェントの後ろにいる人も同じくらい大事で、それは「誰の代わりか」の問い。ここでは2つに分け、エージェントの名前はこの項目、人の許可の引き継ぎは「エージェントへの委任」に置いた。"
+unverified:
+  en: "That records cannot tell a person from an agent is our reading. The draft itself argues against static keys because they carry no identity."
+  ja: "記録で人とエージェントを区別できないという点は、こちらの読み取り。草案自身は、固定の鍵は身元を示さないとして退けている。"
+sources:
+  - title: "draft-ietf-wimse-aims, AI Identity Management System"
+    url: https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/
+  - title: "NIST NCCoE, Accelerating the Adoption of Software and AI Agent Identity and Authorization, concept paper (2026)"
+    url: https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd

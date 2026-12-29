@@ -1,0 +1,30 @@
+name: "setuid"
+aliases: ["set-user-ID", "SUID", "set user ID bit", "sudo"]
+year: 1972
+year_basis: published
+question: 3
+status: product
+one_line:
+  en: "A mark on a program file that makes it run with the rights of the file's owner instead of the person who started it."
+  ja: "プログラムのファイルに付ける印。起動した人ではなく、ファイルの所有者の権限で動くようになる。"
+why:
+  en: "Some programs must read a file that their users may not open directly. One example is the file that records how much computer time each person used: you may see your own line, not everyone's. Dennis Ritchie's answer was to lend the owner's rights to the program, and only while it runs."
+  ja: "利用者には直接開かせたくないが、プログラム経由なら見せてよいファイルがある。たとえば、各自の計算機の使用時間を記録したファイル。自分の分は見てよいが、全員の分は見せられない。Dennis Ritchie は、プログラムが動いている間だけ所有者の権限を貸すことにした。"
+still_used:
+  en: "Unix, Linux and macOS, in commands such as sudo."
+  ja: "Unix、Linux、macOS。sudo などのコマンド。"
+also:
+  question: 4
+  note:
+    en: "It decides what a program may do, but it does so by changing whose rights are used. The answer to \"may they?\" stays with the ordinary file permissions."
+    ja: "プログラムに何ができるかも決まるが、それは「誰の権限を使うか」を替えた結果。許可の判断そのものは、普通のファイル権限が受け持つ。"
+unverified:
+  en: "1972 is the date on the oldest manual page we opened. An earlier manual from 1971 may already describe it. The patent was filed in 1973 and published in 1979."
+  ja: "1972年は、確認できた最も古いマニュアルのページの日付。1971年のマニュアルにすでに載っている可能性がある。特許は1973年に出願され、1979年に公開された。"
+sources:
+  - title: "Unix Third Edition manual, chmod(II), dated 3/15/72"
+    url: https://github.com/dspinellis/unix-history-repo/blob/Research-V3/man/man2/chmod.2
+  - title: "Ritchie, US Patent 4,135,240: Protection of data file contents (filed 1973)"
+    url: https://patents.google.com/patent/US4135240A/en
+  - title: "POSIX: setuid()"
+    url: https://pubs.opengroup.org/onlinepubs/9699919799/functions/setuid.html

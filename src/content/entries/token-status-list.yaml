@@ -1,0 +1,25 @@
+name: "Token Status List"
+name_ja: "トークンステータスリスト"
+aliases: ["TSL", "status list", "draft-ietf-oauth-status-list", "credential revocation"]
+year: 2023
+year_basis: first-draft
+question: 5
+status: draft
+draft:
+  group: "IETF OAuth Working Group"
+  name: draft-ietf-oauth-status-list
+  version: "22"
+  date: "2026-12-15"
+one_line:
+  en: "One compact public list with a tiny entry per token, saying whether each is still good."
+  ja: "トークン1つにつき小さな欄を1つ割り当て、まだ有効かを示す、公開の圧縮された一覧。"
+why:
+  en: "A [[verifiable-credentials|digital licence]] on a phone may be valid for years, and asking the issuer at every check would tell it where the holder goes. The [[crl|certificate revocation list]] idea returns here, packed so tightly that a checker downloads many people's status at once, and the issuer does not learn whose was checked."
+  ja: "スマートフォンの[[verifiable-credentials|デジタル免許証]]は何年も有効なことがある。確認のたびに発行者へ尋ねれば、持ち主の行き先が伝わってしまう。ここで [[crl|失効リスト]]の考え方が戻ってきた。小さく詰めてあるので、確認する側は大勢の分をまとめて受け取り、誰を調べたかは発行者に伝わらない。"
+builds_on: [crl, jwt]
+still_used:
+  en: "Not final. Used in digital wallet designs."
+  ja: "未確定。デジタルウォレットの設計で使われている。"
+sources:
+  - title: "draft-ietf-oauth-status-list (approved, in the RFC Editor queue)"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/

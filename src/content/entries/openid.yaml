@@ -1,0 +1,23 @@
+name: "OpenID 1.1 and 2.0"
+name_ja: "OpenID 1.1 と 2.0"
+aliases: ["OpenID", "OpenID 2.0", "Yadis"]
+year: 2006
+year_basis: published
+question: 1
+status: historical
+one_line:
+  en: "Log in to any website by typing the address of a page you own."
+  ja: "自分が持つページのアドレスを打ち込んで、どのサイトにもログインする。"
+why:
+  en: "Leaving a comment on a blog meant making yet another account. [[saml]] needed the two sites to have an agreement first. OpenID let any site accept a visitor from any provider, with nobody in charge."
+  ja: "ブログにコメントするだけで、また新しいアカウントを作らされた。[[saml]] では、両方のサイトが先に取り決めておく必要がある。OpenID では、どのサイトも、どの提供元からの訪問者も受け入れられ、全体の管理者もいない。"
+still_used:
+  en: "Mostly historical. OpenID Connect took over the name."
+  ja: "ほぼ歴史上のもの。名前は OpenID Connect が引き継いだ。"
+sources:
+  - title: "OpenID Authentication 1.1 (2006)"
+    url: https://openid.net/specs/openid-authentication-1_1.html
+  - title: "OpenID Authentication 2.0 (2007)"
+    url: https://openid.net/specs/openid-authentication-2_0.html
+  - title: "OASIS, SAML V2.0 Technical Overview (agreement between the sites)"
+    url: https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html

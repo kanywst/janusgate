@@ -1,0 +1,20 @@
+name: "OAuth token revocation"
+name_ja: "OAuth トークンの失効"
+aliases: ["RFC 7009", "revoke endpoint", "revocation endpoint", "トークン無効化"]
+year: 2013
+year_basis: standardized
+question: 5
+status: standard
+one_line:
+  en: "The app tells the server that issued a token to cancel it."
+  ja: "アプリが発行元のサーバーに、このトークンを無効にしてほしいと伝える。"
+why:
+  en: "You logged out or deleted an app, and its token stayed good on the server because nobody told it. This gave apps one standard message for telling it."
+  ja: "ログアウトしても、アプリを消しても、サーバーは知らされないのでトークンは生きたまま。この仕様は、それを伝える標準の方法を用意した。"
+builds_on: [oauth-2]
+still_used:
+  en: "Apps that cancel their tokens when you sign out or remove them."
+  ja: "ログアウトや削除のときに、自分のトークンを無効にするアプリ。"
+sources:
+  - title: "RFC 7009, OAuth 2.0 Token Revocation (2013)"
+    url: https://www.rfc-editor.org/rfc/rfc7009

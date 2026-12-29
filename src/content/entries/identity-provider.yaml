@@ -1,0 +1,30 @@
+name: "Identity provider"
+name_ja: "アイデンティティプロバイダー"
+aliases: ["IdP", "IDP", "OP", "OpenID provider", "認証基盤"]
+year: 2005
+year_basis: published
+question: 1
+status: concept
+one_line:
+  en: "The one service that logs people in and then tells other sites who they are."
+  ja: "人をログインさせ、それが誰かをほかのサイトに伝える役のサービス。"
+why:
+  en: "Every web application kept its own table of names and passwords, so someone who left the company had to be deleted from each. Moving the login to one service left the applications with a single question to ask: who is this?"
+  ja: "ウェブアプリはどれも名前とパスワードの表を抱えていて、退職者が出ると1つずつ消して回った。ログインを1つのサービスに移すと、アプリは「これは誰か」と尋ねるだけで済む。"
+builds_on: [saml]
+still_used:
+  en: "Okta, Microsoft Entra ID, Google and Keycloak are products that fill this role."
+  ja: "Okta、Microsoft Entra ID、Google、Keycloak などの製品がこの役を担う。"
+also:
+  question: 2
+  note:
+    en: "The provider also checks the proof, but the sites behind it never see that. What reaches them is only the answer to \"who?\"."
+    ja: "証明を確かめるのもこのサービスだが、後ろのサイトからは見えない。届くのは「誰なのか」の答えだけ。"
+unverified:
+  en: "The year is that of SAML 2.0. The term may be older."
+  ja: "年は SAML 2.0 のもの。言葉自体はもっと古い可能性がある。"
+sources:
+  - title: "OASIS, SAML V2.0 Technical Overview"
+    url: https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html
+  - title: "NIST glossary: Identity Provider"
+    url: https://csrc.nist.gov/glossary/term/identity_provider

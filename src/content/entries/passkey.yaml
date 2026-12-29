@@ -1,0 +1,28 @@
+name: "Passkey"
+name_ja: "パスキー"
+aliases: ["passkeys", "multi-device FIDO credential", "synced passkey", "discoverable credential", "パスキー認証"]
+year: 2022
+year_basis: published
+question: 2
+status: product
+one_line:
+  en: "A login key kept by your phone, password manager or security key, often copied to your other devices."
+  ja: "スマートフォン、パスワード管理アプリ、セキュリティキーが保管するログイン用の鍵。ほかの端末にも写されることが多い。"
+why:
+  en: "A [[webauthn]] key lived in one device. Lose the phone and you were back to the [[password|password]], so sites could never remove it. Apple, Google and Microsoft agreed to sync the keys, giving up some strictness for something people can actually recover."
+  ja: "[[webauthn]] の鍵は1台の端末の中にあった。スマートフォンをなくせば[[password|パスワード]]に逆戻りなので、サイトはパスワードを廃止できない。Apple、Google、Microsoft は鍵を同期することで合意した。厳しさを少し譲り、なくしても取り戻せるようにした。"
+builds_on: [webauthn, password]
+still_used:
+  en: "Phones, laptops and a growing number of consumer websites."
+  ja: "スマートフォン、PC、増えつつある一般向けのサイト。"
+origin:
+  en: "The word was already in use when Apple, Google and Microsoft made their 2022 announcement. The FIDO Alliance now asks everyone to use it as an ordinary word, like \"password\"."
+  ja: "2022年に Apple、Google、Microsoft が発表したとき、すでに使われていた言葉。FIDO Alliance は、「パスワード」と同じ普通名詞として使うよう呼びかけている。"
+unverified:
+  en: "2022 is the year of the joint announcement. The listed sources do not give a shipping date."
+  ja: "2022年は共同発表の年。提供開始日は、挙げた出典では確認できていない。"
+sources:
+  - title: "FIDO Alliance, Apple, Google and Microsoft commit to expanded support (2022)"
+    url: https://fidoalliance.org/apple-google-and-microsoft-commit-to-expanded-support-for-fido-standard-to-accelerate-availability-of-passwordless-sign-ins/
+  - title: "FIDO Alliance, Passkeys"
+    url: https://fidoalliance.org/passkeys/

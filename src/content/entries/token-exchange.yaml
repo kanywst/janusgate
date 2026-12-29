@@ -1,0 +1,20 @@
+name: "OAuth token exchange"
+name_ja: "OAuth トークン交換"
+aliases: ["RFC 8693", "STS", "on-behalf-of", "OBO", "act claim", "impersonation", "delegation", "委任", "なりすまし"]
+year: 2020
+year_basis: standardized
+question: 3
+status: standard
+one_line:
+  en: "A service trades the token it received for a new one meant for the next service."
+  ja: "サービスが、受け取ったトークンを、次のサービス向けの新しいトークンに交換する。"
+why:
+  en: "Service A received your token and had to call service B. Developers forwarded the same token, so every service in the chain held something that worked everywhere. [[ws-trust]] had solved this for XML. The new version can also record both names: you, and A acting for you."
+  ja: "サービス A があなたのトークンを受け取り、サービス B を呼ぶ必要がある。開発者は同じトークンをそのまま転送していたので、途中のどのサービスも、どこでも使えるものを手にしていた。XML の世界では [[ws-trust]] が解いた問題だ。新しい版では、「あなた」と「代理で動く A」の両方の名前も残せる。"
+builds_on: [ws-trust, oauth-2]
+still_used:
+  en: "Microservices, cloud login for workloads, agents calling tools."
+  ja: "マイクロサービス、クラウドのワークロード認証、ツールを呼ぶエージェント。"
+sources:
+  - title: "RFC 8693, OAuth 2.0 Token Exchange (2020)"
+    url: https://www.rfc-editor.org/rfc/rfc8693

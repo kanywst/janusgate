@@ -1,0 +1,28 @@
+name: "SPIFFE"
+aliases: ["Secure Production Identity Framework for Everyone", "SPIFFE ID", "trust domain", "workload identity", "workload", "ワークロードアイデンティティ"]
+year: 2017
+year_basis: published
+question: 1
+status: standard
+one_line:
+  en: "A common way to give every running program a name of its own."
+  ja: "動いているプログラムの1つ1つに、固有の名前を付ける共通の方法。"
+why:
+  en: "Services recognized each other by network address. Then containers began to start, move and vanish within minutes, and the address of the billing service at noon belonged to something else by one. SPIFFE names the program instead of the machine it happens to be on."
+  ja: "サービスは、互いをネットワークのアドレスで見分けていた。ところがコンテナは数分で起動し、移動し、消える。正午に課金サービスだったアドレスが、1時には別の何かのものになる。SPIFFE は、たまたま載っている機械ではなく、プログラムに名前を付ける。"
+builds_on: [x509]
+still_used:
+  en: "Service meshes, large cloud-native companies, workload login at cloud providers."
+  ja: "サービスメッシュ、大規模なクラウドネイティブ企業、クラウドのワークロード認証。"
+origin:
+  en: "A CNCF project specification, not the output of a standards body such as the IETF."
+  ja: "CNCF のプロジェクトの仕様。IETF のような標準化団体が出したものではない。"
+sources:
+  - title: "SPIFFE specification"
+    url: https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE.md
+  - title: "First SPIFFE documents (August 2017)"
+    url: https://github.com/spiffe/spiffe/commit/36c7859e020194de0d806dd80fb8e32cabc118ef
+  - title: "SPIFFE overview"
+    url: https://spiffe.io/docs/latest/spiffe-about/overview/
+  - title: "CNCF project page: SPIFFE"
+    url: https://www.cncf.io/projects/spiffe/

@@ -1,0 +1,22 @@
+name: "WS-Federation"
+aliases: ["WS-Fed", "ADFS", "passive requestor profile"]
+year: 2009
+year_basis: standardized
+question: 1
+status: historical
+one_line:
+  en: "A way, led by Microsoft and IBM, for one company to accept another company's logins, built on the WS-* family."
+  ja: "ほかの会社のログインを受け入れるための、Microsoft と IBM が主導した方式。WS-* の仕様群の上に作られた。"
+why:
+  en: "Two companies wanted to share an application without making accounts for each other's staff. [[saml]] solved that for browsers. The vendors behind [[ws-trust]] wanted it to work with the tokens their servers already exchanged."
+  ja: "2つの会社が、互いの社員のアカウントを作らずにアプリを共有したい。ブラウザーなら [[saml]] で済んだ。[[ws-trust]] を進めていた企業は、サーバー同士がすでに交換しているトークンのまま使えるようにしたかった。"
+builds_on: [ws-trust]
+still_used:
+  en: "Older Microsoft sites and federation servers."
+  ja: "古い Microsoft 系のサイトや連携サーバー。"
+unverified:
+  en: "The motive given here is our reading; the specification does not state it."
+  ja: "動機はこちらの読み取りで、仕様には書かれていない。"
+sources:
+  - title: "OASIS, WS-Federation 1.2 (2009)"
+    url: https://docs.oasis-open.org/wsfed/federation/v1.2/os/ws-federation-1.2-spec-os.html

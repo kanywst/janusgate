@@ -1,0 +1,20 @@
+name: "OAuth identity chaining"
+name_ja: "OAuth アイデンティティチェーン"
+aliases: ["RFC 10092", "identity and authorization chaining across domains", "cross-domain token exchange"]
+year: 2026
+year_basis: standardized
+question: 3
+status: standard
+one_line:
+  en: "Carry \"this is for Alice\" from one company's systems into another's."
+  ja: "「これはアリスのため」という情報を、ある会社のシステムから別の会社のシステムへ引き継ぐ。"
+why:
+  en: "[[token-exchange]] did not spell out how to cross into a system with its own issuer. Every service on the way needs to know who the request is for, and that was easily lost at the border. This combines the exchange with a signed note that the other side's issuer accepts."
+  ja: "[[token-exchange|トークン交換]]は、別の発行元を持つシステムへどう渡すかまでは細かく決めていなかった。途中のどのサービスも誰のための要求かを知る必要があるのに、境目で失われやすい。この仕様は、交換と、相手側の発行元が受け入れる署名付きの書面を組み合わせる。"
+builds_on: [token-exchange, jwt]
+still_used:
+  en: "Very new; published in December 2026."
+  ja: "ごく新しい。2026年12月に公開された。"
+sources:
+  - title: "RFC 10092, OAuth Identity and Authorization Chaining Across Domains (2026)"
+    url: https://www.rfc-editor.org/rfc/rfc10092

@@ -1,0 +1,21 @@
+name: "AuthZEN Authorization API"
+aliases: ["AuthZEN", "OpenID AuthZEN", "Authorization API 1.0", "evaluation API"]
+year: 2026
+year_basis: standardized
+question: 4
+status: standard
+one_line:
+  en: "One agreed way for an application to ask a rule engine \"may they?\" and get yes or no."
+  ja: "アプリが規則エンジンに「許してよいか」と尋ね、可否を受け取るための、共通の聞き方。"
+why:
+  en: "By now there were many engines, such as [[opa]], [[cedar]] and copies of [[zanzibar]], and each had its own call. Switching engines meant rewriting every place that asked. AuthZEN leaves the rule languages alone and fixes only the question and the answer between [[pdp-pep|PEP and PDP]]."
+  ja: "[[opa]]、[[cedar]]、[[zanzibar]] を手本にした製品など、エンジンは増えたが、呼び方は全部違った。乗り換えるには、尋ねている箇所をすべて書き直す必要がある。AuthZEN は規則の言語には触れず、[[pdp-pep|PEP と PDP]] の間の質問と答えだけを決めた。"
+builds_on: [pdp-pep, xacml]
+still_used:
+  en: "New; appearing in policy engines and API gateways."
+  ja: "新しい仕様。ポリシーエンジンや API ゲートウェイが対応し始めている。"
+sources:
+  - title: "OpenID Foundation, Authorization API 1.0 Final Specification Approved (January 2026)"
+    url: https://openid.net/authorization-api-1-0-final-specification-approved/
+  - title: "Authorization API 1.0"
+    url: https://openid.net/specs/authorization-api-1_0.html

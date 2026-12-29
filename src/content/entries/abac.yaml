@@ -1,0 +1,23 @@
+name: "Attribute-based access control"
+name_ja: "属性ベースアクセス制御"
+aliases: ["ABAC", "attributes", "NIST SP 800-162", "属性"]
+year: 2014
+year_basis: published
+question: 4
+status: standard
+one_line:
+  en: "Decide by facts about the person, the thing and the moment, instead of by name or role alone."
+  ja: "名前や役割だけでなく、人、対象、その時の状況についての事実で決める。"
+why:
+  en: "\"Doctors may read records\" turned into doctors of this ward, during a shift, from a hospital computer, and each exception needed one more [[rbac|role]]. NIST described rules written over facts, so that a newcomer with the right facts needs no edit at all."
+  ja: "「医師はカルテを読める」が、この病棟の、勤務中の、院内の端末からの医師、と細かくなる。例外のたびに[[rbac|役割]]が1つ増えた。NIST は、事実に対して規則を書く方法を整理した。条件を満たす新人が来ても、設定を直さなくて済む。"
+builds_on: [rbac, xacml]
+still_used:
+  en: "Cloud permission conditions, government data sharing."
+  ja: "クラウドの権限の条件指定、政府のデータ共有。"
+unverified:
+  en: "The ward, shift and computer details are ours; NIST's guide uses a similar hospital example. XACML shows the idea was in use well before 2014, the year of NIST's guide."
+  ja: "病棟、勤務時間、端末という細部は説明のために置いた。NIST の手引きにも似た病院の例がある。2014年は NIST の手引きの年で、XACML を見れば、考え方はもっと前から使われていたと分かる。"
+sources:
+  - title: "NIST SP 800-162, Guide to Attribute Based Access Control (2014)"
+    url: https://csrc.nist.gov/pubs/sp/800/162/upd2/final

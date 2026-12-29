@@ -1,0 +1,24 @@
+name: "SVID"
+aliases: ["SPIFFE Verifiable Identity Document", "X509-SVID", "JWT-SVID"]
+year: 2017
+year_basis: published
+question: 2
+status: standard
+one_line:
+  en: "The document a program shows to prove its SPIFFE name."
+  ja: "プログラムが、自分の SPIFFE の名前を証明するために見せる書類。"
+why:
+  en: "A name alone can be claimed by anyone. Instead of inventing a format, the SPIFFE authors put the name inside documents that software already understood, an [[x509|X.509 certificate]] and later a [[jwt]]."
+  ja: "名前だけなら、誰でも名乗れる。SPIFFE の作者は新しい形式を作らず、ソフトウェアがすでに読める [[x509|X.509 証明書]]に名前を入れた。のちに [[jwt]] も加わった。"
+builds_on: [spiffe, x509]
+still_used:
+  en: "Wherever SPIFFE is used."
+  ja: "SPIFFE を使うところすべて。"
+unverified:
+  en: "The linked pages show no date. The year is that of the first commit of the X509-SVID document; JWT-SVID followed in 2018."
+  ja: "リンク先に日付はない。年は X509-SVID の文書が最初に登録された年で、JWT-SVID は2018年に続いた。"
+sources:
+  - title: "X509-SVID specification"
+    url: https://github.com/spiffe/spiffe/blob/main/standards/X509-SVID.md
+  - title: "JWT-SVID specification"
+    url: https://github.com/spiffe/spiffe/blob/main/standards/JWT-SVID.md

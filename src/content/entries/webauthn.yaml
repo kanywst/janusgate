@@ -1,0 +1,26 @@
+name: "WebAuthn and FIDO2"
+name_ja: "WebAuthn と FIDO2"
+aliases: ["Web Authentication", "FIDO2", "CTAP", "CTAP2", "passwordless", "パスワードレス", "生体認証"]
+year: 2019
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A website asks your phone, laptop or security key to sign a challenge, and you confirm with a finger, face or PIN."
+  ja: "サイトが、スマートフォン、PC、セキュリティキーに署名を求める。本人は指紋、顔、PIN で承認する。"
+why:
+  en: "[[fido-u2f]] stopped fake login pages but was only a second step after the [[password|password]]. WebAuthn put the same kind of signature into browsers as a standard call, and made it strong enough to be the only step."
+  ja: "[[fido-u2f]] は偽のログイン画面を防いだが、[[password|パスワード]]のあとの2段階目でしかなかった。WebAuthn は、同じ種類の署名をブラウザーの標準機能にし、それだけでログインできる強さにした。"
+replaced: [fido-u2f]
+still_used:
+  en: "All major browsers. Level 3 became a W3C Recommendation in August 2026."
+  ja: "主要なブラウザーすべて。レベル3が2026年8月に W3C 勧告になった。"
+sources:
+  - title: "W3C, Web Authentication Level 1 (2019)"
+    url: https://www.w3.org/TR/2019/REC-webauthn-1-20190304/
+  - title: "W3C, Web Authentication Level 3 (2026)"
+    url: https://www.w3.org/TR/webauthn-3/
+  - title: "FIDO Alliance, CTAP 2.0 (2019)"
+    url: https://fidoalliance.org/specs/fido-v2.0-ps-20190130/fido-client-to-authenticator-protocol-v2.0-ps-20190130.html
+  - title: "W3C press release (2019): browser support"
+    url: https://www.w3.org/press-releases/2019/webauthn/

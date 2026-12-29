@@ -1,0 +1,24 @@
+name: "PDP and PEP"
+name_ja: "PDP と PEP"
+aliases: ["PDP", "PEP", "policy decision point", "policy enforcement point", "policy engine", "ポリシー決定点", "ポリシー実施点"]
+year: 2000
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "Split the guard in two: one part decides whether something is allowed, the other part opens or keeps shut."
+  ja: "門番を2つに分ける。片方が許可するかを決め、もう片方が開けるか閉めておくかを実行する。"
+why:
+  en: "Every router and application carried its own copy of the rules, so changing one rule meant changing many boxes. An IETF group working on network admission gave names to the two halves, so that the deciding could move to one place."
+  ja: "ルーターもアプリも、規則の写しをそれぞれ抱えていた。規則を1つ変えるには、何台も直さなければならない。ネットワークの受け入れ制御を扱う IETF のグループが2つの役に名前を付け、判断だけを1か所に集められるようにした。"
+still_used:
+  en: "API gateways, zero trust products, any system with a separate policy server."
+  ja: "API ゲートウェイ、ゼロトラスト製品、ポリシーサーバーを分けて持つシステム。"
+unverified:
+  en: "The picture of every box carrying its own rules is our illustration, not a quote from the RFC."
+  ja: "機器ごとに規則の写しを抱えるという場面は説明のために置いたもので、RFC の引用ではない。"
+sources:
+  - title: "RFC 2753, A Framework for Policy-based Admission Control (2000)"
+    url: https://www.rfc-editor.org/rfc/rfc2753
+  - title: "RFC 2904, AAA Authorization Framework (2000)"
+    url: https://www.rfc-editor.org/rfc/rfc2904

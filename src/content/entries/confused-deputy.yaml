@@ -1,0 +1,20 @@
+name: "Confused deputy"
+name_ja: "混乱した代理人"
+aliases: ["confused deputy problem", "CSRF", "ambient authority", "混乱した使節"]
+year: 1988
+year_basis: published
+question: 3
+status: concept
+one_line:
+  en: "A program with more rights than its user is tricked into using them for that user."
+  ja: "利用者より強い権限を持つプログラムが、だまされて、その権限を利用者のために使ってしまうこと。"
+why:
+  en: "A compiler at Tymshare was allowed to write into its own directory, where the billing file also lived. A user named the billing file as the place for debug output, and the compiler overwrote it. Every permission check passed; nobody asked on whose behalf the write was made."
+  ja: "Tymshare のコンパイラーは、自分のディレクトリに書き込む権限を持っていた。そこには課金ファイルもあった。ある利用者がデバッグ出力の宛先に課金ファイルを指定すると、コンパイラーは上書きしてしまった。権限の検査はすべて通っている。誰のための書き込みかを、誰も確かめていなかった。"
+builds_on: [setuid]
+still_used:
+  en: "Web request forgery, cloud roles shared between customers, AI agents that read untrusted text."
+  ja: "ウェブのリクエスト偽造、顧客間で共用するクラウドのロール、信用できない文章を読む AI エージェント。"
+sources:
+  - title: "Norm Hardy, The Confused Deputy (1988)"
+    url: http://cap-lore.com/CapTheory/ConfusedDeputy.html

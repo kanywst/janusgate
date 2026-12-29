@@ -1,0 +1,21 @@
+name: "PKCE"
+aliases: ["Proof Key for Code Exchange", "code_verifier", "code_challenge", "RFC 7636", "pixy"]
+year: 2015
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "The app makes up a secret for each login, so that a stolen login code is useless to anyone else."
+  ja: "アプリがログインのたびに秘密を作る。途中のコードを盗まれても、ほかの人には使えない。"
+why:
+  en: "On a phone, [[oauth-2]] hands the app a code through the operating system, and a malicious app could register for the same address and catch it. A phone app cannot hide a fixed secret either. PKCE uses a fresh one every time."
+  ja: "スマートフォンの [[oauth-2]] では、コードが OS を経由してアプリに届く。悪意のあるアプリが同じアドレスを登録すれば、横取りできた。配布したアプリに固定の秘密を隠すこともできない。PKCE は毎回新しい秘密を使う。"
+builds_on: [oauth-2]
+still_used:
+  en: "Phone apps, single-page websites, and required in the OAuth 2.1 draft."
+  ja: "スマートフォンのアプリ、シングルページのサイト。OAuth 2.1 の草案では必須。"
+sources:
+  - title: "RFC 7636, Proof Key for Code Exchange (2015)"
+    url: https://www.rfc-editor.org/rfc/rfc7636
+  - title: "draft-ietf-oauth-v2-1"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/

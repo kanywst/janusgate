@@ -1,0 +1,31 @@
+name: "Agent delegation"
+name_ja: "エージェントへの委任"
+aliases: ["on behalf of agent", "agent authorization", "delegated authority", "Transaction Tokens for Agents", "requested_actor", "委任", "代理"]
+year: 2025
+year_basis: first-draft
+question: 3
+status: draft
+draft:
+  group: "Individual submission, no working group"
+  name: draft-araut-oauth-transaction-tokens-for-agents
+  version: "03"
+  date: "2026-10-31"
+one_line:
+  en: "Keep both names on a request: the AI agent that acts and the person it acts for."
+  ja: "要求に2つの名前を残す。実際に動く AI エージェントと、その依頼主の名前。"
+why:
+  en: "You ask an agent to book a trip. It calls a second agent, which calls a payment service. By then the request carries either your name, as if you had clicked, or the agent's, as if nobody had asked. The [[confused-deputy|confused deputy]] is back, with a deputy that can be talked into things."
+  ja: "エージェントに旅行の予約を頼む。エージェントは別のエージェントを呼び、それが決済サービスを呼ぶ。そのころ要求に付いているのは、自分で押したかのようなあなたの名前か、誰も頼んでいないかのようなエージェントの名前だけ。[[confused-deputy|混乱した代理人]]が戻ってきた。しかも今度の代理人は、言葉で言いくるめられる。"
+builds_on: [token-exchange, transaction-tokens, confused-deputy]
+still_used:
+  en: "Unsettled. Several individual drafts compete. The IETF WIMSE group's draft on [[agent-identity|agent identity]] describes delegation with existing OAuth, but defines no new protocol."
+  ja: "決着していない。個人名義の草案がいくつも競っている。IETF の WIMSE 作業部会の草案 ([[agent-identity|エージェントの身元]]) は、既存の OAuth での委任を説明しているが、新しい方式は定めていない。"
+sources:
+  - title: "draft-araut-oauth-transaction-tokens-for-agents"
+    url: https://datatracker.ietf.org/doc/draft-araut-oauth-transaction-tokens-for-agents/
+  - title: "draft-oauth-ai-agents-on-behalf-of-user (expired February 2026)"
+    url: https://datatracker.ietf.org/doc/draft-oauth-ai-agents-on-behalf-of-user/
+  - title: "RFC 8693, OAuth 2.0 Token Exchange, section 1.1: delegation and impersonation"
+    url: https://www.rfc-editor.org/rfc/rfc8693#section-1.1
+  - title: "draft-ietf-wimse-aims, sections on delegation"
+    url: https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/

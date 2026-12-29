@@ -1,0 +1,22 @@
+name: "Bearer token"
+name_ja: "ベアラートークン"
+aliases: ["Bearer", "RFC 6750", "Authorization: Bearer", "API token", "持参人トークン"]
+year: 2012
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A token that works for whoever holds it, like a coin."
+  ja: "持っている人なら誰でも使えるトークン。硬貨と同じ。"
+why:
+  en: "[[oauth-1]] made every app compute a signature for each request. The new rule was simpler: put the token in a header and send it over HTTPS. The price is that a leaked token is as good as the real one."
+  ja: "[[oauth-1]] では、アプリが要求ごとに署名を計算する必要があった。新しい規則はもっと単純で、トークンをヘッダーに入れて HTTPS で送るだけ。その代わり、漏れたトークンは本物と同じように使える。"
+builds_on: [oauth-1]
+still_used:
+  en: "Most web APIs."
+  ja: "ほとんどのウェブ API。"
+sources:
+  - title: "RFC 6750, Bearer Token Usage (2012)"
+    url: https://www.rfc-editor.org/rfc/rfc6750
+  - title: "RFC 5849, The OAuth 1.0 Protocol (request signatures)"
+    url: https://www.rfc-editor.org/rfc/rfc5849

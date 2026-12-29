@@ -1,0 +1,21 @@
+name: "FIDO U2F"
+aliases: ["U2F", "security key", "FIDO", "YubiKey", "セキュリティキー"]
+year: 2014
+year_basis: published
+question: 2
+status: historical
+one_line:
+  en: "A small key you plug in or tap after typing your password."
+  ja: "パスワードを打ったあとに、差し込むか、かざして使う小さな鍵。"
+why:
+  en: "A fake login page could collect both the [[password|password]] and the [[one-time-password]], then use them within seconds. The U2F key signs together with the address of the site it is talking to, so what a fake site collects is useless on the real one."
+  ja: "偽のログイン画面は、[[password|パスワード]]も[[one-time-password|ワンタイムパスワード]]もまとめて集め、数秒で使える。U2F の鍵は、通信している相手のアドレスも含めて署名する。偽サイトが集めても、本物のサイトでは役に立たない。"
+builds_on: [one-time-password]
+still_used:
+  en: "The keys still work; new sites use WebAuthn to talk to them."
+  ja: "鍵は今も使える。新しいサイトは WebAuthn を通して使う。"
+sources:
+  - title: "FIDO Alliance, U2F Overview (2014)"
+    url: https://fidoalliance.org/specs/fido-u2f-v1.0-ps-20141009/fido-u2f-overview-ps-20141009.html
+  - title: "W3C, Web Authentication Level 1 (2019), which reads U2F keys"
+    url: https://www.w3.org/TR/2019/REC-webauthn-1-20190304/

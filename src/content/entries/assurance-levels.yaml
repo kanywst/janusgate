@@ -1,0 +1,27 @@
+name: "NIST SP 800-63 assurance levels"
+name_ja: "NIST SP 800-63 の保証レベル"
+aliases: ["SP 800-63", "MFA", "multi-factor authentication", "2FA", "two-factor authentication", "AAL", "IAL", "FAL", "level of assurance", "LoA", "多要素認証", "二要素認証"]
+year: 2004
+year_basis: published
+question: 2
+status: standard
+one_line:
+  en: "A US government scale for how strongly a login must be proved, including when one secret is not enough."
+  ja: "ログインをどれだけ強く証明すべきかを決めた、米政府の段階表。秘密1つでは足りない場合も定める。"
+why:
+  en: "Agencies moved services online and each had to guess how careful a login should be. A park booking and a tax record got the same [[password|password]] box. The White House budget office defined four levels, and NIST wrote down which kinds of proof, alone or combined, reach each one."
+  ja: "役所の手続きがオンラインになり、ログインをどこまで厳しくするかは各機関の勘任せだった。公園の予約も税の記録も、同じ[[password|パスワード]]欄だった。行政管理予算局 (OMB) が4つの段階を決め、NIST は、どの証明を単独で、または組み合わせて使えば各段階に届くかを書いた。"
+builds_on: [password]
+still_used:
+  en: "US federal systems, and many companies elsewhere that copy the scale. Revision 4 came out in 2025."
+  ja: "米連邦政府のシステムと、この段階表を借りる各国の企業。第4版が2025年に出た。"
+unverified:
+  en: "The park and tax services are our illustration."
+  ja: "公園と税の例は説明のために置いたもの。"
+sources:
+  - title: "NIST SP 800-63 (June 2004)"
+    url: https://csrc.nist.gov/pubs/sp/800/63/final
+  - title: "NIST SP 800-63 Version 1.0.2 (2006)"
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-63ver1.0.2.pdf
+  - title: "NIST SP 800-63-4, Digital Identity Guidelines (2025)"
+    url: https://csrc.nist.gov/pubs/sp/800/63/4/final

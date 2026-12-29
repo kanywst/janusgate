@@ -1,0 +1,20 @@
+name: "Least privilege"
+name_ja: "最小権限の原則"
+aliases: ["principle of least privilege", "PoLP", "least authority", "最小特権"]
+year: 1975
+year_basis: published
+question: 4
+status: concept
+one_line:
+  en: "Give each person and program only the rights the job needs."
+  ja: "人にもプログラムにも、その仕事に必要な権限だけを渡す。"
+why:
+  en: "A small bug in a program that could reach everything damaged everything. Jerome Saltzer and Michael Schroeder could not promise software without flaws, so they listed eight design principles for avoiding them. This one limits the damage when something still goes wrong."
+  ja: "何にでも触れるプログラムでは、小さなバグが全体を壊す。Jerome Saltzer と Michael Schroeder は、欠陥のないソフトウェアを約束できない代わりに、欠陥を減らすための設計原則を8つ挙げた。これはその1つで、それでも何かが起きたときの被害を抑える。"
+builds_on: [access-matrix]
+still_used:
+  en: "Cloud permission reviews, security audits, almost every security guideline."
+  ja: "クラウドの権限の見直し、セキュリティ監査、ほとんどのセキュリティ指針。"
+sources:
+  - title: "Saltzer and Schroeder, The Protection of Information in Computer Systems (1975)"
+    url: https://web.mit.edu/Saltzer/www/publications/protection/Basic.html

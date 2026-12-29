@@ -1,0 +1,24 @@
+name: "JSON Web Token"
+aliases: ["JWT", "jot", "JWS", "JOSE", "claims", "signed token", "クレーム"]
+year: 2015
+year_basis: standardized
+question: 2
+status: standard
+one_line:
+  en: "A short note in JSON, usually signed, that a service holding the right key can check on the spot."
+  ja: "短い JSON の書面。たいてい署名が付き、対応する鍵を持つサービスがその場で確かめられる。"
+why:
+  en: "A service that receives a random token has to ask the issuer what it means. [[saml]] notes could be checked on the spot but were too large for a web address or a header. JWT is the small version."
+  ja: "乱数のトークンを受け取ったサービスは、意味を発行元に問い合わせるしかない。[[saml]] の書面ならその場で確かめられるが、アドレスやヘッダーに入れるには大きすぎる。JWT はその小型版。"
+builds_on: [saml]
+still_used:
+  en: "ID tokens, API access, links between services."
+  ja: "ID トークン、API のアクセス、サービス間の受け渡し。"
+also:
+  question: 1
+  note:
+    en: "A JWT is a container. An ID token inside it answers \"who?\" and an access token answers \"on whose behalf?\". We place it by what the format itself adds: a signature that can be checked."
+    ja: "JWT は入れ物にすぎない。中身が ID トークンなら「誰なのか」、アクセストークンなら「誰の代わりか」に答える。ここでは、形式そのものが加えたもの、つまり検証できる署名で分類した。"
+sources:
+  - title: "RFC 7519, JSON Web Token (2015)"
+    url: https://www.rfc-editor.org/rfc/rfc7519
