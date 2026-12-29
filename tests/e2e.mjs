@@ -175,8 +175,30 @@ async function layout(width, colorScheme) {
   await context.close();
 }
 
+async function header() {
+  const page = await browser.newPage();
+  for (const lang of ['', 'ja/']) {
+    // The bold link is the current page, so each page has its own width.
+    for (const path of ['', 'timeline/', 'map/']) {
+      await page.goto(base + lang + path);
+      await page.evaluate(() => document.fonts.ready);
+      const broken = [];
+      for (let width = 320; width <= 1280; width += 20) {
+        await page.setViewportSize({ width, height: 800 });
+        const [row, wide] = await page.evaluate(() => {
+          const middles = ['.logo', '.bar nav', '.lang', '#theme'].map((q) => document.querySelector(q).getBoundingClientRect()).map((r) => r.top + r.height / 2);
+          return [Math.max(...middles) - Math.min(...middles), document.documentElement.scrollWidth - innerWidth];
+        });
+        if (row > 4 || wide > 0) broken.push(width);
+      }
+      check(`${lang}${path}: the header links stay in one row from 320 to 1280 px`, broken.length === 0, broken.join(' '));
+    }
+  }
+  await page.close();
+}
+
 try {
-  await Promise.all([behaviour(), layout(1280, 'light'), layout(1280, 'dark'), layout(390, 'light'), layout(390, 'dark'), layout(768, 'light')]);
+  await Promise.all([behaviour(), header(), layout(1280, 'light'), layout(1280, 'dark'), layout(390, 'light'), layout(390, 'dark'), layout(768, 'light')]);
   if (process.env.OG) {
     for (const lang of ['en', 'ja']) {
       const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' });
