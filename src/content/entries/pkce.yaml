@@ -1,5 +1,6 @@
 name: "PKCE"
-aliases: ["Proof Key for Code Exchange", "code_verifier", "code_challenge", "RFC 7636", "pixy"]
+full: "Proof Key for Code Exchange"
+aliases: ["code_verifier", "code_challenge", "RFC 7636", "pixy", "RFC 8252", "AppAuth", "OAuth for native apps"]
 year: 2015
 year_basis: standardized
 question: 2
@@ -9,11 +10,11 @@ one_line:
   ja: "アプリがログインのたびに秘密を作る。途中で受け渡す認可コードを盗まれても、ほかの人には使えない。"
 why:
   en: "On a phone, [[oauth-2]] hands the app a code through the operating system, and a malicious app could register for the same address and catch it. A phone app cannot hide a fixed secret either. PKCE uses a fresh one every time."
-  ja: "スマートフォンの [[oauth-2]] では、コードが OS を経由してアプリに届く。悪意のあるアプリが同じリダイレクト先を登録すれば、横取りできた。配布したアプリに固定の秘密を隠すこともできない。PKCE は毎回新しい秘密を使う。"
+  ja: "スマートフォンの [[oauth-2]] では、コードが OS を経由してアプリに届く。悪意のあるアプリが同じリダイレクト先を登録すれば、横取りできた。配布したアプリに固定のシークレットを隠すこともできない。PKCE は毎回新しい秘密を使う。"
 builds_on: [oauth-2]
 still_used:
   en: "Phone apps and single-page websites. The OAuth 2.1 draft requires it, with one narrow exception for server-side apps."
-  ja: "スマートフォンのアプリ、シングルページアプリケーション (SPA)。OAuth 2.1 の草案では、サーバー側のアプリ向けの狭い例外を除いて必須。"
+  ja: "スマートフォンのアプリ、シングルページアプリケーション (SPA)。OAuth 2.1 のドラフトでは、サーバー側のアプリ向けの狭い例外を除いて必須。"
 sources:
   - title: "RFC 7636, Proof Key for Code Exchange (2015)"
     url: https://www.rfc-editor.org/rfc/rfc7636

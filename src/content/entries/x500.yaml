@@ -1,6 +1,6 @@
 name: "X.500 directory"
-name_ja: "X.500 ディレクトリ"
-aliases: ["X.500", "DAP", "Directory Access Protocol", "distinguished name", "DN", "directory service", "ディレクトリサービス"]
+name_ja: "X.500"
+aliases: ["X.500", "DAP", "Directory Access Protocol", "distinguished name", "DN", "directory service", "ディレクトリサービス", "X.500 ディレクトリ"]
 year: 1988
 year_basis: standardized
 question: 1

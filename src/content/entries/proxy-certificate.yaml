@@ -1,6 +1,6 @@
 name: "Proxy certificate"
-name_ja: "プロキシ証明書"
-aliases: ["X.509 proxy certificate", "grid proxy", "RFC 3820"]
+name_ja: "Proxy Certificate"
+aliases: ["X.509 proxy certificate", "grid proxy", "RFC 3820", "プロキシ証明書"]
 year: 2004
 year_basis: standardized
 question: 3
@@ -10,7 +10,7 @@ one_line:
   ja: "自分で署名して渡す短命の証明書。プログラムがしばらく本人として動ける。"
 why:
   en: "A scientist started a job on a grid of computers at several labs, and the job needed to fetch files at three in the morning. Staying awake was no option, and neither was copying the private key to every machine. The proxy certificate lends the name without lending the key."
-  ja: "研究者が、複数の研究所にまたがるコンピューター群でジョブを走らせる。そのジョブは午前3時にファイルを取りに行く。起きて待つわけにも、秘密鍵を全台にコピーするわけにもいかない。プロキシ証明書なら、鍵を渡さずに名義だけを貸せる。"
+  ja: "研究者が、複数の研究所にまたがるコンピューター群でジョブを走らせる。そのジョブは午前3時にファイルを取りに行く。起きて待つわけにも、秘密鍵を全台にコピーするわけにもいかない。Proxy Certificate なら、鍵を渡さずに名義だけを貸せる。"
 builds_on: [x509]
 still_used:
   en: "Mostly historical, in scientific computing grids."

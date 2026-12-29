@@ -1,6 +1,6 @@
 name: "Access matrix"
-name_ja: "アクセス行列"
-aliases: ["access control matrix", "protection matrix", "Lampson matrix"]
+name_ja: "Access Matrix"
+aliases: ["access control matrix", "protection matrix", "Lampson matrix", "アクセス行列"]
 year: 1971
 year_basis: published
 question: 4
@@ -10,7 +10,7 @@ one_line:
   ja: "行に利用者やプログラム、列に対象を並べ、マスに許可する操作を書いた表。"
 why:
   en: "Computer systems protected things in many unrelated ways, often several in one system. Butler Lampson described them all with one table. Read by column it is an [[acl|access control list]]; read by row it is a list of what one party holds."
-  ja: "コンピューターの保護の仕組みはばらばらで、1つのシステムに何種類もあることも多かった。Butler Lampson は、それをすべて1枚の表で説明した。列で読めば[[acl|アクセス制御リスト]]、行で読めば、ある主体が持つ権限の一覧になる。"
+  ja: "コンピューターの保護の仕組みはばらばらで、1つのシステムに何種類もあることも多かった。Butler Lampson は、それをすべて1枚の表で説明した。列で読めば [[acl]]、行で読めば、ある人やプログラムが持つ権限の一覧、つまり [[capability]] になる。"
 builds_on: [acl]
 still_used:
   en: "Mostly a way of thinking. Textbooks and security papers still start from it."

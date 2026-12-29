@@ -1,6 +1,5 @@
 name: "OpenID Connect Back-Channel Logout"
-name_ja: "OpenID Connect バックチャネルログアウト"
-aliases: ["single logout", "SLO", "logout token", "RP-initiated logout", "front-channel logout", "シングルログアウト"]
+aliases: ["single logout", "SLO", "logout token", "front-channel logout", "シングルログアウト", "OpenID Connect バックチャネルログアウト"]
 year: 2022
 year_basis: standardized
 question: 5
@@ -14,7 +13,7 @@ why:
 builds_on: [openid-connect]
 still_used:
   en: "Company single sign-on products."
-  ja: "企業のシングルサインオン製品。"
+  ja: "企業の SSO 製品。"
 sources:
   - title: "OpenID Connect Back-Channel Logout 1.0"
     url: https://openid.net/specs/openid-connect-backchannel-1_0.html

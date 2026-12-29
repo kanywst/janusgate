@@ -1,5 +1,6 @@
 name: "SCIM"
-aliases: ["System for Cross-domain Identity Management", "provisioning", "deprovisioning", "joiner mover leaver", "プロビジョニング", "RFC 7643", "RFC 7644"]
+full: "System for Cross-domain Identity Management"
+aliases: ["provisioning", "deprovisioning", "joiner mover leaver", "プロビジョニング", "RFC 7643", "RFC 7644", "SCIM events", "RFC 9967", "JIT provisioning", "just-in-time provisioning", "directory sync", "offboarding", "orphaned account"]
 year: 2015
 year_basis: standardized
 question: 1

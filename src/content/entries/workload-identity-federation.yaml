@@ -1,6 +1,6 @@
 name: "Workload identity federation"
-name_ja: "Workload Identity 連携"
-aliases: ["WIF", "keyless", "GitHub Actions OIDC", "IRSA", "service account key", "AWS IAM Roles for Service Accounts", "キーレス", "managed identity", "AssumeRole", "ワークロード ID 連携", "ワークロード ID フェデレーション", "マネージド ID"]
+name_ja: "Workload Identity Federation"
+aliases: ["WIF", "keyless", "GitHub Actions OIDC", "IRSA", "service account key", "AWS IAM Roles for Service Accounts", "キーレス", "managed identity", "ワークロード ID 連携", "ワークロード ID フェデレーション", "マネージド ID", "Workload Identity 連携", "EKS Pod Identity", "Pod Identity"]
 year: 2021
 year_basis: shipped
 question: 2
@@ -11,13 +11,13 @@ one_line:
 why:
   en: "A build server that deployed to the cloud kept a cloud key in its settings. The key never expired, was copied into several projects, and leaked. Now the build server's own signed token is exchanged for access that lasts a short time."
   ja: "クラウドにデプロイするビルドサーバーは、設定にクラウドの鍵を置いていた。鍵には期限がなく、いくつものプロジェクトにコピーされ、漏れた。今は、ビルドサーバー自身の署名付きのトークンを、短時間だけ使えるアクセス権と交換する。"
-builds_on: [openid-connect, jwt, token-exchange]
+builds_on: [openid-connect, jwt, token-exchange, kubernetes-service-account-token]
 still_used:
   en: "GitHub Actions deployments, Kubernetes on public clouds, links between clouds."
   ja: "GitHub Actions からのデプロイ、パブリッククラウド上の Kubernetes、クラウド間の接続。"
 origin:
   en: "Google Cloud's product name, also used by Microsoft. AWS shipped the same idea for Kubernetes in 2019 under another name. The IETF draft on workload identity practices describes the pattern without a brand."
-  ja: "Google Cloud の製品名で、Microsoft も使う。AWS は同じ考え方を、2019年に別の名前で Kubernetes 向けに出している。IETF の草案は、製品名を使わずにこの方式を説明している。"
+  ja: "Google Cloud の製品名で、Microsoft も使う。AWS は同じ考え方を、2019年に別の名前で Kubernetes 向けに出している。IETF のドラフトは、製品名を使わずにこの方式を説明している。"
 unverified:
   en: "The build server story is our illustration."
   ja: "ビルドサーバーの話は説明のために置いたもの。"

@@ -10,7 +10,7 @@ one_line:
   ja: "ページを開くたびに、ブラウザーがユーザー名とパスワードを送る。"
 why:
   en: "A website that wants only some readers needs a way to turn the others away. HTTP/1.0 let a server refuse a page and ask for a [[password|password]]. The document itself warned that this is not a secure method on an open network."
-  ja: "一部の人だけに見せたいページでは、ほかの人を断る手段が要る。HTTP/1.0 では、サーバーはページの表示を拒み、[[password|パスワード]]を求めることができるようになった。ただし仕様書自体が、開かれたネットワークでは安全な方法ではないと断っている。"
+  ja: "一部の人だけに見せたいページでは、ほかの人を断る手段が要る。HTTP/1.0 では、サーバーはページの表示を拒み、[[password]]を求めることができるようになった。ただし仕様書自体が、開かれたネットワークでは安全な方法ではないと断っている。"
 builds_on: [password]
 still_used:
   en: "Internal tools, test sites, API keys sent as a user name. Only safe over HTTPS."

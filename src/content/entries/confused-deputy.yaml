@@ -1,6 +1,6 @@
 name: "Confused deputy"
-name_ja: "混乱した代理人"
-aliases: ["confused deputy problem", "CSRF", "ambient authority", "混乱した使節", "cross-site request forgery", "prompt injection", "混乱した代理", "混乱する代理問題", "プロンプトインジェクション"]
+name_ja: "Confused Deputy"
+aliases: ["confused deputy problem", "CSRF", "ambient authority", "混乱した使節", "cross-site request forgery", "prompt injection", "混乱した代理", "混乱する代理問題", "プロンプトインジェクション", "混乱した代理人"]
 year: 1988
 year_basis: published
 question: 3
@@ -14,7 +14,7 @@ why:
 builds_on: [setuid]
 still_used:
   en: "Cross-site request forgery, cloud roles shared between customers, AI agents that read untrusted text."
-  ja: "クロスサイトリクエストフォージェリ (CSRF)、顧客間で共用するクラウドのロール、信用できない文章を読む AI エージェント。"
+  ja: "CSRF、顧客間で共用するクラウドのロール、信用できない文章を読む AI エージェント。"
 sources:
   - title: "Norm Hardy, The Confused Deputy (1988)"
     url: http://cap-lore.com/CapTheory/ConfusedDeputy.html

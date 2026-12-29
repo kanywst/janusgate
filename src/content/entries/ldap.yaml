@@ -1,5 +1,6 @@
 name: "LDAP"
-aliases: ["Lightweight Directory Access Protocol", "OpenLDAP", "directory", "ディレクトリ", "RFC 4511"]
+full: "Lightweight Directory Access Protocol"
+aliases: ["OpenLDAP", "directory", "ディレクトリ", "RFC 4511"]
 year: 1993
 year_basis: standardized
 question: 1

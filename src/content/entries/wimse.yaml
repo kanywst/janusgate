@@ -1,5 +1,6 @@
 name: "WIMSE"
-aliases: ["Workload Identity in Multi-System Environments", "draft-ietf-wimse-arch", "workload identity", "ワークロードアイデンティティ"]
+full: "Workload Identity in Multi-System Environments"
+aliases: ["draft-ietf-wimse-arch", "workload identity", "ワークロードアイデンティティ"]
 year: 2024
 year_basis: first-draft
 question: 1
@@ -14,7 +15,7 @@ one_line:
   ja: "別々のクラウドや会社で動くプログラムが、互いを見分ける共通の方法を作る取り組み。"
 why:
   en: "Every cloud names its programs in its own way, and [[spiffe]] works among those who adopt it. When a request crosses from one platform to another, engineers glue the two together by hand. A group at the IETF, which writes internet standards, is writing down the common parts: names, credentials and how they travel along a chain of calls."
-  ja: "クラウドごとにプログラムの名前の付け方が違い、[[spiffe]] は採用した者同士でだけ通じる。要求が別の基盤へ渡るところは、技術者が手作業でつないでいる。IETF (インターネット技術の標準化団体) のグループは、名前、資格情報、サービスからサービスへの引き継ぎ方という共通部分を文書にしている。"
+  ja: "クラウドごとにプログラムの名前の付け方が違い、[[spiffe]] は採用した者同士でだけ通じる。リクエストが別の基盤へ渡るところは、技術者が手作業でつないでいる。IETF (インターネット技術の標準化団体) のグループは、名前、クレデンシャル、サービスからサービスへの引き継ぎ方という共通部分を文書にしている。"
 builds_on: [spiffe]
 still_used:
   en: "Not final. Read by people who design service platforms."

@@ -1,6 +1,6 @@
 name: "Passkey"
 name_ja: "パスキー"
-aliases: ["passkeys", "multi-device FIDO credential", "synced passkey", "discoverable credential", "パスキー認証", "Face ID", "Touch ID", "Windows Hello"]
+aliases: ["passkeys", "multi-device FIDO credential", "synced passkey", "discoverable credential", "パスキー認証", "Face ID", "Touch ID", "Windows Hello", "conditional UI", "hybrid transport", "パスワードマネージャー", "password manager"]
 year: 2022
 year_basis: published
 question: 2
@@ -10,7 +10,7 @@ one_line:
   ja: "スマートフォン、パスワード管理アプリ、セキュリティキーが保管するログイン用の鍵。ほかの端末にも同期されることが多い。"
 why:
   en: "A [[webauthn|WebAuthn]] key lived in one device. Lose the phone and you were back to the [[password|password]], so sites could never remove it. Apple, Google and Microsoft agreed to sync the keys, giving up some strictness for a key that survives a lost phone."
-  ja: "[[webauthn|WebAuthn]] の鍵は1台の端末の中にあった。スマートフォンをなくせば[[password|パスワード]]に逆戻りなので、サイトはパスワードを廃止できない。Apple、Google、Microsoft は鍵を同期することで合意した。厳しさを少し譲り、なくしても取り戻せるようにした。"
+  ja: "[[webauthn|WebAuthn]] の鍵は1台の端末の中にあった。スマートフォンをなくせば[[password]]に逆戻りなので、サイトはパスワードを廃止できない。Apple、Google、Microsoft は鍵を同期することで合意した。厳しさを少し譲り、なくしても取り戻せるようにした。"
 builds_on: [webauthn, password]
 still_used:
   en: "Phones, laptops and some consumer websites."

@@ -1,6 +1,7 @@
 name: "Mutual TLS"
-name_ja: "相互 TLS"
-aliases: ["mTLS", "TLS client certificate", "client certificate", "two-way TLS", "SSL client authentication", "クライアント証明書", "相互認証", "RFC 8705"]
+name_ja: "mTLS"
+full: "Mutual TLS"
+aliases: ["mTLS", "TLS client certificate", "client certificate", "two-way TLS", "SSL client authentication", "クライアント証明書", "相互認証", "RFC 8705", "相互 TLS"]
 year: 1995
 year_basis: first-draft
 question: 2
@@ -10,7 +11,7 @@ one_line:
   ja: "暗号化した接続の両端が、それぞれ証明書を見せ、その鍵を持っていることを示す。"
 why:
   en: "A browser could check a shop's [[x509|X.509 certificate]], but the shop knew nothing about the browser and still had to ask for a [[password|password]]. SSL, the encryption later renamed TLS, let the server ask the other side for a certificate too, first in the 1995 draft of version 2."
-  ja: "ブラウザーは店の [[x509|X.509 証明書]]を確かめられるが、店からは、ブラウザーを使っているのが誰か分からず、結局[[password|パスワード]]を聞いていた。TLS の前身である SSL では、サーバーも相手に証明書を求められる。1995年の第2版の草案にすでにあった。"
+  ja: "ブラウザーは店の [[x509]]を確かめられるが、店からは、ブラウザーを使っているのが誰か分からず、結局[[password]]を聞いていた。TLS の前身である SSL では、サーバーも相手に証明書を求められる。1995年の第2版のドラフトにすでにあった。"
 builds_on: [x509]
 still_used:
   en: "Rare for people, common between services: service meshes, banking APIs, company devices."

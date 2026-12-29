@@ -1,6 +1,6 @@
 name: "Session cookie"
 name_ja: "セッション Cookie"
-aliases: ["cookie", "Set-Cookie", "session ID", "web session", "クッキー", "セッション", "RFC 6265"]
+aliases: ["cookie", "Set-Cookie", "session ID", "web session", "クッキー", "セッション", "RFC 6265", "session fixation", "SameSite"]
 year: 1997
 year_basis: standardized
 question: 2
@@ -10,7 +10,7 @@ one_line:
   ja: "ログイン後にサイトがブラウザーへ渡す小さな値。次からはこれを送り返すので、ログインし直さなくて済む。"
 why:
   en: "The web forgets you between two clicks, so a site had to make you send the [[password|password]] with every page or ask again. Netscape let a site leave a note in the browser and read it on the next visit."
-  ja: "ウェブはクリックのたびに相手を忘れる。サイトは毎回[[password|パスワード]]を送らせるか、聞き直すしかなかった。Netscape は、サイトがブラウザーにメモを残し、次に来たとき読めるようにした。"
+  ja: "ウェブはクリックのたびに相手を忘れる。サイトは毎回[[password]]を送らせるか、聞き直すしかなかった。Netscape は、サイトがブラウザーにメモを残し、次に来たとき読めるようにした。"
 builds_on: [http-basic]
 still_used:
   en: "Almost every website with a login."

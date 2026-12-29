@@ -1,5 +1,6 @@
 name: "NTLM"
-aliases: ["NT LAN Manager", "LANMAN", "NTLMv1", "NTLMv2", "MS-NLMP", "challenge-response"]
+full: "NT LAN Manager"
+aliases: ["LANMAN", "NTLMv1", "NTLMv2", "MS-NLMP", "challenge-response", "pass the hash", "PtH"]
 year: 1993
 year_basis: shipped
 question: 2
@@ -9,7 +10,7 @@ one_line:
   ja: "Windows の古いログイン方式。サーバーが乱数を送り、パスワードから計算した値で答える。"
 why:
   en: "Office PCs shared files and printers, and sending the [[password|password]] across the office network would have shown it to every machine on the same cable. NTLM proves you know it without sending it."
-  ja: "職場の PC がファイルやプリンターを共有するようになった。[[password|パスワード]]をそのまま流せば、同じケーブルにつながる全員に見える。NTLM は、送らずに「知っている」ことを示す。"
+  ja: "職場の PC がファイルやプリンターを共有するようになった。[[password]]をそのまま流せば、同じケーブルにつながる全員に見える。NTLM は、送らずに「知っている」ことを示す。"
 builds_on: [password]
 still_used:
   en: "Still in Windows, but deprecated. Microsoft removed NTLMv1 from Windows 11 24H2 and Windows Server 2025. [[active-directory|Active Directory]] domains use [[kerberos]] first."

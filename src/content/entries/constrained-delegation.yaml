@@ -1,6 +1,6 @@
 name: "Kerberos constrained delegation"
-name_ja: "Kerberos の制約付き委任"
-aliases: ["KCD", "S4U", "S4U2proxy", "S4U2self", "MS-SFU", "Kerberos delegation", "constrained delegation"]
+name_ja: "Kerberos Constrained Delegation"
+aliases: ["KCD", "S4U", "S4U2proxy", "S4U2self", "MS-SFU", "Kerberos delegation", "constrained delegation", "Kerberos の制約付き委任"]
 year: 2007
 year_basis: published
 question: 3

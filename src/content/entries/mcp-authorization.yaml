@@ -1,6 +1,6 @@
 name: "MCP authorization"
-name_ja: "MCP の認可"
-aliases: ["Model Context Protocol", "MCP", "MCP server", "tool access", "Protected Resource Metadata", "RFC 9728", "エージェント", "AI ツール"]
+name_ja: "MCP Authorization"
+aliases: ["Model Context Protocol", "MCP", "MCP server", "tool access", "エージェント", "AI ツール", "MCP の認可"]
 year: 2025
 year_basis: published
 question: 3
@@ -11,7 +11,7 @@ one_line:
 why:
   en: "People connected AI assistants to their mail and code by pasting an [[bearer-token|API token]] into a settings file, often one that could do everything. The Model Context Protocol (MCP), which connects AI applications to outside tools, added an [[oauth-2]] login for remote servers in March 2025, so the user can approve a connection instead of pasting a key. Servers that run on your own machine still take their keys from local settings."
   ja: "AI アシスタントをメールやコードにつなぐには、設定ファイルに [[bearer-token|API トークン]]を貼っていた。何でもできるトークンのことも多かった。AI アプリと外部のツールをつなぐ規格 Model Context Protocol (MCP) は、2025年3月に、リモートサーバー向けに [[oauth-2]] のログインを加えた。鍵を貼る代わりに、利用者が接続を承認できる。手元の PC で動くサーバーは、今も手元の設定から鍵を受け取る。"
-builds_on: [oauth-2, oauth-2-1, client-id-metadata]
+builds_on: [oauth-2, oauth-2-1, client-id-metadata, protected-resource-metadata, authorization-server-metadata, resource-indicators]
 still_used:
   en: "AI assistants and coding tools that connect to remote MCP servers. It is optional in the protocol."
   ja: "リモートの MCP サーバーにつながる AI アシスタントや開発ツール。プロトコル上は任意の機能。"
@@ -22,7 +22,7 @@ also:
     ja: "最近の作業の多くは、誰も登録していないクライアントの見分け方で、これは「誰なのか」の話。ただし機能そのものは、アプリが利用者の代わりに動くためにある。"
 origin:
   en: "Published by the MCP project, not by a standards body. Current version 2026-07-28. It relies on two IETF drafts, OAuth 2.1 and client ID metadata documents, that are not finished."
-  ja: "標準化団体ではなく MCP プロジェクトが公開している。現行版は 2026-07-28。未完成の IETF 草案2本 (OAuth 2.1 とクライアント ID メタデータ文書) に依存している。"
+  ja: "標準化団体ではなく MCP プロジェクトが公開している。現行版は 2026-07-28。未完成の IETF ドラフト2本 (OAuth 2.1 とClient ID Metadata Document) に依存している。"
 unverified:
   en: "That people pasted tokens before is from general knowledge, not from the specification."
   ja: "以前はトークンを貼っていたという背景は一般に知られている話で、仕様に書かれたものではない。"

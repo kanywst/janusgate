@@ -16,7 +16,7 @@ still_used:
   ja: "AWS のサービスと、オープンソースのライブラリを組み込んだアプリ。"
 origin:
   en: "Created by Amazon Web Services. It first appeared in a preview of Amazon Verified Permissions in November 2022, became open source in May 2023, and was accepted into the Cloud Native Computing Foundation as a sandbox project in October 2025."
-  ja: "Amazon Web Services が作った。2022年11月に Amazon Verified Permissions のプレビューで登場し、2023年5月にオープンソースになり、2025年10月に Cloud Native Computing Foundation のサンドボックスプロジェクトになった。"
+  ja: "Amazon Web Services が作った。2022年11月に Amazon Verified Permissions のプレビューで登場し、2023年5月にオープンソースになり、2025年10月に Cloud Native Computing Foundation のSandbox プロジェクトになった。"
 unverified:
   en: "The state of affairs before Cedar is our description, not a quote from the sources."
   ja: "Cedar より前の状況は説明のために書いたもので、出典の引用ではない。"

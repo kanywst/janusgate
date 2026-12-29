@@ -1,6 +1,6 @@
 name: "X.509 certificate"
 name_ja: "X.509 証明書"
-aliases: ["X.509", "public key certificate", "digital certificate", "TLS certificate", "PKI", "CA", "certificate authority", "証明書", "認証局", "SSL certificate", "HTTPS certificate", "SSL 証明書", "サーバー証明書"]
+aliases: ["X.509", "public key certificate", "digital certificate", "TLS certificate", "PKI", "CA", "certificate authority", "証明書", "認証局", "SSL certificate", "HTTPS certificate", "SSL 証明書", "サーバー証明書", "X.509 証明書", "S/MIME", "DANE"]
 year: 1988
 year_basis: standardized
 question: 1
@@ -11,7 +11,7 @@ one_line:
 why:
   en: "Two strangers could encrypt messages with each other's public keys, but neither could tell whose key they had been handed. The [[x500]] designers had an issuer sign the name and the key together, so checking one signature replaced a phone call."
   ja: "公開鍵があれば知らない相手とも暗号で話せるが、渡された鍵が誰のものかは分からない。[[x500]] の設計者は、名前と鍵をまとめて発行者に署名させた。電話で確かめる代わりに、署名を1つ検証すれば済む。"
-builds_on: [x500]
+builds_on: [x500, public-key-cryptography]
 still_used:
   en: "Every HTTPS website, smart cards, code signing, service-to-service connections."
   ja: "すべての HTTPS サイト、IC カード、コード署名、サービス間の接続。"

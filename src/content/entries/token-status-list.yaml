@@ -1,6 +1,5 @@
 name: "Token Status List"
-name_ja: "トークンステータスリスト"
-aliases: ["TSL", "status list", "draft-ietf-oauth-status-list", "credential revocation"]
+aliases: ["TSL", "status list", "draft-ietf-oauth-status-list", "credential revocation", "トークンステータスリスト"]
 year: 2023
 year_basis: first-draft
 question: 5
@@ -15,7 +14,7 @@ one_line:
   ja: "トークンごとに小さな欄を1つ割り当て、まだ有効かを示した一覧。圧縮して公開する。"
 why:
   en: "A [[verifiable-credentials|digital licence]] on a phone may be valid for years, and asking the issuer at every check would tell it where the holder goes. The [[crl|certificate revocation list]] idea returns here, packed so tightly that a checker downloads many people's status at once, and the issuer does not learn whose was checked."
-  ja: "スマートフォンの[[verifiable-credentials|デジタル免許証]]は何年も有効なことがある。確認のたびに発行者へ尋ねれば、持ち主の行き先が伝わってしまう。ここで [[crl|失効リスト]]の考え方が戻ってきた。小さく詰めてあるので、確認する側は大勢の分をまとめて受け取り、誰を調べたかは発行者に伝わらない。"
+  ja: "スマートフォンの[[verifiable-credentials|デジタル免許証]]は何年も有効なことがある。確認のたびに発行者へ尋ねれば、持ち主の行き先が伝わってしまう。ここで [[crl]] の考え方が戻ってきた。小さく詰めてあるので、確認する側は大勢の分をまとめて受け取り、誰を調べたかは発行者に伝わらない。"
 builds_on: [crl, jwt, verifiable-credentials]
 still_used:
   en: "Not final. Used in digital wallet designs."

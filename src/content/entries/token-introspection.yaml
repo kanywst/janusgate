@@ -1,6 +1,6 @@
 name: "OAuth token introspection"
-name_ja: "OAuth トークンイントロスペクション"
-aliases: ["RFC 7662", "introspection endpoint", "opaque token", "トークン検証"]
+name_ja: "OAuth Token Introspection"
+aliases: ["RFC 7662", "introspection endpoint", "opaque token", "トークン検証", "OAuth トークンイントロスペクション"]
 year: 2015
 year_basis: standardized
 question: 5

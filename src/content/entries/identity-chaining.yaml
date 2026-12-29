@@ -1,6 +1,6 @@
 name: "OAuth identity chaining"
-name_ja: "OAuth アイデンティティチェーン"
-aliases: ["RFC 10092", "identity and authorization chaining across domains", "cross-domain token exchange"]
+name_ja: "OAuth Identity Chaining"
+aliases: ["RFC 10092", "identity and authorization chaining across domains", "cross-domain token exchange", "OAuth アイデンティティチェーン"]
 year: 2023
 year_basis: first-draft
 question: 3
@@ -10,7 +10,7 @@ one_line:
   ja: "「これはアリスのため」という情報を、ある会社のシステムから別の会社のシステムへ引き継ぐ。"
 why:
   en: "Alice's company asks a supplier's service to act for her. The supplier runs its own login service and does not accept the tokens of Alice's company, so her name was easily lost at the border. This combines [[token-exchange|exchanging a token]] with a signed note that the other side accepts."
-  ja: "アリスの会社が、彼女のために取引先のサービスを呼ぶ。取引先は自前のログインサービスを持ち、アリスの会社のトークンは受け付けない。だから「アリスのため」という情報は、会社の境目で失われやすかった。この仕様は、[[token-exchange|トークン交換]]と、相手側が受け入れる署名付きのトークンを組み合わせる。"
+  ja: "アリスの会社が、彼女のために取引先のサービスを呼ぶ。取引先は自前のログインサービスを持ち、アリスの会社のトークンは受け付けない。だから「アリスのため」という情報は、会社の境目で失われやすかった。この仕様は、[[token-exchange]] と、相手側が受け入れる署名付きのトークンを組み合わせる。"
 builds_on: [token-exchange, jwt]
 still_used:
   en: "Very new; it became a standard, RFC 10092, in December 2026."

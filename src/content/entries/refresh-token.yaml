@@ -1,5 +1,5 @@
 name: "Refresh token and rotation"
-name_ja: "リフレッシュトークンとローテーション"
+name_ja: "リフレッシュトークン"
 aliases: ["refresh token rotation", "token rotation", "RFC 9700", "OAuth Security BCP", "offline access"]
 year: 2012
 year_basis: standardized

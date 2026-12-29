@@ -1,6 +1,6 @@
 name: "Needham–Schroeder protocol"
-name_ja: "Needham–Schroeder プロトコル"
-aliases: ["Needham-Schroeder", "NSPK", "trusted third party authentication"]
+name_ja: "Needham–Schroeder"
+aliases: ["Needham-Schroeder", "NSPK", "trusted third party authentication", "Needham–Schroeder プロトコル", "replay attack", "リプレイ攻撃"]
 year: 1978
 year_basis: published
 question: 2
@@ -10,7 +10,7 @@ one_line:
   ja: "2台のコンピューターが、両方から信頼される3台目の助けを借りて、互いに本人だと示す手順。"
 why:
   en: "On a network, anyone on the wire can read a [[password|password]] as it passes, or replay it later. Roger Needham and Michael Schroeder showed how to prove who you are with encryption, without ever sending the secret itself."
-  ja: "ネットワーク上の[[password|パスワード]]は、途中で盗み見られ、後で使い回される。Roger Needham と Michael Schroeder は、秘密そのものを送らず、暗号を使って本人だと示す方法を示した。"
+  ja: "ネットワーク上の[[password]]は、途中で盗み見られ、後で使い回される。Roger Needham と Michael Schroeder は、秘密そのものを送らず、暗号を使って本人だと示す方法を示した。"
 builds_on: [password]
 still_used:
   en: "Mostly historical. Its shape lives on in Kerberos."

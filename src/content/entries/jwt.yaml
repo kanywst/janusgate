@@ -1,5 +1,7 @@
 name: "JSON Web Token"
-aliases: ["JWT", "jot", "JWS", "JOSE", "claims", "signed token", "クレーム", "RFC 7519", "JWK", "JWKS", "JWE"]
+name_ja: "JWT"
+full: "JSON Web Token"
+aliases: ["JWT", "jot", "JWS", "JOSE", "claims", "signed token", "クレーム", "RFC 7519", "JWK", "JWKS", "JWE", "COSE", "CWT", "CBOR Web Token", "PASETO"]
 year: 2015
 year_basis: standardized
 question: 2

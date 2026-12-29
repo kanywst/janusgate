@@ -1,6 +1,6 @@
 name: "OAuth token exchange"
-name_ja: "OAuth トークン交換"
-aliases: ["RFC 8693", "STS", "on-behalf-of", "OBO", "act claim", "impersonation", "delegation", "委任", "なりすまし"]
+name_ja: "OAuth Token Exchange"
+aliases: ["RFC 8693", "STS", "on-behalf-of", "OBO", "act claim", "impersonation", "delegation", "委任", "なりすまし", "OAuth トークン交換"]
 year: 2020
 year_basis: standardized
 question: 3

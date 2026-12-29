@@ -1,13 +1,14 @@
 name: "PDP and PEP"
-name_ja: "PDP と PEP"
-aliases: ["PDP", "PEP", "policy decision point", "policy enforcement point", "policy engine", "ポリシー決定点", "ポリシー実施点", "RFC 2753", "PAP", "PIP"]
+name_ja: "PDP / PEP"
+full: "Policy Decision Point / Policy Enforcement Point"
+aliases: ["PDP", "PEP", "policy decision point", "policy enforcement point", "policy engine", "ポリシー決定点", "ポリシー実施点", "RFC 2753", "PAP", "PIP", "PDP と PEP"]
 year: 2000
 year_basis: published
 question: 4
 status: concept
 one_line:
   en: "Split the guard in two: one part, the PDP, decides whether something is allowed; the other, the PEP, opens the door or keeps it shut."
-  ja: "門番の役を2つに分ける。許可するかを決めるのが PDP (ポリシー決定点)、その決定どおりに通すか止めるのが PEP (ポリシー実施点)。"
+  ja: "門番の役を2つに分ける。許可するかを決めるのが PDP (Policy Decision Point)、その決定どおりに通すか止めるのが PEP (Policy Enforcement Point)。"
 why:
   en: "Every router and application carried its own copy of the rules, so changing one rule meant changing many boxes. A group at the IETF, which writes internet standards, was working on how a network decides which traffic may reserve capacity. It gave names to the two halves, so that the deciding could move to one place."
   ja: "ルーターもアプリも、規則の写しをそれぞれ抱えていた。規則を1つ変えるには、何台も直さなければならない。ネットワークの帯域を誰に使わせるかを扱う、IETF (インターネット技術の標準化団体) のグループが2つの役に名前を付け、判断だけを1か所に集められるようにした。"

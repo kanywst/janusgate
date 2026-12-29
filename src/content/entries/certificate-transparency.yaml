@@ -1,6 +1,5 @@
 name: "Certificate Transparency"
-name_ja: "証明書の透明性"
-aliases: ["CT", "CT log", "crt.sh", "SCT", "RFC 6962", "RFC 9162", "CT ログ"]
+aliases: ["CT", "CT log", "crt.sh", "SCT", "RFC 6962", "RFC 9162", "CT ログ", "証明書の透明性", "HPKP", "certificate pinning"]
 year: 2013
 year_basis: published
 question: 5
@@ -10,7 +9,7 @@ one_line:
   ja: "発行されたウェブサイトの証明書を載せる公開ログ。間違った発行に気付ける。"
 why:
   en: "Any trusted issuer could sign an [[x509|X.509 certificate]] for any website, and the real owner had no way to find out. Google engineers proposed logs that anyone can read and nobody can quietly edit."
-  ja: "信頼された発行者なら、どのサイトの [[x509|X.509 証明書]]にも署名でき、本当の持ち主には知る方法がなかった。Google の技術者は、誰でも読め、こっそり書き換えられないログを提案した。"
+  ja: "信頼された認証局 (CA) なら、どのサイトの [[x509]]にも署名でき、本当の持ち主には知る方法がなかった。Google の技術者は、誰でも読め、こっそり書き換えられないログを提案した。"
 builds_on: [x509, audit-log]
 still_used:
   en: "Browsers expect it. Site owners watch the logs for names they did not request."
@@ -22,7 +21,7 @@ also:
     ja: "誰の証明書かに関わる仕組みだが、それを決めるのはログではない。持ち主が間違った発行に気付き、取り消させるためにある。"
 origin:
   en: "Both versions, RFC 6962 and its 2021 replacement RFC 9162, are finished documents, but experimental ones, not internet standards."
-  ja: "RFC 6962 も、2021年に置き換えた RFC 9162 も完成した文書だが「実験的」の扱いで、インターネット標準ではない。"
+  ja: "RFC 6962 も、2021年に置き換えた RFC 9162 も完成した文書だが「Experimental」の扱いで、インターネット標準ではない。"
 sources:
   - title: "RFC 6962, Certificate Transparency (2013, experimental)"
     url: https://www.rfc-editor.org/rfc/rfc6962

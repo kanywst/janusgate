@@ -1,6 +1,7 @@
 name: "Access control list"
-name_ja: "アクセス制御リスト"
-aliases: ["ACL", "access list", "file permissions", "chmod", "DAC", "discretionary access control", "任意アクセス制御", "ファイル権限"]
+name_ja: "ACL"
+full: "Access Control List"
+aliases: ["ACL", "access list", "file permissions", "chmod", "ファイル権限", "アクセス制御リスト", "POSIX ACL", "NFSv4 ACL"]
 year: 1965
 year_basis: published
 question: 4

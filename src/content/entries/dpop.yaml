@@ -1,16 +1,17 @@
 name: "DPoP"
-aliases: ["Demonstrating Proof of Possession", "sender-constrained token", "proof of possession", "PoP", "RFC 9449", "送信者制約トークン"]
+full: "Demonstrating Proof of Possession"
+aliases: ["sender-constrained token", "proof of possession", "PoP", "RFC 9449", "送信者制約トークン"]
 year: 2023
 year_basis: standardized
 question: 2
 status: standard
 one_line:
   en: "The app adds a small signed proof to each request, so a stolen token is useless without the app's key."
-  ja: "アプリが要求ごとに、署名した小さな証明を添える。トークンだけ盗んでも、アプリの鍵がなければ使えない。"
+  ja: "アプリがリクエストごとに、署名した小さな証明を添える。トークンだけ盗んでも、アプリの鍵がなければ使えない。"
 why:
   en: "A [[bearer-token|bearer token]] copied from a log file worked for whoever found it. Tying it to an [[mtls|mutual TLS]] connection helped servers, but a web page cannot easily present a certificate. DPoP does the same tie with a small signed header."
-  ja: "ログファイルに残った[[bearer-token|ベアラートークン]]は、見つけた人なら誰でも使えた。[[mtls]] の接続に結び付ける方法はサーバーには効くが、ウェブページは証明書を出しにくい。DPoP は、小さな署名付きヘッダーで同じことをする。"
-builds_on: [bearer-token, mtls, jwt]
+  ja: "ログファイルに残った [[bearer-token]] は、見つけた人なら誰でも使えた。[[mtls]] の接続に結び付ける方法はサーバーには効くが、ウェブページは証明書を出しにくい。DPoP は、小さな署名付きヘッダーで同じことをする。"
+builds_on: [bearer-token, mtls, jwt, token-binding]
 still_used:
   en: "Some banking and health APIs, and some identity products."
   ja: "一部の銀行や医療の API。対応する認証製品もある。"

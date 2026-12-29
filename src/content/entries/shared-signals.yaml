@@ -1,6 +1,6 @@
 name: "Shared Signals and CAEP"
-name_ja: "Shared Signals と CAEP"
-aliases: ["SSF", "Shared Signals Framework", "CAEP", "Continuous Access Evaluation Profile", "RISC", "continuous access evaluation", "CAE", "SET", "Security Event Token", "継続的アクセス評価", "RFC 8417"]
+name_ja: "Shared Signals / CAEP"
+aliases: ["SSF", "Shared Signals Framework", "CAEP", "Continuous Access Evaluation Profile", "RISC", "continuous access evaluation", "CAE", "SET", "Security Event Token", "継続的アクセス評価", "RFC 8417", "Shared Signals と CAEP"]
 year: 2025
 year_basis: standardized
 question: 5

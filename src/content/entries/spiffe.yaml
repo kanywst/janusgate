@@ -1,5 +1,6 @@
 name: "SPIFFE"
-aliases: ["Secure Production Identity Framework for Everyone", "SPIFFE ID", "trust domain", "workload identity", "workload", "ワークロードアイデンティティ", "service mesh", "サービスメッシュ"]
+full: "Secure Production Identity Framework for Everyone"
+aliases: ["SPIFFE ID", "trust domain", "workload identity", "workload", "ワークロードアイデンティティ", "service mesh", "サービスメッシュ", "OAuth SPIFFE client authentication"]
 year: 2017
 year_basis: published
 question: 1

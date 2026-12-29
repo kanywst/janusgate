@@ -1,4 +1,5 @@
 name: "FIDO U2F"
+full: "FIDO Universal 2nd Factor"
 aliases: ["U2F", "FIDO"]
 year: 2014
 year_basis: published
@@ -9,7 +10,7 @@ one_line:
   ja: "パスワードを打ったあとに、差し込むか、かざして使う小さな機器 (セキュリティキー)。"
 why:
   en: "A fake login page could collect both the [[password|password]] and the [[one-time-password|one-time code]], then use them within seconds. The U2F key includes the address of the site in what it signs, so what a fake site collects is useless on the real one."
-  ja: "偽のログイン画面を使えば、攻撃者は[[password|パスワード]]も[[one-time-password|ワンタイムパスワード]]もまとめて盗み、数秒のうちに本物のサイトで使える。U2F のセキュリティキーは、相手のサイトのアドレスも含めて署名する。偽サイトが集めても、本物のサイトでは役に立たない。"
+  ja: "偽のログイン画面を使えば、攻撃者は[[password]]も[[one-time-password|ワンタイムパスワード]]もまとめて盗み、数秒のうちに本物のサイトで使える。U2F のセキュリティキーは、相手のサイトのアドレスも含めて署名する。偽サイトが集めても、本物のサイトでは役に立たない。"
 builds_on: [one-time-password]
 still_used:
   en: "The keys still work; new sites use WebAuthn to talk to them."

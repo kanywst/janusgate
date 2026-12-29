@@ -1,4 +1,6 @@
 name: "Open Policy Agent"
+name_ja: "OPA"
+full: "Open Policy Agent"
 aliases: ["OPA", "Rego", "policy as code", "Gatekeeper"]
 year: 2016
 year_basis: shipped
@@ -13,10 +15,10 @@ why:
 builds_on: [pdp-pep]
 still_used:
   en: "Kubernetes admission checks, API gateways, infrastructure reviews."
-  ja: "Kubernetes のアドミッション制御 (リソース作成時の検査)、API ゲートウェイ、インフラ設定の検査。"
+  ja: "Kubernetes のAdmission Control (リソース作成時の検査)、API ゲートウェイ、インフラ設定の検査。"
 origin:
   en: "A graduated project of the Cloud Native Computing Foundation since 2021."
-  ja: "2021年から Cloud Native Computing Foundation の卒業プロジェクト。"
+  ja: "2021年から Cloud Native Computing Foundation のGraduated プロジェクト。"
 unverified:
   en: "The state of affairs before OPA is our description, not a quote from the documentation."
   ja: "OPA より前の状況は説明のために書いたもので、公式文書の引用ではない。"

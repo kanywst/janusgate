@@ -9,7 +9,7 @@ one_line:
   ja: "あるサイトに、別のサイトの自分のアカウントを使わせる。パスワードは渡さない。"
 why:
   en: "To print photos kept on another site, you typed that site's [[password|password]] into the printing site, which could then do anything as you. Several sites had built their own fixes, and a small community of web developers merged them into one."
-  ja: "別のサイトに置いた写真を印刷するには、そのサイトの[[password|パスワード]]を印刷サイトに打ち込んでいた。渡せば、印刷サイトは何でもできてしまう。いくつものサイトが自前の対策を作っていて、ウェブ開発者の小さな集まりがそれを1つにまとめた。"
+  ja: "別のサイトに置いた写真を印刷するには、そのサイトの[[password]]を印刷サイトに打ち込んでいた。渡せば、印刷サイトは何でもできてしまう。いくつものサイトが自前の対策を作っていて、ウェブ開発者の小さな集まりがそれを1つにまとめた。"
 still_used:
   en: "Mostly historical."
   ja: "今はほとんど使われていない。"

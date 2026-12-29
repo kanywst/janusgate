@@ -1,5 +1,6 @@
 name: "SVID"
-aliases: ["SPIFFE Verifiable Identity Document", "X509-SVID", "JWT-SVID", "WIT-SVID"]
+full: "SPIFFE Verifiable Identity Document"
+aliases: ["X509-SVID", "JWT-SVID", "WIT-SVID"]
 year: 2017
 year_basis: published
 question: 2
@@ -9,7 +10,7 @@ one_line:
   ja: "動いているプログラムが、自分の名前を証明するために見せる書類。"
 why:
   en: "A name alone can be claimed by anyone. Instead of inventing a format, the SPIFFE authors put the name inside documents that software already understood, an [[x509|X.509 certificate]] and later a [[jwt|JWT]]. A third form, based on the [[workload-identity-token|Workload Identity Token]], was added in 2026 and is not yet marked stable."
-  ja: "名前だけなら、誰でも名乗れる。SPIFFE の作者は新しい形式を作らず、ソフトウェアがすでに読める [[x509|X.509 証明書]]に名前を入れた。のちに [[jwt|JWT]] も加わった。2026年には [[workload-identity-token|ワークロード ID トークン]]に基づく3つ目の形も加わったが、まだ安定版ではない。"
+  ja: "名前だけなら、誰でも名乗れる。SPIFFE の作者は新しい形式を作らず、ソフトウェアがすでに読める [[x509]]に名前を入れた。のちに [[jwt]] も加わった。2026年には [[workload-identity-token|Workload Identity Token]] に基づく3つ目の形も加わったが、まだ安定版ではない。"
 builds_on: [spiffe, x509, jwt]
 still_used:
   en: "Wherever SPIFFE is used."

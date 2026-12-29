@@ -1,5 +1,5 @@
 name: "OAuth 2.1"
-aliases: ["OAuth 2.1 draft", "draft-ietf-oauth-v2-1"]
+aliases: ["OAuth 2.1 draft", "draft-ietf-oauth-v2-1", "BFF", "OAuth for browser-based apps", "RFC 10017"]
 year: 2020
 year_basis: first-draft
 question: 3
@@ -14,7 +14,7 @@ one_line:
   ja: "OAuth 2.0 に、その後の修正を取り込み、危ない部分を取り除いたもの。"
 why:
   en: "To use [[oauth-2]] safely, a developer had to read the 2012 text, then [[pkce]], then several later documents that said which parts of the first to avoid. The draft puts all of this in one place."
-  ja: "[[oauth-2]] を安全に使うには、2012年の文書を読み、[[pkce]] を読み、さらに「最初の文書のどこを避けるか」を書いた後の文書をいくつも読む必要があった。この草案は、それを1つにまとめる。"
+  ja: "[[oauth-2]] を安全に使うには、2012年の文書を読み、[[pkce]] を読み、さらに「最初の文書のどこを避けるか」を書いた後の文書をいくつも読む必要があった。このドラフトは、それを1つにまとめる。"
 builds_on: [oauth-2, pkce]
 still_used:
   en: "Already named as a requirement by the MCP specification, although it is unfinished."

@@ -1,5 +1,5 @@
 name: "setuid"
-aliases: ["set-user-ID", "SUID", "set user ID bit", "sudo"]
+aliases: ["set-user-ID", "SUID", "set user ID bit", "sudo", "Linux capabilities"]
 year: 1972
 year_basis: published
 question: 3

@@ -1,6 +1,6 @@
 name: "SSH public key login"
-name_ja: "SSH 公開鍵ログイン"
-aliases: ["SSH", "public key authentication", "authorized_keys", "ssh-keygen", "公開鍵認証", "RFC 4252"]
+name_ja: "SSH 公開鍵認証"
+aliases: ["SSH", "public key authentication", "authorized_keys", "ssh-keygen", "公開鍵認証", "RFC 4252", "SSH 公開鍵ログイン"]
 year: 1996
 year_basis: published
 question: 2
@@ -10,8 +10,8 @@ one_line:
   ja: "手元から出ない秘密鍵を使って、離れたコンピューターにログインする。"
 why:
   en: "Administrators logged in with telnet and rlogin, which sent the [[password|password]] in the clear or simply trusted the calling machine's name. Tatu Ylönen wrote SSH to replace them over networks nobody could trust. A key goes further than a password sent over an encrypted connection: the server you log in to never receives the secret."
-  ja: "管理者は telnet や rlogin でログインしていた。[[password|パスワード]]は平文で流れ、相手の名前だけで信用することもあった。Tatu Ylönen は、信用できないネットワークの上でそれらを置き換えるために SSH を書いた。鍵は、暗号化した通信でパスワードを送るよりさらに安全で、ログイン先のサーバーにも秘密が渡らない。"
-builds_on: [password]
+  ja: "管理者は telnet や rlogin でログインしていた。[[password]]は平文で流れ、相手の名前だけで信用することもあった。Tatu Ylönen は、信用できないネットワークの上でそれらを置き換えるために SSH を書いた。鍵は、暗号化した通信でパスワードを送るよりさらに安全で、ログイン先のサーバーにも秘密が渡らない。"
+builds_on: [password, public-key-cryptography]
 still_used:
   en: "Server administration, Git hosting, automation scripts."
   ja: "サーバー管理、Git のホスティング、自動化スクリプト。"

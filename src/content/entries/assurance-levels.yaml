@@ -1,16 +1,16 @@
 name: "NIST SP 800-63 assurance levels"
-name_ja: "NIST SP 800-63 の保証レベル"
-aliases: ["SP 800-63", "MFA", "multi-factor authentication", "2FA", "two-factor authentication", "AAL", "IAL", "FAL", "level of assurance", "LoA", "多要素認証", "二要素認証", "NIST 800-63", "AAL2"]
+name_ja: "NIST SP 800-63 (AAL / IAL / FAL)"
+aliases: ["SP 800-63", "AAL", "IAL", "FAL", "level of assurance", "LoA", "NIST 800-63", "AAL2", "NIST SP 800-63 の保証レベル"]
 year: 2004
 year_basis: published
 question: 2
 status: standard
 one_line:
   en: "A US government scale for how strongly a login must be proved, including when one secret is not enough."
-  ja: "ログイン時の本人確認をどれだけ厳しくすべきかを決めた、米政府の段階表。パスワードだけでは足りず、多要素認証が要る場合も定める。"
+  ja: "ログイン時の本人確認をどれだけ厳しくすべきかを決めた、米政府の段階表。パスワードだけでは足りず、MFA (多要素認証) が要る場合も定める。"
 why:
   en: "Agencies moved services online and each had to guess how careful a login should be. A park booking and a tax record got the same [[password|password]] box. The White House budget office defined four levels, and NIST, the US standards agency, wrote down which kinds of proof, alone or combined, reach each one. Asking for two different kinds is called multi-factor authentication (MFA or 2FA)."
-  ja: "役所の手続きがオンラインになり、ログインをどこまで厳しくするかは各機関の勘任せだった。公園の予約も税の記録も、同じ[[password|パスワード]]欄だった。行政管理予算局 (OMB) が4つの段階を決め、NIST (米国立標準技術研究所) は、どの証明を単独で、または組み合わせて使えば各段階に届くかを書いた。種類の違う証明を2つ以上求めることを、多要素認証 (MFA、2FA) と呼ぶ。"
+  ja: "役所の手続きがオンラインになり、ログインをどこまで厳しくするかは各機関の勘任せだった。公園の予約も税の記録も、同じ[[password]]欄だった。行政管理予算局 (OMB) が4つの段階を決め、NIST (米国立標準技術研究所) は、どの証明を単独で、または組み合わせて使えば各段階に届くかを書いた。種類の違う証明を2つ以上求めることを、[[multi-factor-authentication]] と呼ぶ。"
 builds_on: [password]
 still_used:
   en: "US federal systems, and many companies elsewhere that copy the scale. Revision 4 came out in 2025."

@@ -1,6 +1,6 @@
 name: "Device authorization grant"
-name_ja: "デバイス認可グラント"
-aliases: ["device flow", "device code", "RFC 8628", "user code", "TV login", "デバイスフロー"]
+name_ja: "Device Authorization Grant"
+aliases: ["device flow", "device code", "RFC 8628", "user code", "TV login", "デバイスフロー", "デバイス認可グラント", "device code phishing", "cross-device flow", "RFC 10027"]
 year: 2019
 year_basis: standardized
 question: 3
@@ -10,7 +10,7 @@ one_line:
   ja: "テレビに短いコードを出し、手元のスマートフォンで承認する。"
 why:
   en: "Typing a long [[password|password]] with a TV remote is slow and error-prone, and many devices have no browser to send you to. The device shows a code and waits while you log in on something with a keyboard."
-  ja: "テレビのリモコンで長い[[password|パスワード]]を打つのはつらい。ブラウザーのない機器も多い。機器はコードを出して待ち、本人はキーボードのある別の機器でログインする。"
+  ja: "テレビのリモコンで長い[[password]]を打つのはつらい。ブラウザーのない機器も多い。機器はコードを出して待ち、本人はキーボードのある別の機器でログインする。"
 builds_on: [oauth-2]
 still_used:
   en: "TV apps, command-line tools, printers. Attackers also send people real codes and ask them to approve."

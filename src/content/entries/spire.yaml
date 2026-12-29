@@ -1,5 +1,6 @@
 name: "SPIRE"
-aliases: ["SPIFFE Runtime Environment", "attestation", "node attestation", "workload attestation", "アテステーション"]
+full: "SPIFFE Runtime Environment"
+aliases: ["attestation", "node attestation", "workload attestation", "アテステーション", "secret zero"]
 year: 2017
 year_basis: shipped
 question: 2
@@ -9,7 +10,7 @@ one_line:
   ja: "プログラムの正体を確かめてから、身分証 (SVID) を渡すソフトウェア。"
 why:
   en: "To fetch a secret safely, a program first needed another secret, and that one had to be stored somewhere too. SPIRE looks at facts the program cannot choose, such as which machine and which account it runs under, and gives the [[svid]] only to a match."
-  ja: "秘密を安全に受け取るには、プログラムは先に別の秘密を持っていなければならず、それもどこかに置く必要があった。SPIRE は、どのマシンのどのアカウントで動いているかなど、プログラム自身では選べない事実を見て、合うものにだけ [[svid]] を渡す。"
+  ja: "シークレットを安全に受け取るには、プログラムは先に別のシークレットを持っていなければならず、それもどこかに置く必要があった。SPIRE は、どのマシンのどのアカウントで動いているかなど、プログラム自身では選べない事実を見て、合うものにだけ [[svid]] を渡す。"
 builds_on: [spiffe, svid]
 still_used:
   en: "Companies running their own SPIFFE setup."

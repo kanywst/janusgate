@@ -1,23 +1,24 @@
 name: "Certificate revocation list"
-name_ja: "証明書失効リスト"
-aliases: ["CRL", "revocation list", "失効", "RFC 5280"]
+name_ja: "CRL"
+full: "Certificate Revocation List"
+aliases: ["CRL", "revocation list", "失効", "RFC 5280", "証明書失効リスト"]
 year: 1988
 year_basis: standardized
 question: 5
 status: standard
 one_line:
   en: "A signed list of certificates that must no longer be trusted, published by whoever issued them."
-  ja: "もう信用してはいけない証明書の一覧。発行者が署名して公開する。"
+  ja: "もう信用してはいけない証明書の一覧。認証局 (CA) が署名して公開する。"
 why:
   en: "An [[x509|X.509 certificate]] can be checked without asking anybody, so a stolen key keeps working until the printed expiry date. The issuer needed a way to take its word back, so it publishes the numbers of the certificates that no longer count."
-  ja: "[[x509|X.509 証明書]]は誰にも問い合わせずに検証できる。だから鍵が盗まれても、期限までは使えてしまう。発行者には、出した証明書を後から取り消す手段が必要だった。そこで、無効になった証明書の番号を一覧にして配ることにした。"
+  ja: "[[x509]]は誰にも問い合わせずに検証できる。だから鍵が盗まれても、期限までは使えてしまう。CA には、出した証明書を後から取り消す手段が必要だった。そこで、無効になった証明書の番号を一覧にして配ることにした。"
 builds_on: [x509]
 still_used:
   en: "Browsers and operating systems, usually in compressed form. Let's Encrypt has published revocations only this way since 2025."
   ja: "ブラウザーや OS (多くは圧縮した形)。Let's Encrypt は2025年から、失効情報をこの方法だけで公開している。"
 unverified:
   en: "We have not read the 1988 text itself. RFC 1422 quotes its rule that issuers keep a list of revoked certificates."
-  ja: "1988年の本文そのものは読んでいない。発行者が失効した証明書の一覧を持つという規定は、RFC 1422 が引用している。"
+  ja: "1988年の本文そのものは読んでいない。CA が失効した証明書の一覧を持つという規定は、RFC 1422 が引用している。"
 sources:
   - title: "RFC 1422, Privacy Enhancement for Internet Electronic Mail: Part II (1993)"
     url: https://www.rfc-editor.org/rfc/rfc1422

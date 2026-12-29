@@ -1,6 +1,6 @@
 name: "Least privilege"
 name_ja: "最小権限の原則"
-aliases: ["principle of least privilege", "PoLP", "least authority", "最小特権"]
+aliases: ["principle of least privilege", "PoLP", "least authority", "最小特権", "privilege escalation", "権限昇格", "CIEM"]
 year: 1975
 year_basis: published
 question: 4

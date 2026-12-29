@@ -1,5 +1,6 @@
 name: "RADIUS"
-aliases: ["Remote Authentication Dial In User Service", "AAA", "RFC 2865"]
+full: "Remote Authentication Dial In User Service"
+aliases: ["AAA", "RFC 2865", "Diameter", "RFC 6733"]
 year: 1997
 year_basis: standardized
 question: 2

@@ -1,6 +1,7 @@
 name: "Identity provider"
-name_ja: "アイデンティティプロバイダー"
-aliases: ["IdP", "IDP", "OP", "OpenID provider", "認証基盤", "Okta", "Entra ID", "Azure AD", "Auth0", "Keycloak", "relying party", "service provider", "federated identity", "RP"]
+name_ja: "IdP"
+full: "Identity Provider"
+aliases: ["IdP", "IDP", "OP", "OpenID provider", "認証基盤", "Okta", "Entra ID", "Azure AD", "Auth0", "Keycloak", "relying party", "service provider", "federated identity", "RP", "アイデンティティプロバイダー", "Amazon Cognito", "Cognito", "Ping Identity", "Dex", "Authelia", "Ory", "Shibboleth", "CIAM"]
 year: 2005
 year_basis: published
 question: 1

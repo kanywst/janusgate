@@ -1,6 +1,6 @@
 name: "Bearer token"
-name_ja: "ベアラートークン"
-aliases: ["Bearer", "RFC 6750", "Authorization: Bearer", "API token", "持参人トークン", "API key", "API キー", "APIキー"]
+name_ja: "Bearer Token"
+aliases: ["Bearer", "RFC 6750", "Authorization: Bearer", "API token", "持参人トークン", "ベアラートークン", "token theft"]
 year: 2012
 year_basis: standardized
 question: 2
@@ -10,7 +10,7 @@ one_line:
   ja: "持っている人なら誰でも使えるトークン。硬貨と同じ。"
 why:
   en: "[[oauth-1]] normally made an app compute a signature for each request. [[oauth-2]] chose a simpler rule: put the token in a header and send it over HTTPS. The price is that a leaked token is as good as the real one. Most API keys have the same weakness."
-  ja: "[[oauth-1]] では、ふつうアプリが要求ごとに署名を計算する必要があった。[[oauth-2]] はもっと単純で、トークンをヘッダーに入れて HTTPS で送るだけ。その代わり、漏れたトークンは本物と同じように使える。多くの API キーにも同じ弱点がある。"
+  ja: "[[oauth-1]] では、ふつうアプリがリクエストごとに署名を計算する必要があった。[[oauth-2]] はもっと単純で、トークンをヘッダーに入れて HTTPS で送るだけ。その代わり、漏れたトークンは本物と同じように使える。多くの API キーにも同じ弱点がある。"
 builds_on: [oauth-2, oauth-1]
 still_used:
   en: "Most web APIs."

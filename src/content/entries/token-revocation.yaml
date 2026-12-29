@@ -1,6 +1,6 @@
 name: "OAuth token revocation"
-name_ja: "OAuth トークンの失効"
-aliases: ["RFC 7009", "revoke endpoint", "revocation endpoint", "トークン無効化"]
+name_ja: "OAuth Token Revocation"
+aliases: ["RFC 7009", "revoke endpoint", "revocation endpoint", "トークン無効化", "OAuth トークンの失効"]
 year: 2013
 year_basis: standardized
 question: 5

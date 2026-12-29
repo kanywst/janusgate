@@ -1,6 +1,6 @@
 name: "Client ID metadata document"
-name_ja: "クライアント ID メタデータ文書"
-aliases: ["CIMD", "client_id URL", "OAuth Client ID Metadata Document"]
+name_ja: "Client ID Metadata Document"
+aliases: ["CIMD", "client_id URL", "OAuth Client ID Metadata Document", "クライアント ID メタデータ文書"]
 year: 2024
 year_basis: first-draft
 question: 1
@@ -15,7 +15,7 @@ one_line:
   ja: "アプリの識別子を URL にし、そのページにアプリの説明を置く。"
 why:
   en: "With [[dynamic-client-registration|dynamic client registration]], every copy of an app registered itself with every server, and servers filled up with entries nobody cleaned. If the identifier is an address the author controls, the server can read the description there and store nothing in advance."
-  ja: "[[dynamic-client-registration|動的クライアント登録]]では、同じアプリでも、インストールされた1つ1つが各サーバーに登録し、誰も片付けない記録がたまった。識別子が作者の管理する URL なら、サーバーはそこで説明を読めばよく、事前に何も保存しなくて済む。"
+  ja: "[[dynamic-client-registration]] では、同じアプリでも、インストールされた1つ1つが各サーバーに登録し、誰も片付けない記録がたまった。識別子が作者の管理する URL なら、サーバーはそこで説明を読めばよく、事前に何も保存しなくて済む。"
 builds_on: [dynamic-client-registration]
 still_used:
   en: "Not final. The MCP specification recommends it."

@@ -1,6 +1,6 @@
 name: "Transaction tokens"
-name_ja: "トランザクショントークン"
-aliases: ["Txn-Token", "TraT", "draft-ietf-oauth-transaction-tokens", "call chain", "transaction token"]
+name_ja: "Transaction Tokens"
+aliases: ["Txn-Token", "TraT", "draft-ietf-oauth-transaction-tokens", "call chain", "transaction token", "トランザクショントークン"]
 year: 2023
 year_basis: first-draft
 question: 3
@@ -12,10 +12,10 @@ draft:
   date: "2026-07-30"
 one_line:
   en: "A short-lived signed note that follows one request through all of a company's internal services."
-  ja: "1件の要求と一緒に社内の全サービスを回る、有効期間の短い署名付きトークン。"
+  ja: "1件のリクエストと一緒に社内の全サービスを回る、有効期間の短い署名付きトークン。"
 why:
   en: "Behind one click, a dozen services call each other. The first checked the user's token; the rest saw only a colleague and believed it. An intruder in any of them could invent requests. The note says who asked and for what, and a service can tell if anyone has tampered with it."
-  ja: "1回のクリックの裏で、十数個のサービスが呼び合う。利用者のトークンを確かめるのは最初の1つで、残りは仲間の言うことを信じていた。どこか1つに入られれば、要求を捏造できる。このトークンには誰が何を頼んだかが書かれ、途中で改ざんされれば受け取った側が気付ける。"
+  ja: "1回のクリックの裏で、十数個のサービスが呼び合う。利用者のトークンを確かめるのは最初の1つで、残りは仲間の言うことを信じていた。どこか1つに入られれば、リクエストを捏造できる。このトークンには誰が何を頼んだかが書かれ、途中で改ざんされれば受け取った側が気付ける。"
 builds_on: [token-exchange, jwt]
 still_used:
   en: "Not final. We found no public record of who uses it."

@@ -1,28 +1,34 @@
 name: "Agent delegation"
-name_ja: "エージェントへの委任"
-aliases: ["on behalf of agent", "agent authorization", "delegated authority", "Transaction Tokens for Agents", "requested_actor", "委任", "代理"]
+name_ja: "AI Agent Delegation"
+aliases: ["on behalf of agent", "agent authorization", "delegated authority", "Transaction Tokens for Agents", "requested_actor", "OAuth Actor Profile", "draft-ietf-oauth-actor-profile", "actor profile", "委任", "代理", "エージェントへの委任", "AI エージェントへの委任"]
 year: 2025
 year_basis: first-draft
 question: 3
 status: draft
 draft:
-  name: draft-araut-oauth-transaction-tokens-for-agents
-  version: "03"
-  date: "2026-10-31"
+  group: "IETF OAuth Working Group"
+  name: draft-ietf-oauth-actor-profile
+  version: "00"
+  date: "2026-12-18"
 one_line:
   en: "Keep both names on a request: the AI agent that acts and the person it acts for."
-  ja: "要求に2つの名前を残す。実際に動く AI エージェントと、その依頼主の名前。"
+  ja: "リクエストに2つの名前を残す。実際に動く AI エージェントと、その依頼主の名前。"
 why:
-  en: "You ask an agent to book a trip. It calls a second agent, which calls a payment service. By then the request carries either your name, as if you had clicked, or the agent's, as if nobody had asked. The [[confused-deputy|confused deputy]] is back, with a deputy that can be talked into things."
-  ja: "エージェントに旅行の予約を頼む。エージェントは別のエージェントを呼び、それが決済サービスを呼ぶ。その時点で要求に残っている名前は1つだけ。あなたの名前なら本人が操作したように見え、エージェントの名前なら誰も頼んでいないように見える。[[confused-deputy|混乱した代理人]]が戻ってきた。しかも今度の代理人は、言葉で言いくるめられる。"
+  en: "You ask an agent to book a trip. It calls a second agent, which calls a payment service. By then the request carries either your name, as if you had clicked, or the agent's, as if nobody had asked. The [[confused-deputy|confused deputy]] is back, with a deputy that can be talked into things. [[token-exchange]] already had a field for the program acting now, beside your name, and for the ones that acted before it. The draft sets common rules for that field, so that services run by different organizations read it the same way."
+  ja: "エージェントに旅行の予約を頼む。エージェントは別のエージェントを呼び、それが決済サービスを呼ぶ。その時点でリクエストに残っている名前は1つだけ。あなたの名前なら本人が操作したように見え、エージェントの名前なら誰も頼んでいないように見える。[[confused-deputy]] の問題が戻ってきた。しかも今度の代理役は、言葉で言いくるめられる。[[token-exchange]] には、あなたの名前の横に、今動いているプログラムと、その前に動いたものの名前を書く欄がすでにある。このドラフトはその欄の共通ルールを決め、別々の組織のサービスでも同じ意味に読めるようにする。"
 builds_on: [token-exchange, transaction-tokens, confused-deputy]
 still_used:
-  en: "Unsettled. Several individual drafts compete. The IETF WIMSE group's draft on [[agent-identity|agent identity]] describes delegation with existing OAuth, but defines no new protocol."
-  ja: "決着していない。個人名義の草案がいくつも競っている。IETF の WIMSE 作業部会の草案 ([[agent-identity|エージェントのアイデンティティ]]) は、既存の OAuth での委任を説明しているが、新しい方式は定めていない。"
+  en: "Not final. Drafts on agents acting for a user began in 2025. The IETF OAuth group took up this one in December 2026. Individual drafts, such as Transaction Tokens for Agents, go on beside it, and the WIMSE group's draft on [[agent-identity|agent identity]] describes delegation with existing OAuth."
+  ja: "未確定。利用者のために動くエージェントのドラフトは2025年に出始めた。IETF の OAuth WG は、2026年12月にこのドラフトを採択した。Transaction Tokens for Agents などの個人名義のドラフトも並行して続いている。WIMSE WG のドラフト ([[agent-identity]]) は、既存の OAuth での委任を説明している。"
+unverified:
+  en: "That a request usually ends up with only one of the two names is our illustration. The draft says that a client registration alone might not show who the actor is."
+  ja: "リクエストに名前が1つしか残らないという場面は、当サイトの例え。ドラフトが書いているのは、クライアントの登録だけでは、実際に動いているのが誰か分からない場合があるということ。"
 sources:
-  - title: "draft-araut-oauth-transaction-tokens-for-agents"
+  - title: "draft-ietf-oauth-actor-profile, OAuth Actor Profile for Delegation"
+    url: https://datatracker.ietf.org/doc/draft-ietf-oauth-actor-profile/
+  - title: "draft-araut-oauth-transaction-tokens-for-agents (individual draft)"
     url: https://datatracker.ietf.org/doc/draft-araut-oauth-transaction-tokens-for-agents/
-  - title: "draft-oauth-ai-agents-on-behalf-of-user (expired February 2026)"
+  - title: "draft-oauth-ai-agents-on-behalf-of-user (first version May 2025, expired February 2026)"
     url: https://datatracker.ietf.org/doc/draft-oauth-ai-agents-on-behalf-of-user/
   - title: "RFC 8693, OAuth 2.0 Token Exchange, section 1.1: delegation and impersonation"
     url: https://www.rfc-editor.org/rfc/rfc8693#section-1.1

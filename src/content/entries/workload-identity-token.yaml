@@ -1,6 +1,6 @@
 name: "Workload Identity Token and proof"
-name_ja: "ワークロード ID トークンと所持証明"
-aliases: ["WIT", "WPT", "WIC", "Workload Proof Token", "Workload Identity Certificate", "draft-ietf-wimse-workload-creds", "draft-ietf-wimse-wpt"]
+name_ja: "Workload Identity Token (WIT)"
+aliases: ["WIT", "WPT", "WIC", "Workload Proof Token", "Workload Identity Certificate", "draft-ietf-wimse-workload-creds", "draft-ietf-wimse-wpt", "ワークロード ID トークンと所持証明", "Workload Identity Token (WIT) と Proof"]
 year: 2024
 year_basis: first-draft
 question: 2
@@ -15,7 +15,7 @@ one_line:
   ja: "プログラムの署名付きの名札。有効期間の短い署名を添えて、自分の名札だと示す。"
 why:
   en: "Between services, [[mtls|mutual TLS]] proves identity only as far as the next proxy that opens the connection, and a plain token works for anyone who copies it. This pair keeps the proof inside the request, so it survives the proxies. The tag lasts hours. The signature lasts minutes and can be tied to one request, which makes a copy much harder to reuse."
-  ja: "サービス間の [[mtls]] で身元を証明できるのは、暗号化を解く次のプロキシまで。ただのトークンは、コピーした人なら誰でも使える。この組み合わせは証明を要求の中に入れるので、プロキシを越えても残る。名札は数時間使える。署名は数分で切れ、1つの要求に結び付けることもできるので、コピーしても使い回しにくい。"
+  ja: "サービス間の [[mtls]] で身元を証明できるのは、暗号化を解く次のプロキシまで。ただのトークンは、コピーした人なら誰でも使える。この組み合わせは証明をリクエストの中に入れるので、プロキシを越えても残る。名札は数時間使える。署名は数分で切れ、1つのリクエストに結び付けることもできるので、コピーしても使い回しにくい。"
 builds_on: [wimse, svid, dpop, jwt, mtls]
 still_used:
   en: "Not final."

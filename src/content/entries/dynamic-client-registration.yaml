@@ -1,6 +1,6 @@
 name: "Dynamic client registration"
-name_ja: "動的クライアント登録"
-aliases: ["DCR", "RFC 7591", "client registration", "client_id"]
+name_ja: "Dynamic Client Registration"
+aliases: ["DCR", "RFC 7591", "client registration", "client_id", "動的クライアント登録"]
 year: 2015
 year_basis: standardized
 question: 1
